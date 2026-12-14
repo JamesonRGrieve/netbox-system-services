@@ -160,13 +160,15 @@ class ResolverDnsblAPITest(_PluginAPI, *_CRUD):
     brief_fields = ["device", "display", "enabled", "id", "url"]
     bulk_update_data = {"nxdomain": True}
 
+    # The generic CRUD tests compare the response with what they sent, so their rows are already normalized
+    # (feeds sorted); test_create_normalizes_feeds_and_whitelist covers unsorted input.
     @classmethod
     def setUpTestData(cls):
         ResolverDnsbl.objects.bulk_create([ResolverDnsbl(device=create_test_device(f"bl-{i}")) for i in range(3)])
         new = [create_test_device(f"bl-new-{i}") for i in range(3)]
         cls.create_data = [
-            {"device": new[0].pk, "enabled": True, "feeds": ["oisd1", "ag"]},
-            {"device": new[1].pk, "enabled": True, "feeds": ["oisd1", "atf"], "nxdomain": True},
+            {"device": new[0].pk, "enabled": True, "feeds": ["ag", "oisd1"]},
+            {"device": new[1].pk, "enabled": True, "feeds": ["atf", "oisd1"], "nxdomain": True},
             {"device": new[2].pk, "lists": ["https://lists.example.com/block.txt"], "whitelist": ["example.com"]},
         ]
 
