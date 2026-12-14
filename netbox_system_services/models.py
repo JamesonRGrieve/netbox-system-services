@@ -788,6 +788,10 @@ def _normalize_domains(domains):
     return sorted({d.strip().lower().rstrip(".") for d in domains or () if d.strip()})
 
 
+def _normalize_feeds(feeds):
+    return sorted({f.strip().lower() for f in feeds or () if f.strip()})
+
+
 class ResolverZone(NetBoxModel):
     """A netbox-dns zone served by the device's resolver (Unbound): the pipeline derives the device's host
     overrides from the A/AAAA records of every zone assigned to it."""
@@ -835,9 +839,13 @@ class ResolverBlocklist(NetBoxModel):
     def get_absolute_url(self):
         return reverse("plugins:netbox_system_services:resolverblocklist", args=[self.pk])
 
+    def clean_fields(self, exclude=None):
+        # Normalize before the field validators run, so "B.example.org." is stored as "b.example.org", not rejected.
+        self.domains = _normalize_domains(self.domains)
+        super().clean_fields(exclude)
+
     def clean(self):
         super().clean()
-        self.domains = _normalize_domains(self.domains)
         if not self.domains:
             raise ValidationError({"domains": "A blocklist needs at least one domain."})
 
@@ -867,7 +875,8 @@ class ResolverDnsbl(NetBoxModel):
     def get_absolute_url(self):
         return reverse("plugins:netbox_system_services:resolverdnsbl", args=[self.pk])
 
-    def clean(self):
-        super().clean()
-        self.feeds = sorted({f.strip().lower() for f in self.feeds or () if f.strip()})
+    def clean_fields(self, exclude=None):
+        # Normalize before the field validators run (see ResolverBlocklist.clean_fields).
+        self.feeds = _normalize_feeds(self.feeds)
         self.whitelist = _normalize_domains(self.whitelist)
+        super().clean_fields(exclude)

@@ -3,6 +3,7 @@ from dcim.api.serializers import DeviceSerializer, InterfaceSerializer
 from netbox_dns.api.serializers import ZoneSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
+from ..models import _normalize_domains, _normalize_feeds
 from ..models import (
     DeviceCLILine, DnsForwardZone, DnsHostAlias, DnsmasqHost, DNSResolverConfig,
     DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
@@ -320,10 +321,11 @@ class ResolverBlocklistSerializer(NetBoxModelSerializer):
                   "tags", "custom_fields", "created", "last_updated"]
         brief_fields = ["id", "url", "display", "device", "name"]
 
-    def validate(self, data):
-        if "domains" in data:
-            data["domains"] = sorted({d.strip().lower().rstrip(".") for d in data["domains"] if d.strip()})
-        return super().validate(data)
+    def to_internal_value(self, data):
+        # Normalize before the field validators run, so the API stores what the model's clean_fields would.
+        if isinstance(data.get("domains"), list):
+            data = {**data, "domains": _normalize_domains(data["domains"])}
+        return super().to_internal_value(data)
 
 
 class ResolverDnsblSerializer(NetBoxModelSerializer):
@@ -335,3 +337,11 @@ class ResolverDnsblSerializer(NetBoxModelSerializer):
         fields = ["id", "url", "display", "device", "enabled", "feeds", "lists", "whitelist", "nxdomain",
                   "tags", "custom_fields", "created", "last_updated"]
         brief_fields = ["id", "url", "display", "device", "enabled"]
+
+    def to_internal_value(self, data):
+        # Normalize before the field validators run (see ResolverBlocklistSerializer).
+        if isinstance(data.get("feeds"), list):
+            data = {**data, "feeds": _normalize_feeds(data["feeds"])}
+        if isinstance(data.get("whitelist"), list):
+            data = {**data, "whitelist": _normalize_domains(data["whitelist"])}
+        return super().to_internal_value(data)

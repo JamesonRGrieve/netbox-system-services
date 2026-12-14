@@ -179,6 +179,13 @@ class ResolverDnsblAPITest(_PluginAPI, *_CRUD):
         self.assertEqual((r["enabled"], r["feeds"], r["lists"], r["whitelist"], r["nxdomain"]),
                          (True, ["atf", "oisd1"], [], [], True))
 
+    def test_create_normalizes_feeds_and_whitelist(self):
+        self.add_permissions("netbox_system_services.add_resolverdnsbl")
+        data = {"device": create_test_device("bl-norm").pk, "feeds": ["OISD1", "atf", "oisd1"], "whitelist": ["Example.COM."]}
+        response = self.client.post(self._get_list_url(), data, format="json", **self.header)
+        self.assertHttpStatus(response, 201)
+        self.assertEqual((response.json()["feeds"], response.json()["whitelist"]), (["atf", "oisd1"], ["example.com"]))
+
 
 # --- filtersets ---
 
