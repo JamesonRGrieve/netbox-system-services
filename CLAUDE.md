@@ -89,6 +89,11 @@ repeating data hangs off them as FK child rows.
 - **DNSResolverConfig** (1:1 Device): `mode`, `nameservers` (ordered `ArrayField`), `search_domains` (ordered `ArrayField`).
 - **DeviceAccessGroup** (FK Device): `name` (OPNsense group-name rule), `privileges` (`ArrayField` of the device's privilege ids); unique per device+name. Privileges live on groups only.
 - **DeviceLocalAccount** (FK Device): `name`, `group` (FK DeviceAccessGroup, RESTRICT: no lone delete of a group with members, but a device delete cascades; must be on the same device), `enabled`, `api_key`, `secret_ref`; unique per device+name. `api_key` = the pipeline mints one API key and files it at `secret_ref`, an OpenBao path whose last segment is a tier (`readonly`/`write`). The key is never stored here or in pipeline state; no login password is ever set.
+- **ResolverZone** (FK Device, FK `netbox_dns.Zone`): a zone the device's own Unbound resolver serves; the pipeline derives host overrides from the zone's A/AAAA records. Unique per device+zone. Moved here from netbox-pf (N5, card 593).
+- **ResolverBlocklist** (FK Device): `name`, `domains` (`ArrayField`, lower-case, deduped and sorted on clean and on API write), `wildcard`, `source`. Unique per device+name. Merged into Unbound's DNSBL.
+- **ResolverDnsbl** (1:1 Device): `enabled`, `feeds` (published feed keys), `lists` (URLs), `whitelist` (domains), `nxdomain`. Typed home of the retired `unbound_dnsbl_*` device custom fields; no row or `enabled` false = no DNSBL managed.
+
+`netbox-plugin-dns` is a hard dependency (ResolverZone's FK), so `netbox_dns` loads before this plugin in `PLUGINS`.
 
 ---
 

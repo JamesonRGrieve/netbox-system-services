@@ -6,6 +6,7 @@ from ..models import (
     DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
     SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
     SystemTunable, WakeOnLanConfig, WakeOnLanTarget, DeviceAccessGroup, DeviceLocalAccount,
+    ResolverBlocklist, ResolverDnsbl, ResolverZone,
 )
 from .serializers import (
     DeviceCLILineSerializer, DnsForwardZoneSerializer, DnsHostAliasSerializer,
@@ -14,6 +15,7 @@ from .serializers import (
     SNMPConfigSerializer, SNMPTrapTargetSerializer, SyslogConfigSerializer, SyslogServerSerializer,
     SystemConfigSerializer, SystemTunableSerializer, WakeOnLanConfigSerializer,
     WakeOnLanTargetSerializer, DeviceAccessGroupSerializer, DeviceLocalAccountSerializer,
+    ResolverBlocklistSerializer, ResolverDnsblSerializer, ResolverZoneSerializer,
 )
 
 
@@ -135,3 +137,21 @@ class DeviceLocalAccountViewSet(NetBoxModelViewSet):
     queryset = DeviceLocalAccount.objects.prefetch_related("device", "group", "tags")
     serializer_class = DeviceLocalAccountSerializer
     filterset_class = filtersets.DeviceLocalAccountFilterSet
+
+
+class ResolverZoneViewSet(NetBoxModelViewSet):
+    queryset = ResolverZone.objects.prefetch_related("device", "zone", "tags")
+    serializer_class = ResolverZoneSerializer
+    filterset_class = filtersets.ResolverZoneFilterSet
+
+
+class ResolverBlocklistViewSet(NetBoxModelViewSet):
+    queryset = ResolverBlocklist.objects.prefetch_related("device", "tags")
+    serializer_class = ResolverBlocklistSerializer
+    filterset_class = filtersets.ResolverBlocklistFilterSet
+
+
+class ResolverDnsblViewSet(NetBoxModelViewSet):
+    queryset = ResolverDnsbl.objects.prefetch_related("device", "tags")
+    serializer_class = ResolverDnsblSerializer
+    filterset_class = filtersets.ResolverDnsblFilterSet

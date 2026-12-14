@@ -773,3 +773,101 @@ class DeviceLocalAccount(NetBoxModel):
                 raise ValidationError({"secret_ref": "Plain lower-case path segments, no leading or trailing '/'."})
             if segments[-1] not in API_KEY_LEAVES:
                 raise ValidationError({"secret_ref": f"The leaf must be a tier: one of {', '.join(API_KEY_LEAVES)}."})
+
+
+# --- Resolver (N5, card 593): the device's own Unbound resolver content. Moved here from netbox-pf. ---
+
+# A DNS name as Unbound's DNSBL takes it: lower-case labels of letters, digits, "-" and "_", no trailing dot.
+validate_resolver_domain = RegexValidator(
+    r"^(?=.{1,253}$)[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?(\.[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?)*$",
+    "Enter a lower-case domain name without a trailing dot.",
+)
+
+
+def _normalize_domains(domains):
+    return sorted({d.strip().lower().rstrip(".") for d in domains or () if d.strip()})
+
+
+class ResolverZone(NetBoxModel):
+    """A netbox-dns zone served by the device's resolver (Unbound): the pipeline derives the device's host
+    overrides from the A/AAAA records of every zone assigned to it."""
+
+    device = models.ForeignKey("dcim.Device", on_delete=models.CASCADE, related_name="system_resolver_zones")
+    zone = models.ForeignKey("netbox_dns.Zone", on_delete=models.CASCADE, related_name="system_resolver_zones")
+    description = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ("device", "zone")
+        verbose_name = "Resolver zone"
+        constraints = (
+            models.UniqueConstraint(fields=("device", "zone"), name="%(app_label)s_%(class)s_unique_device_zone"),
+        )
+
+    def __str__(self):
+        return f"{self.device}: {self.zone.name}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_system_services:resolverzone", args=[self.pk])
+
+
+class ResolverBlocklist(NetBoxModel):
+    """A named list of domains the device's resolver (Unbound) refuses. The pipeline merges every list on the
+    device into Unbound's DNSBL: exact names into `blocklists`, a `wildcard` list (each name and all of its
+    subdomains) into `wildcards`."""
+
+    device = models.ForeignKey("dcim.Device", on_delete=models.CASCADE, related_name="system_resolver_blocklists")
+    name = models.CharField(max_length=100)
+    domains = ArrayField(models.CharField(max_length=253, validators=[validate_resolver_domain]))
+    wildcard = models.BooleanField(default=False)
+    source = models.CharField(max_length=200, blank=True, help_text="Where the domains came from.")
+    description = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ("device", "name")
+        verbose_name = "Resolver blocklist"
+        constraints = (
+            models.UniqueConstraint(fields=("device", "name"), name="%(app_label)s_%(class)s_unique_device_name"),
+        )
+
+    def __str__(self):
+        return f"{self.device}: {self.name}"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_system_services:resolverblocklist", args=[self.pk])
+
+    def clean(self):
+        super().clean()
+        self.domains = _normalize_domains(self.domains)
+        if not self.domains:
+            raise ValidationError({"domains": "A blocklist needs at least one domain."})
+
+
+class ResolverDnsbl(NetBoxModel):
+    """The device resolver's DNSBL switch and published feeds (OPNsense Unbound DNSBL). Typed home of the
+    retired `unbound_dnsbl_*` device custom fields. No row, or `enabled` false, = no DNSBL managed."""
+
+    device = models.OneToOneField("dcim.Device", on_delete=models.CASCADE, related_name="resolver_dnsbl")
+    enabled = models.BooleanField(default=False)
+    feeds = ArrayField(models.CharField(max_length=64), default=list, blank=True,
+                       help_text="Published feed keys, e.g. oisd1, atf.")
+    lists = ArrayField(models.URLField(max_length=500), default=list, blank=True,
+                       help_text="Custom blocklist URLs.")
+    whitelist = ArrayField(models.CharField(max_length=253, validators=[validate_resolver_domain]),
+                           default=list, blank=True, help_text="Domains never blocked.")
+    nxdomain = models.BooleanField(default=False, help_text="Answer blocked names with NXDOMAIN.")
+
+    class Meta:
+        ordering = ("device",)
+        verbose_name = "Resolver DNSBL"
+        verbose_name_plural = "Resolver DNSBL"
+
+    def __str__(self):
+        return f"{self.device}: DNSBL"
+
+    def get_absolute_url(self):
+        return reverse("plugins:netbox_system_services:resolverdnsbl", args=[self.pk])
+
+    def clean(self):
+        super().clean()
+        self.feeds = sorted({f.strip().lower() for f in self.feeds or () if f.strip()})
+        self.whitelist = _normalize_domains(self.whitelist)

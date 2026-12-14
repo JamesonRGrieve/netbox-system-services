@@ -69,4 +69,13 @@ urlpatterns = [
     *_routes("device-local-accounts", "devicelocalaccount", models.DeviceLocalAccount,
              views.DeviceLocalAccountListView, views.DeviceLocalAccountEditView, views.DeviceLocalAccountView,
              views.DeviceLocalAccountDeleteView, views.DeviceLocalAccountBulkDeleteView),
+    *_routes("resolver-zones", "resolverzone", models.ResolverZone,
+             views.ResolverZoneListView, views.ResolverZoneEditView, views.ResolverZoneView,
+             views.ResolverZoneDeleteView, views.ResolverZoneBulkDeleteView),
+    *_routes("resolver-blocklists", "resolverblocklist", models.ResolverBlocklist,
+             views.ResolverBlocklistListView, views.ResolverBlocklistEditView, views.ResolverBlocklistView,
+             views.ResolverBlocklistDeleteView, views.ResolverBlocklistBulkDeleteView),
+    *_routes("resolver-dnsbl", "resolverdnsbl", models.ResolverDnsbl,
+             views.ResolverDnsblListView, views.ResolverDnsblEditView, views.ResolverDnsblView,
+             views.ResolverDnsblDeleteView, views.ResolverDnsblBulkDeleteView),
 ]

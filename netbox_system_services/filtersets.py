@@ -3,6 +3,7 @@ import django_filters
 from dcim.models import Device
 from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
+from netbox_dns.models import Zone
 from .choices import (
     DNSForwardBackendChoices, DNSResolverModeChoices, SNMPAccessChoices, SNMPVersionChoices,
     SyslogFacilityChoices, SyslogSeverityChoices, SyslogTransportChoices, WakeOnLanModeChoices,
@@ -13,6 +14,7 @@ from .models import (
     DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
     SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
     SystemTunable, WakeOnLanConfig, WakeOnLanTarget, DeviceAccessGroup, DeviceLocalAccount,
+    ResolverBlocklist, ResolverDnsbl, ResolverZone,
 )
 
 # Explicit FK filters: django-filter does NOT derive `<fk>_id` from a bare FK in Meta.fields,
@@ -282,3 +284,37 @@ class DeviceLocalAccountFilterSet(_DeviceFilterMixin):
         return queryset.filter(
             Q(device__name__icontains=value) | Q(name__icontains=value) | Q(group__name__icontains=value)
         )
+
+
+class ResolverZoneFilterSet(_DeviceFilterMixin):
+    zone_id = django_filters.ModelMultipleChoiceFilter(field_name="zone", queryset=Zone.objects.all(), label="Zone (ID)")
+    zone = django_filters.ModelMultipleChoiceFilter(
+        field_name="zone__name", to_field_name="name", queryset=Zone.objects.all(), label="Zone (name)"
+    )
+
+    class Meta:
+        model = ResolverZone
+        fields = ["id", "description"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(Q(device__name__icontains=value) | Q(zone__name__icontains=value))
+
+
+class ResolverBlocklistFilterSet(_DeviceFilterMixin):
+    class Meta:
+        model = ResolverBlocklist
+        fields = ["id", "name", "wildcard", "source", "description"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(
+            Q(device__name__icontains=value) | Q(name__icontains=value) | Q(domains__contains=[value.lower()])
+        )
+
+
+class ResolverDnsblFilterSet(_DeviceFilterMixin):
+    class Meta:
+        model = ResolverDnsbl
+        fields = ["id", "enabled", "nxdomain"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(Q(device__name__icontains=value))

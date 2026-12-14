@@ -426,3 +426,78 @@ class DeviceLocalAccountDeleteView(generic.ObjectDeleteView):
 class DeviceLocalAccountBulkDeleteView(generic.BulkDeleteView):
     queryset = models.DeviceLocalAccount.objects.all()
     table = tables.DeviceLocalAccountTable
+
+
+class ResolverZoneView(generic.ObjectView):
+    queryset = models.ResolverZone.objects.all()
+
+
+class ResolverZoneListView(generic.ObjectListView):
+    queryset = models.ResolverZone.objects.all()
+    table = tables.ResolverZoneTable
+    filterset = filtersets.ResolverZoneFilterSet
+    filterset_form = forms.ResolverZoneFilterForm
+
+
+class ResolverZoneEditView(generic.ObjectEditView):
+    queryset = models.ResolverZone.objects.all()
+    form = forms.ResolverZoneForm
+
+
+class ResolverZoneDeleteView(generic.ObjectDeleteView):
+    queryset = models.ResolverZone.objects.all()
+
+
+class ResolverZoneBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.ResolverZone.objects.all()
+    table = tables.ResolverZoneTable
+
+
+class ResolverBlocklistView(generic.ObjectView):
+    queryset = models.ResolverBlocklist.objects.all()
+
+
+class ResolverBlocklistListView(generic.ObjectListView):
+    queryset = models.ResolverBlocklist.objects.all()
+    table = tables.ResolverBlocklistTable
+    filterset = filtersets.ResolverBlocklistFilterSet
+    filterset_form = forms.ResolverBlocklistFilterForm
+
+
+class ResolverBlocklistEditView(generic.ObjectEditView):
+    queryset = models.ResolverBlocklist.objects.all()
+    form = forms.ResolverBlocklistForm
+
+
+class ResolverBlocklistDeleteView(generic.ObjectDeleteView):
+    queryset = models.ResolverBlocklist.objects.all()
+
+
+class ResolverBlocklistBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.ResolverBlocklist.objects.all()
+    table = tables.ResolverBlocklistTable
+
+
+class ResolverDnsblView(generic.ObjectView):
+    queryset = models.ResolverDnsbl.objects.all()
+
+
+class ResolverDnsblListView(generic.ObjectListView):
+    queryset = models.ResolverDnsbl.objects.all()
+    table = tables.ResolverDnsblTable
+    filterset = filtersets.ResolverDnsblFilterSet
+    filterset_form = forms.ResolverDnsblFilterForm
+
+
+class ResolverDnsblEditView(generic.ObjectEditView):
+    queryset = models.ResolverDnsbl.objects.all()
+    form = forms.ResolverDnsblForm
+
+
+class ResolverDnsblDeleteView(generic.ObjectDeleteView):
+    queryset = models.ResolverDnsbl.objects.all()
+
+
+class ResolverDnsblBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.ResolverDnsbl.objects.all()
+    table = tables.ResolverDnsblTable

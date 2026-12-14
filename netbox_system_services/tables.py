@@ -5,6 +5,7 @@ from .models import (
     DnsForwardZone, DNSResolverConfig, DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
     SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
     SystemTunable, WakeOnLanConfig, WakeOnLanTarget, DeviceAccessGroup, DeviceLocalAccount,
+    ResolverBlocklist, ResolverDnsbl, ResolverZone,
 )
 
 
@@ -210,3 +211,38 @@ class DeviceLocalAccountTable(NetBoxTable):
         model = DeviceLocalAccount
         fields = ("pk", "id", "device", "name", "group", "enabled", "api_key", "secret_ref", "description", "tags", "created", "last_updated")
         default_columns = ("device", "name", "group", "enabled", "api_key")
+
+
+class ResolverZoneTable(NetBoxTable):
+    device = tables.Column(linkify=True)
+    zone = tables.Column(linkify=True)
+    tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverzone_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = ResolverZone
+        fields = ("pk", "id", "device", "zone", "description", "tags", "created", "last_updated")
+        default_columns = ("device", "zone", "description")
+
+
+class ResolverBlocklistTable(NetBoxTable):
+    device = tables.Column(linkify=True)
+    name = tables.Column(linkify=True)
+    wildcard = columns.BooleanColumn()
+    tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverblocklist_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = ResolverBlocklist
+        fields = ("pk", "id", "device", "name", "domains", "wildcard", "source", "description", "tags", "created", "last_updated")
+        default_columns = ("device", "name", "wildcard", "source")
+
+
+class ResolverDnsblTable(NetBoxTable):
+    device = tables.Column(linkify=True)
+    enabled = columns.BooleanColumn()
+    nxdomain = columns.BooleanColumn()
+    tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverdnsbl_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = ResolverDnsbl
+        fields = ("pk", "id", "device", "enabled", "feeds", "lists", "whitelist", "nxdomain", "tags", "created", "last_updated")
+        default_columns = ("device", "enabled", "feeds", "nxdomain")

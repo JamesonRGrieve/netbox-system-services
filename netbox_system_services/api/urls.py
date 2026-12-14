@@ -25,5 +25,8 @@ router.register("dnsmasq-hosts", views.DnsmasqHostViewSet)
 router.register("device-cli-lines", views.DeviceCLILineViewSet)
 router.register("device-access-groups", views.DeviceAccessGroupViewSet)
 router.register("device-local-accounts", views.DeviceLocalAccountViewSet)
+router.register("resolver-zones", views.ResolverZoneViewSet)
+router.register("resolver-blocklists", views.ResolverBlocklistViewSet)
+router.register("resolver-dnsbl", views.ResolverDnsblViewSet)
 
 urlpatterns = router.urls

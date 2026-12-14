@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from dcim.api.serializers import DeviceSerializer, InterfaceSerializer
+from netbox_dns.api.serializers import ZoneSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
 from ..models import (
@@ -7,6 +8,7 @@ from ..models import (
     DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
     SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
     SystemTunable, WakeOnLanConfig, WakeOnLanTarget, DeviceAccessGroup, DeviceLocalAccount,
+    ResolverBlocklist, ResolverDnsbl, ResolverZone,
 )
 
 
@@ -295,3 +297,41 @@ class DeviceLocalAccountSerializer(NetBoxModelSerializer):
             "description", "tags", "custom_fields", "created", "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "name"]
+
+
+class ResolverZoneSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:resolverzone-detail")
+    device = DeviceSerializer(nested=True)
+    zone = ZoneSerializer(nested=True)
+
+    class Meta:
+        model = ResolverZone
+        fields = ["id", "url", "display", "device", "zone", "description", "tags", "custom_fields", "created", "last_updated"]
+        brief_fields = ["id", "url", "display", "device", "zone"]
+
+
+class ResolverBlocklistSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:resolverblocklist-detail")
+    device = DeviceSerializer(nested=True)
+
+    class Meta:
+        model = ResolverBlocklist
+        fields = ["id", "url", "display", "device", "name", "domains", "wildcard", "source", "description",
+                  "tags", "custom_fields", "created", "last_updated"]
+        brief_fields = ["id", "url", "display", "device", "name"]
+
+    def validate(self, data):
+        if "domains" in data:
+            data["domains"] = sorted({d.strip().lower().rstrip(".") for d in data["domains"] if d.strip()})
+        return super().validate(data)
+
+
+class ResolverDnsblSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:resolverdnsbl-detail")
+    device = DeviceSerializer(nested=True)
+
+    class Meta:
+        model = ResolverDnsbl
+        fields = ["id", "url", "display", "device", "enabled", "feeds", "lists", "whitelist", "nxdomain",
+                  "tags", "custom_fields", "created", "last_updated"]
+        brief_fields = ["id", "url", "display", "device", "enabled"]

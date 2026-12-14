@@ -2,6 +2,7 @@
 from dcim.models import Device, Interface
 from django import forms
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
+from netbox_dns.models import Zone
 from utilities.forms.fields import (
     DynamicModelChoiceField, DynamicModelMultipleChoiceField, TagFilterField,
 )
@@ -15,6 +16,7 @@ from .models import (
     DnsForwardZone, DNSResolverConfig, DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
     SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
     SystemTunable, WakeOnLanConfig, WakeOnLanTarget, DeviceAccessGroup, DeviceLocalAccount,
+    ResolverBlocklist, ResolverDnsbl, ResolverZone,
 )
 
 
@@ -350,3 +352,56 @@ class DeviceLocalAccountFilterForm(NetBoxModelFilterSetForm):
     enabled = forms.NullBooleanField(required=False)
     api_key = forms.NullBooleanField(required=False)
     tag = TagFilterField(DeviceLocalAccount)
+
+
+class ResolverZoneForm(NetBoxModelForm):
+    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    zone = DynamicModelChoiceField(queryset=Zone.objects.all())
+
+    fieldsets = (FieldSet("device", "zone", "description", name="Resolver zone"),)
+
+    class Meta:
+        model = ResolverZone
+        fields = ["device", "zone", "description", "tags"]
+
+
+class ResolverBlocklistForm(NetBoxModelForm):
+    device = DynamicModelChoiceField(queryset=Device.objects.all())
+
+    fieldsets = (FieldSet("device", "name", "domains", "wildcard", "source", "description", name="Resolver blocklist"),)
+
+    class Meta:
+        model = ResolverBlocklist
+        fields = ["device", "name", "domains", "wildcard", "source", "description", "tags"]
+
+
+class ResolverDnsblForm(NetBoxModelForm):
+    device = DynamicModelChoiceField(queryset=Device.objects.all())
+
+    fieldsets = (FieldSet("device", "enabled", "feeds", "lists", "whitelist", "nxdomain", name="Resolver DNSBL"),)
+
+    class Meta:
+        model = ResolverDnsbl
+        fields = ["device", "enabled", "feeds", "lists", "whitelist", "nxdomain", "tags"]
+
+
+class ResolverZoneFilterForm(NetBoxModelFilterSetForm):
+    model = ResolverZone
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
+    zone_id = DynamicModelMultipleChoiceField(queryset=Zone.objects.all(), required=False, label="Zone")
+    tag = TagFilterField(ResolverZone)
+
+
+class ResolverBlocklistFilterForm(NetBoxModelFilterSetForm):
+    model = ResolverBlocklist
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
+    wildcard = forms.NullBooleanField(required=False)
+    tag = TagFilterField(ResolverBlocklist)
+
+
+class ResolverDnsblFilterForm(NetBoxModelFilterSetForm):
+    model = ResolverDnsbl
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
+    enabled = forms.NullBooleanField(required=False)
+    nxdomain = forms.NullBooleanField(required=False)
+    tag = TagFilterField(ResolverDnsbl)

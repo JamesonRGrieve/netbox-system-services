@@ -9,6 +9,7 @@ version = "0.1.0"
 description = "Native NetBox source of truth for device management-plane services (SNMP, syslog, NTP, DNS resolver, system identity)"
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = ["netbox-plugin-dns>=1.5.8"]
 license = "AGPL-3.0-or-later"
 authors = [{ name = "Jameson" }]
 keywords = ["netbox", "netbox-plugin", "snmp", "syslog", "ntp", "dns", "management-plane"]
