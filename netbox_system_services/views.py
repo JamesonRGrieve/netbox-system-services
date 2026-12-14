@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from netbox.views import generic
 from . import filtersets, forms, models, tables
+from .detail import GenericDetailView
 
 
-class SystemConfigView(generic.ObjectView):
+class SystemConfigView(GenericDetailView):
     queryset = models.SystemConfig.objects.all()
 
 
@@ -28,7 +29,7 @@ class SystemConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.SystemConfigTable
 
 
-class SNMPConfigView(generic.ObjectView):
+class SNMPConfigView(GenericDetailView):
     queryset = models.SNMPConfig.objects.all()
 
 
@@ -53,7 +54,7 @@ class SNMPConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.SNMPConfigTable
 
 
-class SNMPCommunityView(generic.ObjectView):
+class SNMPCommunityView(GenericDetailView):
     queryset = models.SNMPCommunity.objects.all()
 
 
@@ -78,7 +79,7 @@ class SNMPCommunityBulkDeleteView(generic.BulkDeleteView):
     table = tables.SNMPCommunityTable
 
 
-class SNMPTrapTargetView(generic.ObjectView):
+class SNMPTrapTargetView(GenericDetailView):
     queryset = models.SNMPTrapTarget.objects.all()
 
 
@@ -103,7 +104,7 @@ class SNMPTrapTargetBulkDeleteView(generic.BulkDeleteView):
     table = tables.SNMPTrapTargetTable
 
 
-class SyslogConfigView(generic.ObjectView):
+class SyslogConfigView(GenericDetailView):
     queryset = models.SyslogConfig.objects.all()
 
 
@@ -128,7 +129,7 @@ class SyslogConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.SyslogConfigTable
 
 
-class SyslogServerView(generic.ObjectView):
+class SyslogServerView(GenericDetailView):
     queryset = models.SyslogServer.objects.all()
 
 
@@ -153,7 +154,7 @@ class SyslogServerBulkDeleteView(generic.BulkDeleteView):
     table = tables.SyslogServerTable
 
 
-class NTPConfigView(generic.ObjectView):
+class NTPConfigView(GenericDetailView):
     queryset = models.NTPConfig.objects.all()
 
 
@@ -178,7 +179,7 @@ class NTPConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.NTPConfigTable
 
 
-class NTPServerView(generic.ObjectView):
+class NTPServerView(GenericDetailView):
     queryset = models.NTPServer.objects.all()
 
 
@@ -203,7 +204,7 @@ class NTPServerBulkDeleteView(generic.BulkDeleteView):
     table = tables.NTPServerTable
 
 
-class DNSResolverConfigView(generic.ObjectView):
+class DNSResolverConfigView(GenericDetailView):
     queryset = models.DNSResolverConfig.objects.all()
 
 
@@ -228,7 +229,7 @@ class DNSResolverConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.DNSResolverConfigTable
 
 
-class DnsForwardZoneView(generic.ObjectView):
+class DnsForwardZoneView(GenericDetailView):
     queryset = models.DnsForwardZone.objects.all()
 
 
@@ -253,7 +254,7 @@ class DnsForwardZoneBulkDeleteView(generic.BulkDeleteView):
     table = tables.DnsForwardZoneTable
 
 
-class SystemTunableView(generic.ObjectView):
+class SystemTunableView(GenericDetailView):
     queryset = models.SystemTunable.objects.all()
 
 
@@ -278,7 +279,7 @@ class SystemTunableBulkDeleteView(generic.BulkDeleteView):
     table = tables.SystemTunableTable
 
 
-class DynamicDNSRecordView(generic.ObjectView):
+class DynamicDNSRecordView(GenericDetailView):
     queryset = models.DynamicDNSRecord.objects.all()
 
 
@@ -303,7 +304,7 @@ class DynamicDNSRecordBulkDeleteView(generic.BulkDeleteView):
     table = tables.DynamicDNSRecordTable
 
 
-class HostMemoryConfigView(generic.ObjectView):
+class HostMemoryConfigView(GenericDetailView):
     queryset = models.HostMemoryConfig.objects.all()
 
 
@@ -328,7 +329,7 @@ class HostMemoryConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.HostMemoryConfigTable
 
 
-class WakeOnLanConfigView(generic.ObjectView):
+class WakeOnLanConfigView(GenericDetailView):
     queryset = models.WakeOnLanConfig.objects.all()
 
 
@@ -353,7 +354,7 @@ class WakeOnLanConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.WakeOnLanConfigTable
 
 
-class WakeOnLanTargetView(generic.ObjectView):
+class WakeOnLanTargetView(GenericDetailView):
     queryset = models.WakeOnLanTarget.objects.all()
 
 
@@ -378,7 +379,7 @@ class WakeOnLanTargetBulkDeleteView(generic.BulkDeleteView):
     table = tables.WakeOnLanTargetTable
 
 
-class DeviceAccessGroupView(generic.ObjectView):
+class DeviceAccessGroupView(GenericDetailView):
     queryset = models.DeviceAccessGroup.objects.all()
 
 
@@ -403,7 +404,7 @@ class DeviceAccessGroupBulkDeleteView(generic.BulkDeleteView):
     table = tables.DeviceAccessGroupTable
 
 
-class DeviceLocalAccountView(generic.ObjectView):
+class DeviceLocalAccountView(GenericDetailView):
     queryset = models.DeviceLocalAccount.objects.all()
 
 
@@ -428,7 +429,7 @@ class DeviceLocalAccountBulkDeleteView(generic.BulkDeleteView):
     table = tables.DeviceLocalAccountTable
 
 
-class ResolverZoneView(generic.ObjectView):
+class ResolverZoneView(GenericDetailView):
     queryset = models.ResolverZone.objects.all()
 
 
@@ -453,7 +454,7 @@ class ResolverZoneBulkDeleteView(generic.BulkDeleteView):
     table = tables.ResolverZoneTable
 
 
-class ResolverBlocklistView(generic.ObjectView):
+class ResolverBlocklistView(GenericDetailView):
     queryset = models.ResolverBlocklist.objects.all()
 
 
@@ -478,7 +479,7 @@ class ResolverBlocklistBulkDeleteView(generic.BulkDeleteView):
     table = tables.ResolverBlocklistTable
 
 
-class ResolverDnsblView(generic.ObjectView):
+class ResolverDnsblView(GenericDetailView):
     queryset = models.ResolverDnsbl.objects.all()
 
 
