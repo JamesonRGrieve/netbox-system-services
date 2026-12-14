@@ -14,7 +14,9 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
 from django.urls import reverse
+from extras.managers import NetBoxTaggableManager
 from netbox.models import NetBoxModel
+from taggit.managers import TaggableManager
 from .choices import (
     DNSForwardBackendChoices, DNSResolverModeChoices, SNMPAccessChoices, SNMPVersionChoices,
     SyslogFacilityChoices, SyslogSeverityChoices, SyslogTransportChoices, WakeOnLanModeChoices,
@@ -798,6 +800,15 @@ class ResolverZone(NetBoxModel):
 
     device = models.ForeignKey("dcim.Device", on_delete=models.CASCADE, related_name="system_resolver_zones")
     zone = models.ForeignKey("netbox_dns.Zone", on_delete=models.CASCADE, related_name="system_resolver_zones")
+    # netbox-pf keeps its own ResolverZone until N5 copies the rows here and pf drops it. Both use
+    # Tag.resolverzone_set by default, which NetBox's system check refuses (fields.E304), so this
+    # model's tags take a reverse accessor of their own.
+    tags = TaggableManager(
+        through="extras.TaggedItem",
+        ordering=("weight", "name"),
+        manager=NetBoxTaggableManager,
+        related_name="netbox_system_services_resolverzones",
+    )
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
