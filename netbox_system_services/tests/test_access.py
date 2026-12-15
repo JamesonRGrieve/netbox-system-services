@@ -7,6 +7,7 @@ from django.db import transaction
 from django.db.models.deletion import RestrictedError
 from django.db.utils import IntegrityError
 from django.test import TestCase
+from netbox_services.orm import manager
 from utilities.testing import APIViewTestCases, create_test_device
 from netbox_system_services.models import DeviceAccessGroup, DeviceLocalAccount
 
@@ -19,7 +20,7 @@ class DeviceAccessGroupModelTest(TestCase):
         cls.device = create_test_device("fw1")
 
     def test_create_str_url_and_privileges(self):
-        g = DeviceAccessGroup.objects.create(
+        g = manager(DeviceAccessGroup).create(
             device=self.device, name="readonly", privileges=["page-all", "user-config-readonly"]
         )
         g.full_clean()
@@ -29,16 +30,16 @@ class DeviceAccessGroupModelTest(TestCase):
         self.assertEqual(g.privileges, ["page-all", "user-config-readonly"])
 
     def test_privileges_default_empty(self):
-        self.assertEqual(DeviceAccessGroup.objects.create(device=self.device, name="g").privileges, [])
+        self.assertEqual(manager(DeviceAccessGroup).create(device=self.device, name="g").privileges, [])
 
     def test_unique_per_device(self):
-        DeviceAccessGroup.objects.create(device=self.device, name="readonly")
+        manager(DeviceAccessGroup).create(device=self.device, name="readonly")
         with self.assertRaises(IntegrityError), transaction.atomic():
-            DeviceAccessGroup.objects.create(device=self.device, name="readonly")
+            manager(DeviceAccessGroup).create(device=self.device, name="readonly")
 
     def test_same_name_on_another_device(self):
-        DeviceAccessGroup.objects.create(device=self.device, name="readonly")
-        DeviceAccessGroup.objects.create(device=create_test_device("fw2"), name="readonly").full_clean()
+        manager(DeviceAccessGroup).create(device=self.device, name="readonly")
+        manager(DeviceAccessGroup).create(device=create_test_device("fw2"), name="readonly").full_clean()
 
     def test_name_rule(self):
         for bad in ("has space", "x" * 33, "semi;colon"):
@@ -51,8 +52,8 @@ class DeviceLocalAccountModelTest(TestCase):
     def setUpTestData(cls):
         cls.device = create_test_device("fw1")
         cls.other = create_test_device("fw2")
-        cls.group = DeviceAccessGroup.objects.create(device=cls.device, name="readonly")
-        cls.foreign_group = DeviceAccessGroup.objects.create(device=cls.other, name="readonly")
+        cls.group = manager(DeviceAccessGroup).create(device=cls.device, name="readonly")
+        cls.foreign_group = manager(DeviceAccessGroup).create(device=cls.other, name="readonly")
 
     def account(self, **kw):
         return DeviceLocalAccount(**{"device": self.device, "name": "readonly", "group": self.group, **kw})
@@ -112,8 +113,8 @@ class DeviceLocalAccountModelTest(TestCase):
     def test_device_delete_cascades(self):
         self.account().save()
         self.device.delete()
-        self.assertFalse(DeviceLocalAccount.objects.exists())
-        self.assertFalse(DeviceAccessGroup.objects.filter(name="readonly", device__name="fw1").exists())
+        self.assertFalse(manager(DeviceLocalAccount).exists())
+        self.assertFalse(manager(DeviceAccessGroup).filter(name="readonly", device__name="fw1").exists())
 
 
 _CRUD = (
@@ -137,7 +138,7 @@ class DeviceAccessGroupAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         d = create_test_device("fw-api")
-        DeviceAccessGroup.objects.bulk_create([DeviceAccessGroup(device=d, name=f"g{i}") for i in range(3)])
+        manager(DeviceAccessGroup).bulk_create([DeviceAccessGroup(device=d, name=f"g{i}") for i in range(3)])
         cls.create_data = [
             {"device": d.pk, "name": "readonly", "privileges": ["page-all", "user-config-readonly"]},
             {"device": d.pk, "name": "iac", "privileges": ["page-all"]},
@@ -153,8 +154,8 @@ class DeviceLocalAccountAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         d = create_test_device("fw-api")
-        g = DeviceAccessGroup.objects.create(device=d, name="readonly")
-        DeviceLocalAccount.objects.bulk_create([DeviceLocalAccount(device=d, name=f"u{i}", group=g) for i in range(3)])
+        g = manager(DeviceAccessGroup).create(device=d, name="readonly")
+        manager(DeviceLocalAccount).bulk_create([DeviceLocalAccount(device=d, name=f"u{i}", group=g) for i in range(3)])
         cls.create_data = [
             {"device": d.pk, "name": "readonly", "group": g.pk, "api_key": True, "secret_ref": REF},
             {"device": d.pk, "name": "audit", "group": g.pk, "enabled": False},
@@ -163,7 +164,7 @@ class DeviceLocalAccountAPITest(_PluginAPI, *_CRUD):
 
     def test_api_rejects_key_without_secret_ref(self):
         self.add_permissions("netbox_system_services.add_devicelocalaccount")
-        g = DeviceAccessGroup.objects.get(name="readonly")
+        g = manager(DeviceAccessGroup).get(name="readonly")
         r = self.client.post(
             self._get_list_url(),
             {"device": g.device_id, "name": "nokey", "group": g.pk, "api_key": True},
