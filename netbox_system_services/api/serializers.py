@@ -620,7 +620,7 @@ class SiteDefaultsSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = SiteDefaults
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -641,8 +641,8 @@ class SiteDefaultsSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "site"]
+        )
+        brief_fields = ("id", "url", "display", "site")
 
     def to_internal_value(self, data):
         # Normalize before the field validators run (design rule 11), as SiteDefaults.clean_fields does.

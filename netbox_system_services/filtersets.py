@@ -354,7 +354,7 @@ class SiteDefaultsFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = SiteDefaults
-        fields = ["id", "dns_search_domain", "syslog_host", "syslog_transport", "snmp_community_name", "snmp_trap_host"]
+        fields = ("id", "dns_search_domain", "syslog_host", "syslog_transport", "snmp_community_name", "snmp_trap_host")
 
     def search(self, queryset: QuerySet[SiteDefaults], name: str, value: str) -> QuerySet[SiteDefaults]:
         return queryset.filter(Q(site__name__icontains=value) | Q(dns_search_domain__icontains=value))

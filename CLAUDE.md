@@ -95,6 +95,8 @@ repeating data hangs off them as FK child rows.
 - **SiteDefaults** (1:1 `dcim.Site`, N9): the site-wide defaults a device's own config overrides — `dns_upstream` (ordered IPs), `dns_search_domain`, `ntp_servers` (ordered, order kept on dedupe), `syslog_host`/`syslog_port`/`syslog_transport`, `snmp_community_name` (OpenBao key, set = SNMP on), `snmp_contact`, `snmp_location`, `snmp_trap_host`/`snmp_trap_port`, `login_banner`. Every field is blank by default: blank = the reader's own default applies (514, UDP, 162, the site's physical address). Typed home of the retired site custom fields. It is a site default, not a second sysContact/sysLocation: a device's `SystemConfig` value wins where set.
 
 `netbox-plugin-dns` is a hard dependency (ResolverZone's FK), so `netbox_dns` loads before this plugin in `PLUGINS`.
+`netbox-services` is one too (`required_plugins = ("netbox_services",)`, card 593): tests reach the ORM through
+`netbox_services.orm` (`manager`, `all_of`), which keeps them inside the strict type-error ratchet.
 
 ---
 

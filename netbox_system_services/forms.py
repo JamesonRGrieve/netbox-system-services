@@ -511,7 +511,7 @@ class SiteDefaultsForm(NetBoxModelForm):
 
     class Meta:
         model = SiteDefaults
-        fields = [
+        fields = (
             "site",
             "dns_upstream",
             "dns_search_domain",
@@ -526,7 +526,7 @@ class SiteDefaultsForm(NetBoxModelForm):
             "snmp_trap_port",
             "login_banner",
             "tags",
-        ]
+        )
 
 
 class SiteDefaultsFilterForm(NetBoxModelFilterSetForm):
