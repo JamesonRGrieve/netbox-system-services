@@ -28,5 +28,6 @@ router.register("device-local-accounts", views.DeviceLocalAccountViewSet)
 router.register("resolver-zones", views.ResolverZoneViewSet)
 router.register("resolver-blocklists", views.ResolverBlocklistViewSet)
 router.register("resolver-dnsbl", views.ResolverDnsblViewSet)
+router.register("site-defaults", views.SiteDefaultsViewSet)
 
 urlpatterns = router.urls

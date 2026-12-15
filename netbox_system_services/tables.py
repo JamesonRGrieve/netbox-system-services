@@ -21,6 +21,7 @@ from .models import (
     DeviceLocalAccount,
     ResolverBlocklist,
     ResolverDnsbl,
+    SiteDefaults,
     ResolverZone,
 )
 
@@ -379,3 +380,31 @@ class ResolverDnsblTable(NetBoxTable):
             "last_updated",
         )
         default_columns = ("device", "enabled", "feeds", "nxdomain")
+
+
+class SiteDefaultsTable(NetBoxTable):
+    site = tables.Column(linkify=True)
+    tags = columns.TagColumn(url_name="plugins:netbox_system_services:sitedefaults_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = SiteDefaults
+        fields = (
+            "pk",
+            "id",
+            "site",
+            "dns_upstream",
+            "dns_search_domain",
+            "ntp_servers",
+            "syslog_host",
+            "syslog_port",
+            "syslog_transport",
+            "snmp_community_name",
+            "snmp_contact",
+            "snmp_location",
+            "snmp_trap_host",
+            "snmp_trap_port",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = ("site", "dns_upstream", "ntp_servers", "syslog_host", "snmp_community_name")

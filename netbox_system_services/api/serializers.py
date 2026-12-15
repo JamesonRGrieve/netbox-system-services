@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-from dcim.api.serializers import DeviceSerializer, InterfaceSerializer
+from dcim.api.serializers import DeviceSerializer, InterfaceSerializer, SiteSerializer
 from netbox_dns.api.serializers import ZoneSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
-from ..models import _normalize_domains, _normalize_feeds
+from ..models import _normalize_domain, _normalize_domains, _normalize_feeds, _normalize_servers
 from ..models import (
     DeviceCLILine,
     DnsForwardZone,
@@ -27,6 +27,7 @@ from ..models import (
     DeviceLocalAccount,
     ResolverBlocklist,
     ResolverDnsbl,
+    SiteDefaults,
     ResolverZone,
 )
 
@@ -610,4 +611,43 @@ class ResolverDnsblSerializer(NetBoxModelSerializer):
             data = {**data, "feeds": _normalize_feeds(data["feeds"])}
         if isinstance(data.get("whitelist"), list):
             data = {**data, "whitelist": _normalize_domains(data["whitelist"])}
+        return super().to_internal_value(data)
+
+
+class SiteDefaultsSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:sitedefaults-detail")
+    site = SiteSerializer(nested=True)
+
+    class Meta:
+        model = SiteDefaults
+        fields = [
+            "id",
+            "url",
+            "display",
+            "site",
+            "dns_upstream",
+            "dns_search_domain",
+            "ntp_servers",
+            "syslog_host",
+            "syslog_port",
+            "syslog_transport",
+            "snmp_community_name",
+            "snmp_contact",
+            "snmp_location",
+            "snmp_trap_host",
+            "snmp_trap_port",
+            "login_banner",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
+        brief_fields = ["id", "url", "display", "site"]
+
+    def to_internal_value(self, data):
+        # Normalize before the field validators run (design rule 11), as SiteDefaults.clean_fields does.
+        if isinstance(data.get("dns_search_domain"), str):
+            data = {**data, "dns_search_domain": _normalize_domain(data["dns_search_domain"])}
+        if isinstance(data.get("ntp_servers"), list):
+            data = {**data, "ntp_servers": _normalize_servers(data["ntp_servers"])}
         return super().to_internal_value(data)

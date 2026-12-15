@@ -9,6 +9,7 @@ community/trap models keep only a *logical name/ref* that keys the actual secret
 """
 
 import re
+from collections.abc import Iterable
 
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
@@ -157,10 +158,10 @@ class SystemConfig(NetBoxModel):
         ordering = ["device"]
         verbose_name = "System Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"System: {self.device}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:systemconfig", args=[self.pk])
 
 
@@ -178,10 +179,10 @@ class SNMPConfig(NetBoxModel):
         ordering = ["device"]
         verbose_name = "SNMP Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"SNMP: {self.device}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:snmpconfig", args=[self.pk])
 
 
@@ -205,10 +206,10 @@ class SNMPCommunity(NetBoxModel):
             ),
         ]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.snmp_config.device}: {self.name} ({self.access})"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:snmpcommunity", args=[self.pk])
 
     def get_access_color(self):
@@ -231,10 +232,10 @@ class SNMPTrapTarget(NetBoxModel):
         ordering = ["snmp_config", "target", "port"]
         verbose_name = "SNMP Trap Target"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.snmp_config.device}: trap → {self.target}:{self.port}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:snmptraptarget", args=[self.pk])
 
 
@@ -253,10 +254,10 @@ class SyslogConfig(NetBoxModel):
         ordering = ["device"]
         verbose_name = "Syslog Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Syslog: {self.device}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:syslogconfig", args=[self.pk])
 
     def get_severity_color(self):
@@ -275,10 +276,10 @@ class SyslogServer(NetBoxModel):
         ordering = ["syslog_config", "host", "port"]
         verbose_name = "Syslog Server"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.syslog_config.device}: {self.host}:{self.port}/{self.transport}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:syslogserver", args=[self.pk])
 
 
@@ -295,10 +296,10 @@ class NTPConfig(NetBoxModel):
         ordering = ["device"]
         verbose_name = "NTP Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"NTP: {self.device}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:ntpconfig", args=[self.pk])
 
 
@@ -314,10 +315,10 @@ class NTPServer(NetBoxModel):
         ordering = ["ntp_config", "host"]
         verbose_name = "NTP Server"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.ntp_config.device}: {self.host}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:ntpserver", args=[self.pk])
 
 
@@ -345,10 +346,10 @@ class DNSResolverConfig(NetBoxModel):
         ordering = ["device"]
         verbose_name = "DNS Resolver Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"DNS resolver: {self.device}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:dnsresolverconfig", args=[self.pk])
 
     def get_mode_color(self):
@@ -381,10 +382,10 @@ class DnsForwardZone(NetBoxModel):
             ),
         ]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.domain} → {self.server}:{self.port}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:dnsforwardzone", args=[self.pk])
 
     def get_backend_color(self):
@@ -410,10 +411,10 @@ class SystemTunable(NetBoxModel):
             ),
         ]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.name}={self.value}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:systemtunable", args=[self.pk])
 
 
@@ -442,10 +443,10 @@ class DynamicDNSRecord(NetBoxModel):
             ),
         ]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.fqdn} ({self.service})"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:dynamicdnsrecord", args=[self.pk])
 
 
@@ -488,13 +489,13 @@ class HostMemoryConfig(NetBoxModel):
         ordering = ["device"]
         verbose_name = "Host Memory Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Host Memory: {self.device}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:hostmemoryconfig", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.zram_percent is not None and self.zram_size_mb is not None:
             raise ValidationError("zram_percent and zram_size_mb are mutually exclusive — set at most one.")
@@ -529,13 +530,13 @@ class WakeOnLanConfig(NetBoxModel):
         ordering = ["device"]
         verbose_name = "Wake-on-LAN Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"WoL: {self.device}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:wakeonlanconfig", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.interface is not None and self.interface.device_id != self.device_id:
             raise ValidationError("The wake interface must belong to this device.")
@@ -559,10 +560,10 @@ class WakeOnLanTarget(NetBoxModel):
             ),
         ]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.config.device} -> {self.target_device}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:wakeonlantarget", args=[self.pk])
 
 
@@ -585,10 +586,10 @@ class DnsHostAlias(NetBoxModel):
             ),
         ]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.hostname} -> {self.target}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:dnshostalias", args=[self.pk])
 
 
@@ -610,10 +611,10 @@ class DnsmasqHost(NetBoxModel):
             ),
         ]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.hostname} -> {self.ip_address}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:dnsmasqhost", args=[self.pk])
 
 
@@ -629,10 +630,10 @@ class DeviceCLILine(NetBoxModel):
         ordering = ["device", "weight"]
         verbose_name = "Device CLI Line"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.line[:60]}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:devicecliline", args=[self.pk])
 
 
@@ -669,10 +670,10 @@ class DeviceAccessGroup(NetBoxModel):
             ),
         ]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:deviceaccessgroup", args=[self.pk])
 
 
@@ -710,13 +711,13 @@ class DeviceLocalAccount(NetBoxModel):
             ),
         ]
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:devicelocalaccount", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.group_id is not None and self.device_id is not None and self.group.device_id != self.device_id:
             raise ValidationError({"group": "The group must belong to this account's device."})
@@ -739,12 +740,21 @@ validate_resolver_domain = RegexValidator(
 )
 
 
-def _normalize_domains(domains):
+def _normalize_domains(domains: Iterable[str] | None) -> list[str]:
     return sorted({d.strip().lower().rstrip(".") for d in domains or () if d.strip()})
 
 
-def _normalize_feeds(feeds):
+def _normalize_feeds(feeds: Iterable[str] | None) -> list[str]:
     return sorted({f.strip().lower() for f in feeds or () if f.strip()})
+
+
+def _normalize_servers(servers: Iterable[str] | None) -> list[str]:
+    """Strip, lower-case and dedupe server names, keeping their order (the first one listed is preferred)."""
+    return list(dict.fromkeys(s.strip().lower() for s in servers or () if s.strip()))
+
+
+def _normalize_domain(domain: str) -> str:
+    return domain.strip().rstrip(".").lower()
 
 
 class ResolverZone(NetBoxModel):
@@ -771,10 +781,10 @@ class ResolverZone(NetBoxModel):
             models.UniqueConstraint(fields=("device", "zone"), name="%(app_label)s_%(class)s_unique_device_zone"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.zone.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:resolverzone", args=[self.pk])
 
 
@@ -797,18 +807,18 @@ class ResolverBlocklist(NetBoxModel):
             models.UniqueConstraint(fields=("device", "name"), name="%(app_label)s_%(class)s_unique_device_name"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:resolverblocklist", args=[self.pk])
 
-    def clean_fields(self, exclude=None):
+    def clean_fields(self, exclude: set[str] | None = None) -> None:
         # Normalize before the field validators run, so "B.example.org." is stored as "b.example.org", not rejected.
         self.domains = _normalize_domains(self.domains)
         super().clean_fields(exclude)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if not self.domains:
             raise ValidationError({"domains": "A blocklist needs at least one domain."})
@@ -837,14 +847,84 @@ class ResolverDnsbl(NetBoxModel):
         verbose_name = "Resolver DNSBL"
         verbose_name_plural = "Resolver DNSBL"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.device}: DNSBL"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:resolverdnsbl", args=[self.pk])
 
-    def clean_fields(self, exclude=None):
+    def clean_fields(self, exclude: set[str] | None = None) -> None:
         # Normalize before the field validators run (see ResolverBlocklist.clean_fields).
         self.feeds = _normalize_feeds(self.feeds)
         self.whitelist = _normalize_domains(self.whitelist)
         super().clean_fields(exclude)
+
+
+class SiteDefaults(NetBoxModel):
+    """Site-wide management-plane defaults: upstream DNS, NTP, syslog, SNMP and the login banner (N9).
+    Typed home of the retired site custom fields. A device's own config (NTPConfig, SyslogConfig,
+    SNMPConfig, DNSResolverConfig, SystemConfig) overrides these; a blank field here means no default.
+
+    SECRET POLICY: `snmp_community_name` is the logical name that keys the community string in OpenBao,
+    never the string itself."""
+
+    site = models.OneToOneField("dcim.Site", on_delete=models.CASCADE, related_name="system_defaults")
+    dns_upstream = ArrayField(
+        models.GenericIPAddressField(), default=list, blank=True, help_text="Upstream DNS resolver addresses, in order."
+    )
+    dns_search_domain = models.CharField(
+        max_length=253,
+        blank=True,
+        validators=[validate_resolver_domain],
+        help_text="Search domain for unqualified lookups.",
+    )
+    ntp_servers = ArrayField(
+        models.CharField(max_length=255), default=list, blank=True, help_text="NTP servers (names or addresses), in order."
+    )
+    syslog_host = models.CharField(max_length=255, blank=True, help_text="Remote syslog host (name or address).")
+    syslog_port = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(65535)], help_text="Empty: 514."
+    )
+    syslog_transport = models.CharField(
+        max_length=4, choices=SyslogTransportChoices, blank=True, help_text="Empty: UDP."
+    )
+    snmp_community_name = models.CharField(
+        max_length=64,
+        blank=True,
+        help_text="Logical name of the read-only community in OpenBao (never the string). Set = SNMP enabled.",
+    )
+    snmp_contact = models.CharField(max_length=255, blank=True, help_text="SNMP sysContact.")
+    snmp_location = models.CharField(
+        max_length=255, blank=True, help_text="SNMP sysLocation. Empty: the site's physical address."
+    )
+    snmp_trap_host = models.CharField(max_length=255, blank=True, help_text="SNMP trap receiver (name or address).")
+    snmp_trap_port = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(65535)], help_text="Empty: 162."
+    )
+    login_banner = models.TextField(blank=True, help_text="SSH and console login banner.")
+
+    class Meta:
+        ordering = ("site",)
+        verbose_name = "Site Defaults"
+        verbose_name_plural = "Site Defaults"
+
+    def __str__(self) -> str:
+        return f"{self.site}: defaults"
+
+    def get_absolute_url(self) -> str:
+        return reverse("plugins:netbox_system_services:sitedefaults", args=[self.pk])
+
+    def clean_fields(self, exclude: set[str] | None = None) -> None:
+        # Normalize before the field validators run (design rule 11).
+        self.dns_search_domain = _normalize_domain(self.dns_search_domain)
+        self.ntp_servers = _normalize_servers(self.ntp_servers)
+        super().clean_fields(exclude)
+
+    def clean(self) -> None:
+        super().clean()
+        if self.syslog_port is not None and not self.syslog_host:
+            raise ValidationError({"syslog_port": "A port needs a syslog host."})
+        if self.syslog_transport and not self.syslog_host:
+            raise ValidationError({"syslog_transport": "A transport needs a syslog host."})
+        if self.snmp_trap_port is not None and not self.snmp_trap_host:
+            raise ValidationError({"snmp_trap_port": "A port needs a trap host."})

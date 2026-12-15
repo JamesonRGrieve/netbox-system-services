@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-from dcim.models import Device, Interface
+from dcim.models import Device, Interface, Site
 from django import forms
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
 from netbox_dns.models import Zone
@@ -40,6 +40,7 @@ from .models import (
     DeviceLocalAccount,
     ResolverBlocklist,
     ResolverDnsbl,
+    SiteDefaults,
     ResolverZone,
 )
 
@@ -493,3 +494,42 @@ class ResolverDnsblFilterForm(NetBoxModelFilterSetForm):
     enabled = forms.NullBooleanField(required=False)
     nxdomain = forms.NullBooleanField(required=False)
     tag = TagFilterField(ResolverDnsbl)
+
+
+class SiteDefaultsForm(NetBoxModelForm):
+    site = DynamicModelChoiceField(queryset=Site.objects.all())
+
+    fieldsets = (
+        FieldSet("site", name="Site"),
+        FieldSet("dns_upstream", "dns_search_domain", "ntp_servers", name="DNS and NTP"),
+        FieldSet("syslog_host", "syslog_port", "syslog_transport", name="Syslog"),
+        FieldSet(
+            "snmp_community_name", "snmp_contact", "snmp_location", "snmp_trap_host", "snmp_trap_port", name="SNMP"
+        ),
+        FieldSet("login_banner", name="Banner"),
+    )
+
+    class Meta:
+        model = SiteDefaults
+        fields = [
+            "site",
+            "dns_upstream",
+            "dns_search_domain",
+            "ntp_servers",
+            "syslog_host",
+            "syslog_port",
+            "syslog_transport",
+            "snmp_community_name",
+            "snmp_contact",
+            "snmp_location",
+            "snmp_trap_host",
+            "snmp_trap_port",
+            "login_banner",
+            "tags",
+        ]
+
+
+class SiteDefaultsFilterForm(NetBoxModelFilterSetForm):
+    model = SiteDefaults
+    site_id = DynamicModelMultipleChoiceField(queryset=Site.objects.all(), required=False, label="Site")
+    tag = TagFilterField(SiteDefaults)

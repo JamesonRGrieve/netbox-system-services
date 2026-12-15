@@ -502,3 +502,28 @@ class ResolverDnsblDeleteView(generic.ObjectDeleteView):
 class ResolverDnsblBulkDeleteView(generic.BulkDeleteView):
     queryset = models.ResolverDnsbl.objects.all()
     table = tables.ResolverDnsblTable
+
+
+class SiteDefaultsView(GenericDetailView):
+    queryset = models.SiteDefaults.objects.all()
+
+
+class SiteDefaultsListView(generic.ObjectListView):
+    queryset = models.SiteDefaults.objects.all()
+    table = tables.SiteDefaultsTable
+    filterset = filtersets.SiteDefaultsFilterSet
+    filterset_form = forms.SiteDefaultsFilterForm
+
+
+class SiteDefaultsEditView(generic.ObjectEditView):
+    queryset = models.SiteDefaults.objects.all()
+    form = forms.SiteDefaultsForm
+
+
+class SiteDefaultsDeleteView(generic.ObjectDeleteView):
+    queryset = models.SiteDefaults.objects.all()
+
+
+class SiteDefaultsBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.SiteDefaults.objects.all()
+    table = tables.SiteDefaultsTable

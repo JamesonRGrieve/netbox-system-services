@@ -24,6 +24,7 @@ from ..models import (
     DeviceLocalAccount,
     ResolverBlocklist,
     ResolverDnsbl,
+    SiteDefaults,
     ResolverZone,
 )
 from .serializers import (
@@ -49,6 +50,7 @@ from .serializers import (
     DeviceLocalAccountSerializer,
     ResolverBlocklistSerializer,
     ResolverDnsblSerializer,
+    SiteDefaultsSerializer,
     ResolverZoneSerializer,
 )
 
@@ -189,3 +191,9 @@ class ResolverDnsblViewSet(NetBoxModelViewSet):
     queryset = ResolverDnsbl.objects.prefetch_related("device", "tags")
     serializer_class = ResolverDnsblSerializer
     filterset_class = filtersets.ResolverDnsblFilterSet
+
+
+class SiteDefaultsViewSet(NetBoxModelViewSet):
+    queryset = SiteDefaults.objects.prefetch_related("site", "tags")
+    serializer_class = SiteDefaultsSerializer
+    filterset_class = filtersets.SiteDefaultsFilterSet
