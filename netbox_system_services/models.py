@@ -879,7 +879,10 @@ class SiteDefaults(NetBoxModel):
         help_text="Search domain for unqualified lookups.",
     )
     ntp_servers = ArrayField(
-        models.CharField(max_length=255), default=list, blank=True, help_text="NTP servers (names or addresses), in order."
+        models.CharField(max_length=255),
+        default=list,
+        blank=True,
+        help_text="NTP servers (names or addresses), in order.",
     )
     syslog_host = models.CharField(max_length=255, blank=True, help_text="Remote syslog host (name or address).")
     syslog_port = models.PositiveIntegerField(

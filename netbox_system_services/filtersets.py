@@ -345,7 +345,9 @@ class ResolverDnsblFilterSet(_DeviceFilterMixin):
 
 
 class SiteDefaultsFilterSet(NetBoxModelFilterSet):
-    site_id = django_filters.ModelMultipleChoiceFilter(field_name="site", queryset=Site.objects.all(), label="Site (ID)")
+    site_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="site", queryset=Site.objects.all(), label="Site (ID)"
+    )
     site = django_filters.ModelMultipleChoiceFilter(
         field_name="site__slug", to_field_name="slug", queryset=Site.objects.all(), label="Site (slug)"
     )
