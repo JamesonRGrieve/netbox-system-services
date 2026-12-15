@@ -6,11 +6,7 @@ def _item(model, label):
     return PluginMenuItem(
         link=f"plugins:netbox_system_services:{model}_list",
         link_text=label,
-        buttons=[
-            PluginMenuButton(
-                f"plugins:netbox_system_services:{model}_add", "Add", "mdi mdi-plus-thick"
-            )
-        ],
+        buttons=[PluginMenuButton(f"plugins:netbox_system_services:{model}_add", "Add", "mdi mdi-plus-thick")],
     )
 
 

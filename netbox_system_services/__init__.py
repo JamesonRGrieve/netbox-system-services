@@ -12,6 +12,7 @@ here — only a logical *name*/*ref* that keys the actual secret in OpenBao. Aut
 zones are out of scope (they are netbox-dns's job); this models only the resolver the device
 itself uses.
 """
+
 from netbox.plugins import PluginConfig
 
 __version__ = "0.0.1"

@@ -5,11 +5,29 @@ from netbox.api.serializers import NetBoxModelSerializer
 from rest_framework import serializers
 from ..models import _normalize_domains, _normalize_feeds
 from ..models import (
-    DeviceCLILine, DnsForwardZone, DnsHostAlias, DnsmasqHost, DNSResolverConfig,
-    DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
-    SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
-    SystemTunable, WakeOnLanConfig, WakeOnLanTarget, DeviceAccessGroup, DeviceLocalAccount,
-    ResolverBlocklist, ResolverDnsbl, ResolverZone,
+    DeviceCLILine,
+    DnsForwardZone,
+    DnsHostAlias,
+    DnsmasqHost,
+    DNSResolverConfig,
+    DynamicDNSRecord,
+    HostMemoryConfig,
+    NTPConfig,
+    NTPServer,
+    SNMPCommunity,
+    SNMPConfig,
+    SNMPTrapTarget,
+    SyslogConfig,
+    SyslogServer,
+    SystemConfig,
+    SystemTunable,
+    WakeOnLanConfig,
+    WakeOnLanTarget,
+    DeviceAccessGroup,
+    DeviceLocalAccount,
+    ResolverBlocklist,
+    ResolverDnsbl,
+    ResolverZone,
 )
 
 
@@ -20,11 +38,25 @@ class SystemConfigSerializer(NetBoxModelSerializer):
     class Meta:
         model = SystemConfig
         fields = [
-            "id", "url", "display", "device", "fqdn", "default_gateway", "location", "contact",
-            "ssh_port", "ssh_password_auth", "ssh_allow_users",
-            "ssh_proxy_host", "ssh_proxy_port", "ssh_proxy_user", "ssh_proxy_identity",
-            "tags", "custom_fields", "created", "last_updated",
-        
+            "id",
+            "url",
+            "display",
+            "device",
+            "fqdn",
+            "default_gateway",
+            "location",
+            "contact",
+            "ssh_port",
+            "ssh_password_auth",
+            "ssh_allow_users",
+            "ssh_proxy_host",
+            "ssh_proxy_port",
+            "ssh_proxy_user",
+            "ssh_proxy_identity",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
             "ssh_host",
             "ssh_user",
             "ssh_identity",
@@ -56,8 +88,16 @@ class SNMPConfigSerializer(NetBoxModelSerializer):
     class Meta:
         model = SNMPConfig
         fields = [
-            "id", "url", "display", "device", "enabled", "listen_interface",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "enabled",
+            "listen_interface",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "enabled"]
 
@@ -69,8 +109,17 @@ class SNMPCommunitySerializer(NetBoxModelSerializer):
     class Meta:
         model = SNMPCommunity
         fields = [
-            "id", "url", "display", "snmp_config", "name", "access", "restricted",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "snmp_config",
+            "name",
+            "access",
+            "restricted",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "name", "access"]
 
@@ -82,8 +131,18 @@ class SNMPTrapTargetSerializer(NetBoxModelSerializer):
     class Meta:
         model = SNMPTrapTarget
         fields = [
-            "id", "url", "display", "snmp_config", "target", "port", "version", "community_ref",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "snmp_config",
+            "target",
+            "port",
+            "version",
+            "community_ref",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "target", "port"]
 
@@ -95,8 +154,18 @@ class SyslogConfigSerializer(NetBoxModelSerializer):
     class Meta:
         model = SyslogConfig
         fields = [
-            "id", "url", "display", "device", "severity", "facility", "retention_days",
-            "filter_string", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "severity",
+            "facility",
+            "retention_days",
+            "filter_string",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "severity"]
 
@@ -108,8 +177,17 @@ class SyslogServerSerializer(NetBoxModelSerializer):
     class Meta:
         model = SyslogServer
         fields = [
-            "id", "url", "display", "syslog_config", "host", "port", "transport",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "syslog_config",
+            "host",
+            "port",
+            "transport",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "host", "port"]
 
@@ -121,8 +199,17 @@ class NTPConfigSerializer(NetBoxModelSerializer):
     class Meta:
         model = NTPConfig
         fields = [
-            "id", "url", "display", "device", "enabled", "broadcast", "serve_lan",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "enabled",
+            "broadcast",
+            "serve_lan",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "enabled"]
 
@@ -134,21 +221,40 @@ class NTPServerSerializer(NetBoxModelSerializer):
     class Meta:
         model = NTPServer
         fields = [
-            "id", "url", "display", "ntp_config", "host", "prefer",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "ntp_config",
+            "host",
+            "prefer",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "host", "prefer"]
 
 
 class DNSResolverConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:dnsresolverconfig-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:dnsresolverconfig-detail"
+    )
     device = DeviceSerializer(nested=True)
 
     class Meta:
         model = DNSResolverConfig
         fields = [
-            "id", "url", "display", "device", "mode", "nameservers", "search_domains",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "mode",
+            "nameservers",
+            "search_domains",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "mode"]
 
@@ -160,8 +266,20 @@ class DnsForwardZoneSerializer(NetBoxModelSerializer):
     class Meta:
         model = DnsForwardZone
         fields = [
-            "id", "url", "display", "device", "domain", "server", "port", "backend",
-            "tcp_upstream", "description", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "domain",
+            "server",
+            "port",
+            "backend",
+            "tcp_upstream",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "domain", "server"]
 
@@ -173,63 +291,120 @@ class SystemTunableSerializer(NetBoxModelSerializer):
     class Meta:
         model = SystemTunable
         fields = [
-            "id", "url", "display", "device", "name", "value", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "name",
+            "value",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "name", "value"]
 
 
 class DynamicDNSRecordSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:dynamicdnsrecord-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:dynamicdnsrecord-detail"
+    )
     device = DeviceSerializer(nested=True)
 
     class Meta:
         model = DynamicDNSRecord
         fields = [
-            "id", "url", "display", "device", "fqdn", "zone", "service", "credential_ref",
-            "check_ip_method", "enabled", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "fqdn",
+            "zone",
+            "service",
+            "credential_ref",
+            "check_ip_method",
+            "enabled",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "fqdn", "service"]
 
 
 class HostMemoryConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:hostmemoryconfig-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:hostmemoryconfig-detail"
+    )
     device = DeviceSerializer(nested=True)
 
     class Meta:
         model = HostMemoryConfig
         fields = [
-            "id", "url", "display", "device", "swappiness", "swap_file_size_mb", "zram_percent",
-            "zram_size_mb", "zram_algorithm", "zram_priority",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "swappiness",
+            "swap_file_size_mb",
+            "zram_percent",
+            "zram_size_mb",
+            "zram_algorithm",
+            "zram_priority",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device"]
 
 
 class WakeOnLanConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:wakeonlanconfig-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:wakeonlanconfig-detail"
+    )
     device = DeviceSerializer(nested=True)
     interface = InterfaceSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
         model = WakeOnLanConfig
         fields = [
-            "id", "url", "display", "device", "enabled", "interface", "mode", "is_waker",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "enabled",
+            "interface",
+            "mode",
+            "is_waker",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "is_waker"]
 
 
 class WakeOnLanTargetSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:wakeonlantarget-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:wakeonlantarget-detail"
+    )
     config = WakeOnLanConfigSerializer(nested=True)
     target_device = DeviceSerializer(nested=True)
 
     class Meta:
         model = WakeOnLanTarget
         fields = [
-            "id", "url", "display", "config", "target_device",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "config",
+            "target_device",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "config", "target_device"]
 
@@ -241,8 +416,17 @@ class DnsHostAliasSerializer(NetBoxModelSerializer):
     class Meta:
         model = DnsHostAlias
         fields = [
-            "id", "url", "display", "device", "hostname", "target", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "hostname",
+            "target",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "hostname", "target"]
 
@@ -254,8 +438,17 @@ class DnsmasqHostSerializer(NetBoxModelSerializer):
     class Meta:
         model = DnsmasqHost
         fields = [
-            "id", "url", "display", "device", "hostname", "ip_address", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "hostname",
+            "ip_address",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "hostname", "ip_address"]
 
@@ -267,35 +460,69 @@ class DeviceCLILineSerializer(NetBoxModelSerializer):
     class Meta:
         model = DeviceCLILine
         fields = [
-            "id", "url", "display", "device", "line", "weight", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "line",
+            "weight",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "weight"]
 
 
 class DeviceAccessGroupSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:deviceaccessgroup-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:deviceaccessgroup-detail"
+    )
     device = DeviceSerializer(nested=True)
 
     class Meta:
         model = DeviceAccessGroup
         fields = [
-            "id", "url", "display", "device", "name", "privileges", "description",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "name",
+            "privileges",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "name"]
 
 
 class DeviceLocalAccountSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:devicelocalaccount-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:devicelocalaccount-detail"
+    )
     device = DeviceSerializer(nested=True)
     group = DeviceAccessGroupSerializer(nested=True)
 
     class Meta:
         model = DeviceLocalAccount
         fields = [
-            "id", "url", "display", "device", "name", "group", "enabled", "api_key", "secret_ref",
-            "description", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "device",
+            "name",
+            "group",
+            "enabled",
+            "api_key",
+            "secret_ref",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "device", "name"]
 
@@ -307,18 +534,44 @@ class ResolverZoneSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = ResolverZone
-        fields = ["id", "url", "display", "device", "zone", "description", "tags", "custom_fields", "created", "last_updated"]
+        fields = [
+            "id",
+            "url",
+            "display",
+            "device",
+            "zone",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
         brief_fields = ["id", "url", "display", "device", "zone"]
 
 
 class ResolverBlocklistSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:resolverblocklist-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:resolverblocklist-detail"
+    )
     device = DeviceSerializer(nested=True)
 
     class Meta:
         model = ResolverBlocklist
-        fields = ["id", "url", "display", "device", "name", "domains", "wildcard", "source", "description",
-                  "tags", "custom_fields", "created", "last_updated"]
+        fields = [
+            "id",
+            "url",
+            "display",
+            "device",
+            "name",
+            "domains",
+            "wildcard",
+            "source",
+            "description",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
         brief_fields = ["id", "url", "display", "device", "name"]
 
     def to_internal_value(self, data):
@@ -334,8 +587,21 @@ class ResolverDnsblSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = ResolverDnsbl
-        fields = ["id", "url", "display", "device", "enabled", "feeds", "lists", "whitelist", "nxdomain",
-                  "tags", "custom_fields", "created", "last_updated"]
+        fields = [
+            "id",
+            "url",
+            "display",
+            "device",
+            "enabled",
+            "feeds",
+            "lists",
+            "whitelist",
+            "nxdomain",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
         brief_fields = ["id", "url", "display", "device", "enabled"]
 
     def to_internal_value(self, data):

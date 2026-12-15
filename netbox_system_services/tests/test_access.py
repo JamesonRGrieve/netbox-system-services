@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Device access groups and local accounts, against a real DB (no mocks): constraints, the
 group-on-the-same-device rule, and the secret_ref rules (a path to a tier leaf, never a key)."""
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models.deletion import RestrictedError
@@ -82,8 +83,14 @@ class DeviceLocalAccountModelTest(TestCase):
         self.assertIn("secret_ref", cm.exception.message_dict)
 
     def test_secret_ref_shape(self):
-        for bad in ("/prod/x/readonly", "prod/x/readonly/", "prod//readonly", "Prod/x/readonly",
-                    "prod/../readonly", "prod/x y/readonly"):
+        for bad in (
+            "/prod/x/readonly",
+            "prod/x/readonly/",
+            "prod//readonly",
+            "Prod/x/readonly",
+            "prod/../readonly",
+            "prod/x y/readonly",
+        ):
             with self.subTest(bad=bad), self.assertRaises(ValidationError):
                 self.account(api_key=True, secret_ref=bad).full_clean()
 
@@ -157,7 +164,11 @@ class DeviceLocalAccountAPITest(_PluginAPI, *_CRUD):
     def test_api_rejects_key_without_secret_ref(self):
         self.add_permissions("netbox_system_services.add_devicelocalaccount")
         g = DeviceAccessGroup.objects.get(name="readonly")
-        r = self.client.post(self._get_list_url(), {"device": g.device_id, "name": "nokey", "group": g.pk,
-                                                    "api_key": True}, format="json", **self.header)
+        r = self.client.post(
+            self._get_list_url(),
+            {"device": g.device_id, "name": "nokey", "group": g.pk, "api_key": True},
+            format="json",
+            **self.header,
+        )
         self.assertEqual(r.status_code, 400)
         self.assertIn("secret_ref", r.data)

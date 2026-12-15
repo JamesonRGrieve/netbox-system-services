@@ -2,10 +2,26 @@
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 from .models import (
-    DnsForwardZone, DNSResolverConfig, DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
-    SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
-    SystemTunable, WakeOnLanConfig, WakeOnLanTarget, DeviceAccessGroup, DeviceLocalAccount,
-    ResolverBlocklist, ResolverDnsbl, ResolverZone,
+    DnsForwardZone,
+    DNSResolverConfig,
+    DynamicDNSRecord,
+    HostMemoryConfig,
+    NTPConfig,
+    NTPServer,
+    SNMPCommunity,
+    SNMPConfig,
+    SNMPTrapTarget,
+    SyslogConfig,
+    SyslogServer,
+    SystemConfig,
+    SystemTunable,
+    WakeOnLanConfig,
+    WakeOnLanTarget,
+    DeviceAccessGroup,
+    DeviceLocalAccount,
+    ResolverBlocklist,
+    ResolverDnsbl,
+    ResolverZone,
 )
 
 
@@ -15,7 +31,26 @@ class SystemConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SystemConfig
-        fields = ("pk", "id", "device", "fqdn", "default_gateway", "ssh_port", "ssh_password_auth", "location", "contact", "tags", "created", "last_updated", "ssh_host", "ssh_user", "vlan_trunk", "dhcp_engine", "config_history_count", "allow_unsupported_transceiver",)
+        fields = (
+            "pk",
+            "id",
+            "device",
+            "fqdn",
+            "default_gateway",
+            "ssh_port",
+            "ssh_password_auth",
+            "location",
+            "contact",
+            "tags",
+            "created",
+            "last_updated",
+            "ssh_host",
+            "ssh_user",
+            "vlan_trunk",
+            "dhcp_engine",
+            "config_history_count",
+            "allow_unsupported_transceiver",
+        )
         default_columns = ("device", "fqdn", "default_gateway", "ssh_port", "location", "contact")
 
 
@@ -51,7 +86,18 @@ class SNMPTrapTargetTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SNMPTrapTarget
-        fields = ("pk", "id", "snmp_config", "target", "port", "version", "community_ref", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "snmp_config",
+            "target",
+            "port",
+            "version",
+            "community_ref",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("snmp_config", "target", "port", "version", "community_ref")
 
 
@@ -63,7 +109,18 @@ class SyslogConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SyslogConfig
-        fields = ("pk", "id", "device", "severity", "facility", "retention_days", "filter_string", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "device",
+            "severity",
+            "facility",
+            "retention_days",
+            "filter_string",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("device", "severity", "facility", "retention_days")
 
 
@@ -124,7 +181,20 @@ class DnsForwardZoneTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DnsForwardZone
-        fields = ("pk", "id", "device", "domain", "server", "port", "backend", "tcp_upstream", "description", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "device",
+            "domain",
+            "server",
+            "port",
+            "backend",
+            "tcp_upstream",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("device", "domain", "server", "port", "backend")
 
 
@@ -147,7 +217,20 @@ class DynamicDNSRecordTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DynamicDNSRecord
-        fields = ("pk", "id", "device", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "device",
+            "fqdn",
+            "zone",
+            "service",
+            "credential_ref",
+            "check_ip_method",
+            "enabled",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("device", "fqdn", "service", "enabled")
 
 
@@ -158,7 +241,20 @@ class HostMemoryConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = HostMemoryConfig
-        fields = ("pk", "id", "device", "swappiness", "swap_file_size_mb", "zram_percent", "zram_size_mb", "zram_algorithm", "zram_priority", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "device",
+            "swappiness",
+            "swap_file_size_mb",
+            "zram_percent",
+            "zram_size_mb",
+            "zram_algorithm",
+            "zram_priority",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("device", "swappiness", "swap_file_size_mb", "zram_percent", "zram_algorithm")
 
 
@@ -209,7 +305,20 @@ class DeviceLocalAccountTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DeviceLocalAccount
-        fields = ("pk", "id", "device", "name", "group", "enabled", "api_key", "secret_ref", "description", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "device",
+            "name",
+            "group",
+            "enabled",
+            "api_key",
+            "secret_ref",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("device", "name", "group", "enabled", "api_key")
 
 
@@ -232,7 +341,19 @@ class ResolverBlocklistTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = ResolverBlocklist
-        fields = ("pk", "id", "device", "name", "domains", "wildcard", "source", "description", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "device",
+            "name",
+            "domains",
+            "wildcard",
+            "source",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("device", "name", "wildcard", "source")
 
 
@@ -244,5 +365,17 @@ class ResolverDnsblTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = ResolverDnsbl
-        fields = ("pk", "id", "device", "enabled", "feeds", "lists", "whitelist", "nxdomain", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "device",
+            "enabled",
+            "feeds",
+            "lists",
+            "whitelist",
+            "nxdomain",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("device", "enabled", "feeds", "nxdomain")

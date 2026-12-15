@@ -10,6 +10,7 @@ device that has values but no row yet, an existing non-default value never overw
 a literal ``False`` treated as a value rather than as absent, and a faithful round trip back into
 ``custom_field_data``.
 """
+
 from importlib import import_module
 
 from django.apps import apps as global_apps
@@ -92,8 +93,7 @@ class MgmtReachMigrationTest(TestCase):
 
     def test_backward_restores_custom_field_data(self):
         dev = create_test_device("edge-8")
-        original = {"ssh_host": "192.0.2.30", "ssh_user": "root", "vlan_trunk": "re0",
-                    "manage_reconcile": False}
+        original = {"ssh_host": "192.0.2.30", "ssh_user": "root", "vlan_trunk": "re0", "manage_reconcile": False}
         dev.custom_field_data = dict(original)
         dev.save()
         self._run()
@@ -118,5 +118,8 @@ class MgmtReachMigrationTest(TestCase):
 
         dev.refresh_from_db()
         self.assertEqual(dev.custom_field_data.get("ssh_host"), "192.0.2.40")
-        self.assertNotIn("manage_lan", dev.custom_field_data,
-                         "a field still at its default is not an override and must not be written")
+        self.assertNotIn(
+            "manage_lan",
+            dev.custom_field_data,
+            "a field still at its default is not an override and must not be written",
+        )

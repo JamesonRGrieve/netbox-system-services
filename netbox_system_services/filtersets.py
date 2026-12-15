@@ -5,16 +5,40 @@ from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
 from netbox_dns.models import Zone
 from .choices import (
-    DNSForwardBackendChoices, DNSResolverModeChoices, SNMPAccessChoices, SNMPVersionChoices,
-    SyslogFacilityChoices, SyslogSeverityChoices, SyslogTransportChoices, WakeOnLanModeChoices,
+    DNSForwardBackendChoices,
+    DNSResolverModeChoices,
+    SNMPAccessChoices,
+    SNMPVersionChoices,
+    SyslogFacilityChoices,
+    SyslogSeverityChoices,
+    SyslogTransportChoices,
+    WakeOnLanModeChoices,
     ZramAlgorithmChoices,
 )
 from .models import (
-    DeviceCLILine, DnsForwardZone, DnsHostAlias, DnsmasqHost, DNSResolverConfig,
-    DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
-    SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
-    SystemTunable, WakeOnLanConfig, WakeOnLanTarget, DeviceAccessGroup, DeviceLocalAccount,
-    ResolverBlocklist, ResolverDnsbl, ResolverZone,
+    DeviceCLILine,
+    DnsForwardZone,
+    DnsHostAlias,
+    DnsmasqHost,
+    DNSResolverConfig,
+    DynamicDNSRecord,
+    HostMemoryConfig,
+    NTPConfig,
+    NTPServer,
+    SNMPCommunity,
+    SNMPConfig,
+    SNMPTrapTarget,
+    SyslogConfig,
+    SyslogServer,
+    SystemConfig,
+    SystemTunable,
+    WakeOnLanConfig,
+    WakeOnLanTarget,
+    DeviceAccessGroup,
+    DeviceLocalAccount,
+    ResolverBlocklist,
+    ResolverDnsbl,
+    ResolverZone,
 )
 
 # Explicit FK filters: django-filter does NOT derive `<fk>_id` from a bare FK in Meta.fields,
@@ -27,7 +51,9 @@ class _DeviceFilterMixin(NetBoxModelFilterSet):
         field_name="device", queryset=Device.objects.all(), label="Device (ID)"
     )
     device = django_filters.ModelMultipleChoiceFilter(
-        field_name="device__name", to_field_name="name", queryset=Device.objects.all(),
+        field_name="device__name",
+        to_field_name="name",
+        queryset=Device.objects.all(),
         label="Device (name)",
     )
 
@@ -38,12 +64,18 @@ class _DeviceFilterMixin(NetBoxModelFilterSet):
 class SystemConfigFilterSet(_DeviceFilterMixin):
     class Meta:
         model = SystemConfig
-        fields = ["id", "default_gateway", "location", "contact", "config_history_count", "allow_unsupported_transceiver"]
+        fields = [
+            "id",
+            "default_gateway",
+            "location",
+            "contact",
+            "config_history_count",
+            "allow_unsupported_transceiver",
+        ]
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(device__name__icontains=value) | Q(location__icontains=value)
-            | Q(contact__icontains=value)
+            Q(device__name__icontains=value) | Q(location__icontains=value) | Q(contact__icontains=value)
         )
 
 
@@ -53,9 +85,7 @@ class SNMPConfigFilterSet(_DeviceFilterMixin):
         fields = ["id", "enabled", "listen_interface"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(device__name__icontains=value) | Q(listen_interface__icontains=value)
-        )
+        return queryset.filter(Q(device__name__icontains=value) | Q(listen_interface__icontains=value))
 
 
 class SNMPCommunityFilterSet(NetBoxModelFilterSet):
@@ -154,8 +184,7 @@ class DnsForwardZoneFilterSet(_DeviceFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(device__name__icontains=value) | Q(domain__icontains=value)
-            | Q(server__icontains=value)
+            Q(device__name__icontains=value) | Q(domain__icontains=value) | Q(server__icontains=value)
         )
 
 
@@ -165,10 +194,7 @@ class SystemTunableFilterSet(_DeviceFilterMixin):
         fields = ["id", "name", "value", "description"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(device__name__icontains=value) | Q(name__icontains=value)
-            | Q(value__icontains=value)
-        )
+        return queryset.filter(Q(device__name__icontains=value) | Q(name__icontains=value) | Q(value__icontains=value))
 
 
 class DynamicDNSRecordFilterSet(_DeviceFilterMixin):
@@ -177,10 +203,7 @@ class DynamicDNSRecordFilterSet(_DeviceFilterMixin):
         fields = ["id", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(device__name__icontains=value) | Q(fqdn__icontains=value)
-            | Q(zone__icontains=value)
-        )
+        return queryset.filter(Q(device__name__icontains=value) | Q(fqdn__icontains=value) | Q(zone__icontains=value))
 
 
 class HostMemoryConfigFilterSet(_DeviceFilterMixin):
@@ -218,9 +241,7 @@ class WakeOnLanTargetFilterSet(NetBoxModelFilterSet):
         fields = ["id"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(config__device__name__icontains=value) | Q(target_device__name__icontains=value)
-        )
+        return queryset.filter(Q(config__device__name__icontains=value) | Q(target_device__name__icontains=value))
 
 
 class DnsHostAliasFilterSet(NetBoxModelFilterSet):
@@ -287,7 +308,9 @@ class DeviceLocalAccountFilterSet(_DeviceFilterMixin):
 
 
 class ResolverZoneFilterSet(_DeviceFilterMixin):
-    zone_id = django_filters.ModelMultipleChoiceFilter(field_name="zone", queryset=Zone.objects.all(), label="Zone (ID)")
+    zone_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="zone", queryset=Zone.objects.all(), label="Zone (ID)"
+    )
     zone = django_filters.ModelMultipleChoiceFilter(
         field_name="zone__name", to_field_name="name", queryset=Zone.objects.all(), label="Zone (name)"
     )

@@ -4,19 +4,43 @@ from django import forms
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
 from netbox_dns.models import Zone
 from utilities.forms.fields import (
-    DynamicModelChoiceField, DynamicModelMultipleChoiceField, TagFilterField,
+    DynamicModelChoiceField,
+    DynamicModelMultipleChoiceField,
+    TagFilterField,
 )
 from utilities.forms.rendering import FieldSet
 from .choices import (
-    DNSForwardBackendChoices, DNSResolverModeChoices, SNMPAccessChoices, SNMPVersionChoices,
-    SyslogFacilityChoices, SyslogSeverityChoices, SyslogTransportChoices, WakeOnLanModeChoices,
+    DNSForwardBackendChoices,
+    DNSResolverModeChoices,
+    SNMPAccessChoices,
+    SNMPVersionChoices,
+    SyslogFacilityChoices,
+    SyslogSeverityChoices,
+    SyslogTransportChoices,
+    WakeOnLanModeChoices,
     ZramAlgorithmChoices,
 )
 from .models import (
-    DnsForwardZone, DNSResolverConfig, DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
-    SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
-    SystemTunable, WakeOnLanConfig, WakeOnLanTarget, DeviceAccessGroup, DeviceLocalAccount,
-    ResolverBlocklist, ResolverDnsbl, ResolverZone,
+    DnsForwardZone,
+    DNSResolverConfig,
+    DynamicDNSRecord,
+    HostMemoryConfig,
+    NTPConfig,
+    NTPServer,
+    SNMPCommunity,
+    SNMPConfig,
+    SNMPTrapTarget,
+    SyslogConfig,
+    SyslogServer,
+    SystemConfig,
+    SystemTunable,
+    WakeOnLanConfig,
+    WakeOnLanTarget,
+    DeviceAccessGroup,
+    DeviceLocalAccount,
+    ResolverBlocklist,
+    ResolverDnsbl,
+    ResolverZone,
 )
 
 
@@ -25,15 +49,30 @@ class SystemConfigForm(NetBoxModelForm):
 
     fieldsets = (
         FieldSet("device", "fqdn", "default_gateway", name="System"),
-        FieldSet("ssh_port", "ssh_password_auth", "ssh_allow_users", "ssh_host", "ssh_user",
-                 "ssh_identity", name="SSH"),
-        FieldSet("manage_interface_baseline", "manage_base_lan", "manage_lan",
-                 "manage_timezone", "manage_reconcile", "manage_plugin_aliases",
-                 name="Managed subsystems"),
-        FieldSet("wan_proto", "lan_if", "vlan_trunk", "vlanif_pfstyle",
-                 "openwrt_native_dsa", "openwrt_network_reload", "dhcp_engine",
-                 "haproxy_setpath_separate_type", "login_banner",
-                 name="Platform quirks"),
+        FieldSet(
+            "ssh_port", "ssh_password_auth", "ssh_allow_users", "ssh_host", "ssh_user", "ssh_identity", name="SSH"
+        ),
+        FieldSet(
+            "manage_interface_baseline",
+            "manage_base_lan",
+            "manage_lan",
+            "manage_timezone",
+            "manage_reconcile",
+            "manage_plugin_aliases",
+            name="Managed subsystems",
+        ),
+        FieldSet(
+            "wan_proto",
+            "lan_if",
+            "vlan_trunk",
+            "vlanif_pfstyle",
+            "openwrt_native_dsa",
+            "openwrt_network_reload",
+            "dhcp_engine",
+            "haproxy_setpath_separate_type",
+            "login_banner",
+            name="Platform quirks",
+        ),
         FieldSet("location", "contact", name="SNMP identity"),
         FieldSet("config_history_count", name="Configuration history"),
         FieldSet("allow_unsupported_transceiver", name="Transceivers"),
@@ -41,7 +80,37 @@ class SystemConfigForm(NetBoxModelForm):
 
     class Meta:
         model = SystemConfig
-        fields = ["device", "fqdn", "default_gateway", "ssh_port", "ssh_password_auth", "ssh_allow_users", "location", "contact", "tags", "ssh_host", "ssh_user", "ssh_identity", "login_banner", "manage_interface_baseline", "manage_base_lan", "manage_lan", "manage_timezone", "manage_reconcile", "manage_plugin_aliases", "wan_proto", "lan_if", "vlan_trunk", "vlanif_pfstyle", "openwrt_native_dsa", "openwrt_network_reload", "dhcp_engine", "haproxy_setpath_separate_type", "config_history_count", "allow_unsupported_transceiver",]
+        fields = [
+            "device",
+            "fqdn",
+            "default_gateway",
+            "ssh_port",
+            "ssh_password_auth",
+            "ssh_allow_users",
+            "location",
+            "contact",
+            "tags",
+            "ssh_host",
+            "ssh_user",
+            "ssh_identity",
+            "login_banner",
+            "manage_interface_baseline",
+            "manage_base_lan",
+            "manage_lan",
+            "manage_timezone",
+            "manage_reconcile",
+            "manage_plugin_aliases",
+            "wan_proto",
+            "lan_if",
+            "vlan_trunk",
+            "vlanif_pfstyle",
+            "openwrt_native_dsa",
+            "openwrt_network_reload",
+            "dhcp_engine",
+            "haproxy_setpath_separate_type",
+            "config_history_count",
+            "allow_unsupported_transceiver",
+        ]
 
 
 class SNMPConfigForm(NetBoxModelForm):
@@ -67,9 +136,7 @@ class SNMPCommunityForm(NetBoxModelForm):
 class SNMPTrapTargetForm(NetBoxModelForm):
     snmp_config = DynamicModelChoiceField(queryset=SNMPConfig.objects.all())
 
-    fieldsets = (
-        FieldSet("snmp_config", "target", "port", "version", "community_ref", name="Trap target"),
-    )
+    fieldsets = (FieldSet("snmp_config", "target", "port", "version", "community_ref", name="Trap target"),)
 
     class Meta:
         model = SNMPTrapTarget
@@ -122,9 +189,7 @@ class NTPServerForm(NetBoxModelForm):
 class DNSResolverConfigForm(NetBoxModelForm):
     device = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (
-        FieldSet("device", "mode", "nameservers", "search_domains", name="Resolver"),
-    )
+    fieldsets = (FieldSet("device", "mode", "nameservers", "search_domains", name="Resolver"),)
 
     class Meta:
         model = DNSResolverConfig
@@ -157,7 +222,9 @@ class DynamicDNSRecordForm(NetBoxModelForm):
     device = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (
-        FieldSet("device", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled", name="Dynamic DNS"),
+        FieldSet(
+            "device", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled", name="Dynamic DNS"
+        ),
     )
 
     class Meta:
@@ -175,13 +242,24 @@ class HostMemoryConfigForm(NetBoxModelForm):
 
     class Meta:
         model = HostMemoryConfig
-        fields = ["device", "swappiness", "swap_file_size_mb", "zram_percent", "zram_size_mb", "zram_algorithm", "zram_priority", "tags"]
+        fields = [
+            "device",
+            "swappiness",
+            "swap_file_size_mb",
+            "zram_percent",
+            "zram_size_mb",
+            "zram_algorithm",
+            "zram_priority",
+            "tags",
+        ]
 
 
 class WakeOnLanConfigForm(NetBoxModelForm):
     device = DynamicModelChoiceField(queryset=Device.objects.all())
     interface = DynamicModelChoiceField(
-        queryset=Interface.objects.all(), required=False, query_params={"device_id": "$device"},
+        queryset=Interface.objects.all(),
+        required=False,
+        query_params={"device_id": "$device"},
     )
 
     fieldsets = (FieldSet("device", "enabled", "interface", "mode", "is_waker", name="Wake-on-LAN"),)
@@ -217,7 +295,9 @@ class SNMPConfigFilterForm(NetBoxModelFilterSetForm):
 
 class SNMPCommunityFilterForm(NetBoxModelFilterSetForm):
     model = SNMPCommunity
-    snmp_config_id = DynamicModelMultipleChoiceField(queryset=SNMPConfig.objects.all(), required=False, label="SNMP Config")
+    snmp_config_id = DynamicModelMultipleChoiceField(
+        queryset=SNMPConfig.objects.all(), required=False, label="SNMP Config"
+    )
     access = forms.MultipleChoiceField(choices=SNMPAccessChoices, required=False)
     restricted = forms.NullBooleanField(required=False)
     tag = TagFilterField(SNMPCommunity)
@@ -225,7 +305,9 @@ class SNMPCommunityFilterForm(NetBoxModelFilterSetForm):
 
 class SNMPTrapTargetFilterForm(NetBoxModelFilterSetForm):
     model = SNMPTrapTarget
-    snmp_config_id = DynamicModelMultipleChoiceField(queryset=SNMPConfig.objects.all(), required=False, label="SNMP Config")
+    snmp_config_id = DynamicModelMultipleChoiceField(
+        queryset=SNMPConfig.objects.all(), required=False, label="SNMP Config"
+    )
     version = forms.MultipleChoiceField(choices=SNMPVersionChoices, required=False)
     tag = TagFilterField(SNMPTrapTarget)
 
@@ -240,7 +322,9 @@ class SyslogConfigFilterForm(NetBoxModelFilterSetForm):
 
 class SyslogServerFilterForm(NetBoxModelFilterSetForm):
     model = SyslogServer
-    syslog_config_id = DynamicModelMultipleChoiceField(queryset=SyslogConfig.objects.all(), required=False, label="Syslog Config")
+    syslog_config_id = DynamicModelMultipleChoiceField(
+        queryset=SyslogConfig.objects.all(), required=False, label="Syslog Config"
+    )
     transport = forms.MultipleChoiceField(choices=SyslogTransportChoices, required=False)
     tag = TagFilterField(SyslogServer)
 
@@ -256,7 +340,9 @@ class NTPConfigFilterForm(NetBoxModelFilterSetForm):
 
 class NTPServerFilterForm(NetBoxModelFilterSetForm):
     model = NTPServer
-    ntp_config_id = DynamicModelMultipleChoiceField(queryset=NTPConfig.objects.all(), required=False, label="NTP Config")
+    ntp_config_id = DynamicModelMultipleChoiceField(
+        queryset=NTPConfig.objects.all(), required=False, label="NTP Config"
+    )
     prefer = forms.NullBooleanField(required=False)
     tag = TagFilterField(NTPServer)
 
@@ -307,8 +393,12 @@ class WakeOnLanConfigFilterForm(NetBoxModelFilterSetForm):
 
 class WakeOnLanTargetFilterForm(NetBoxModelFilterSetForm):
     model = WakeOnLanTarget
-    config_id = DynamicModelMultipleChoiceField(queryset=WakeOnLanConfig.objects.all(), required=False, label="WoL Config")
-    target_device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Target Device")
+    config_id = DynamicModelMultipleChoiceField(
+        queryset=WakeOnLanConfig.objects.all(), required=False, label="WoL Config"
+    )
+    target_device_id = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Target Device"
+    )
     tag = TagFilterField(WakeOnLanTarget)
 
 
@@ -324,9 +414,7 @@ class DeviceAccessGroupForm(NetBoxModelForm):
 
 class DeviceLocalAccountForm(NetBoxModelForm):
     device = DynamicModelChoiceField(queryset=Device.objects.all())
-    group = DynamicModelChoiceField(
-        queryset=DeviceAccessGroup.objects.all(), query_params={"device_id": "$device"}
-    )
+    group = DynamicModelChoiceField(queryset=DeviceAccessGroup.objects.all(), query_params={"device_id": "$device"})
 
     fieldsets = (
         FieldSet("device", "name", "group", "enabled", name="Account"),

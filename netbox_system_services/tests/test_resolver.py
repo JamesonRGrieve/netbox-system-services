@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Resolver zones, blocklists and DNSBL (N5, moved from netbox-pf): models, REST API and filtersets against a
 real test database (no mocks)."""
+
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.test import TestCase
@@ -8,7 +9,9 @@ from netbox_dns.models import NameServer, Zone
 from utilities.testing import APIViewTestCases, create_test_device
 
 from netbox_system_services.filtersets import (
-    ResolverBlocklistFilterSet, ResolverDnsblFilterSet, ResolverZoneFilterSet,
+    ResolverBlocklistFilterSet,
+    ResolverDnsblFilterSet,
+    ResolverZoneFilterSet,
 )
 from netbox_system_services.models import ResolverBlocklist, ResolverDnsbl, ResolverZone
 
@@ -34,6 +37,7 @@ class _PluginAPI:
 
 # --- models ---
 
+
 class ResolverModelTest(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -49,7 +53,9 @@ class ResolverModelTest(TestCase):
         self.assertEqual(str(ResolverZone(device=self.device, zone=self.zone)), "rm-fw: rm.example.com")
 
     def test_blocklist_clean_dedupes_sorts_and_lowercases(self):
-        bl = ResolverBlocklist(device=self.device, name="L", domains=["B.example.org.", "a.example.org", " b.example.org"])
+        bl = ResolverBlocklist(
+            device=self.device, name="L", domains=["B.example.org.", "a.example.org", " b.example.org"]
+        )
         bl.full_clean()
         self.assertEqual(bl.domains, ["a.example.org", "b.example.org"])
 
@@ -83,6 +89,7 @@ class ResolverModelTest(TestCase):
 
 # --- REST API ---
 
+
 class ResolverZoneAPITest(_PluginAPI, *_CRUD):
     model = ResolverZone
     brief_fields = ["device", "display", "id", "url", "zone"]
@@ -109,8 +116,9 @@ class ResolverZoneAPITest(_PluginAPI, *_CRUD):
     def test_rejects_duplicate_device_zone(self):
         existing = ResolverZone.objects.first()
         self.add_permissions("netbox_system_services.add_resolverzone")
-        response = self.client.post(self._get_list_url(), {"device": existing.device_id, "zone": existing.zone_id},
-                                    format="json", **self.header)
+        response = self.client.post(
+            self._get_list_url(), {"device": existing.device_id, "zone": existing.zone_id}, format="json", **self.header
+        )
         self.assertHttpStatus(response, 400)
 
 
@@ -122,12 +130,18 @@ class ResolverBlocklistAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         device = create_test_device("fw1")
-        ResolverBlocklist.objects.bulk_create([
-            ResolverBlocklist(device=device, name=f"L{i}", domains=[f"d{i}.example.org"]) for i in range(3)
-        ])
+        ResolverBlocklist.objects.bulk_create(
+            [ResolverBlocklist(device=device, name=f"L{i}", domains=[f"d{i}.example.org"]) for i in range(3)]
+        )
         cls.create_data = [
             {"device": device.pk, "name": "TRACKERS", "domains": ["a.example.org", "b.example.org"]},
-            {"device": device.pk, "name": "TELEGRAM", "domains": ["t.me"], "wildcard": True, "source": "core.telegram.org"},
+            {
+                "device": device.pk,
+                "name": "TELEGRAM",
+                "domains": ["t.me"],
+                "wildcard": True,
+                "source": "core.telegram.org",
+            },
             {"device": device.pk, "name": "OTHER", "domains": ["c.example.org"], "description": "x"},
         ]
 
@@ -135,7 +149,9 @@ class ResolverBlocklistAPITest(_PluginAPI, *_CRUD):
         """The Unbound DNSBL derivation reads device name -> (domains, wildcard) from this list."""
         self.add_permissions("netbox_system_services.view_resolverblocklist")
         response = self.client.get(f"{self._get_list_url()}?device=fw1&limit=1000", **self.header)
-        rows = {(r["device"]["name"], r["name"], tuple(r["domains"]), r["wildcard"]) for r in response.json()["results"]}
+        rows = {
+            (r["device"]["name"], r["name"], tuple(r["domains"]), r["wildcard"]) for r in response.json()["results"]
+        }
         self.assertEqual(rows, {("fw1", f"L{i}", (f"d{i}.example.org",), False) for i in range(3)})
 
     def test_create_dedupes_and_sorts_domains(self):
@@ -149,8 +165,12 @@ class ResolverBlocklistAPITest(_PluginAPI, *_CRUD):
     def test_rejects_invalid_domain(self):
         self.add_permissions("netbox_system_services.add_resolverblocklist")
         device = ResolverBlocklist.objects.first().device
-        response = self.client.post(self._get_list_url(), {"device": device.pk, "name": "BAD", "domains": ["Not A Domain"]},
-                                    format="json", **self.header)
+        response = self.client.post(
+            self._get_list_url(),
+            {"device": device.pk, "name": "BAD", "domains": ["Not A Domain"]},
+            format="json",
+            **self.header,
+        )
         self.assertHttpStatus(response, 400)
         self.assertFalse(ResolverBlocklist.objects.filter(name="BAD").exists())
 
@@ -178,18 +198,25 @@ class ResolverDnsblAPITest(_PluginAPI, *_CRUD):
         ResolverDnsbl.objects.filter(device__name="bl-0").update(enabled=True, feeds=["atf", "oisd1"], nxdomain=True)
         response = self.client.get(f"{self._get_list_url()}?device=bl-0", **self.header)
         r = response.json()["results"][0]
-        self.assertEqual((r["enabled"], r["feeds"], r["lists"], r["whitelist"], r["nxdomain"]),
-                         (True, ["atf", "oisd1"], [], [], True))
+        self.assertEqual(
+            (r["enabled"], r["feeds"], r["lists"], r["whitelist"], r["nxdomain"]),
+            (True, ["atf", "oisd1"], [], [], True),
+        )
 
     def test_create_normalizes_feeds_and_whitelist(self):
         self.add_permissions("netbox_system_services.add_resolverdnsbl")
-        data = {"device": create_test_device("bl-norm").pk, "feeds": ["OISD1", "atf", "oisd1"], "whitelist": ["Example.COM."]}
+        data = {
+            "device": create_test_device("bl-norm").pk,
+            "feeds": ["OISD1", "atf", "oisd1"],
+            "whitelist": ["Example.COM."],
+        }
         response = self.client.post(self._get_list_url(), data, format="json", **self.header)
         self.assertHttpStatus(response, 201)
         self.assertEqual((response.json()["feeds"], response.json()["whitelist"]), (["atf", "oisd1"], ["example.com"]))
 
 
 # --- filtersets ---
+
 
 class ResolverFilterSetTest(TestCase):
     @classmethod
@@ -216,8 +243,12 @@ class ResolverFilterSetTest(TestCase):
 
     def test_blocklist_filters(self):
         self.assertEqual(self._q(ResolverBlocklistFilterSet, {"wildcard": True}, ResolverBlocklist).get().name, "ADS")
-        self.assertEqual(self._q(ResolverBlocklistFilterSet, {"device": ["flt-b"]}, ResolverBlocklist).get().name, "TRK")
-        self.assertEqual(self._q(ResolverBlocklistFilterSet, {"q": "trk.example.org"}, ResolverBlocklist).get().name, "TRK")
+        self.assertEqual(
+            self._q(ResolverBlocklistFilterSet, {"device": ["flt-b"]}, ResolverBlocklist).get().name, "TRK"
+        )
+        self.assertEqual(
+            self._q(ResolverBlocklistFilterSet, {"q": "trk.example.org"}, ResolverBlocklist).get().name, "TRK"
+        )
 
     def test_dnsbl_filters(self):
         self.assertEqual(self._q(ResolverDnsblFilterSet, {"enabled": True}, ResolverDnsbl).get().device, self.a)

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Model tests against a real DB (no mocks): creation, str, constraints, FK/OneToOne behaviour."""
+
 from dcim.models import Interface
 from django.core.exceptions import ValidationError
 from django.db import transaction
@@ -7,13 +8,31 @@ from django.db.utils import IntegrityError
 from django.test import TestCase
 from utilities.testing import create_test_device
 from netbox_system_services.choices import (
-    DNSForwardBackendChoices, DNSResolverModeChoices, SNMPAccessChoices, SNMPVersionChoices,
-    SyslogSeverityChoices, SyslogTransportChoices, WakeOnLanModeChoices, ZramAlgorithmChoices,
+    DNSForwardBackendChoices,
+    DNSResolverModeChoices,
+    SNMPAccessChoices,
+    SNMPVersionChoices,
+    SyslogSeverityChoices,
+    SyslogTransportChoices,
+    WakeOnLanModeChoices,
+    ZramAlgorithmChoices,
 )
 from netbox_system_services.models import (
-    DnsForwardZone, DNSResolverConfig, DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
-    SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
-    SystemTunable, WakeOnLanConfig, WakeOnLanTarget,
+    DnsForwardZone,
+    DNSResolverConfig,
+    DynamicDNSRecord,
+    HostMemoryConfig,
+    NTPConfig,
+    NTPServer,
+    SNMPCommunity,
+    SNMPConfig,
+    SNMPTrapTarget,
+    SyslogConfig,
+    SyslogServer,
+    SystemConfig,
+    SystemTunable,
+    WakeOnLanConfig,
+    WakeOnLanTarget,
 )
 
 
@@ -178,8 +197,12 @@ class DnsForwardZoneModelTest(TestCase):
 
     def test_dnsmasq_backend_color(self):
         z = DnsForwardZone.objects.create(
-            device=self.device, domain="lab.example", server="2001:db8::53",
-            backend=DNSForwardBackendChoices.DNSMASQ, tcp_upstream=True, port=5353,
+            device=self.device,
+            domain="lab.example",
+            server="2001:db8::53",
+            backend=DNSForwardBackendChoices.DNSMASQ,
+            tcp_upstream=True,
+            port=5353,
         )
         self.assertEqual(z.get_backend_color(), "green")
         self.assertTrue(z.tcp_upstream)
@@ -247,8 +270,12 @@ class HostMemoryConfigModelTest(TestCase):
 
     def test_create_str_and_url(self):
         c = HostMemoryConfig.objects.create(
-            device=self.device, swappiness=10, swap_file_size_mb=2048,
-            zram_percent=25, zram_algorithm=ZramAlgorithmChoices.ZSTD, zram_priority=100,
+            device=self.device,
+            swappiness=10,
+            swap_file_size_mb=2048,
+            zram_percent=25,
+            zram_algorithm=ZramAlgorithmChoices.ZSTD,
+            zram_priority=100,
         )
         self.assertEqual(str(c), f"Host Memory: {self.device}")
         self.assertIn("/plugins/system-services/host-memory-config/", c.get_absolute_url())

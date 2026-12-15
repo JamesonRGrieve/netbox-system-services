@@ -5,11 +5,24 @@ Composes the explicit CRUD mixins (not the GraphQL-inclusive APIViewTestCase) si
 plugin ships no GraphQL type yet. The per-device singleton configs (OneToOneField to Device)
 need a distinct device per created object, so each create_data row targets a fresh device.
 """
+
 from utilities.testing import APIViewTestCases, create_test_device
 from netbox_system_services.models import (
-    DnsForwardZone, DNSResolverConfig, DynamicDNSRecord, HostMemoryConfig, NTPConfig, NTPServer,
-    SNMPCommunity, SNMPConfig, SNMPTrapTarget, SyslogConfig, SyslogServer, SystemConfig,
-    SystemTunable, WakeOnLanConfig, WakeOnLanTarget,
+    DnsForwardZone,
+    DNSResolverConfig,
+    DynamicDNSRecord,
+    HostMemoryConfig,
+    NTPConfig,
+    NTPServer,
+    SNMPCommunity,
+    SNMPConfig,
+    SNMPTrapTarget,
+    SyslogConfig,
+    SyslogServer,
+    SystemConfig,
+    SystemTunable,
+    WakeOnLanConfig,
+    WakeOnLanTarget,
 )
 
 
@@ -41,8 +54,14 @@ class SystemConfigAPITest(_PluginAPI, *_CRUD):
         SystemConfig.objects.bulk_create([SystemConfig(device=d, location=f"r{i}") for i, d in enumerate(existing)])
         new = [create_test_device(f"sys-new-{i}") for i in range(3)]
         cls.create_data = [
-            {"device": new[0].pk, "default_gateway": "192.0.2.1", "location": "A", "contact": "a@x",
-             "config_history_count": 500, "allow_unsupported_transceiver": True},
+            {
+                "device": new[0].pk,
+                "default_gateway": "192.0.2.1",
+                "location": "A",
+                "contact": "a@x",
+                "config_history_count": 500,
+                "allow_unsupported_transceiver": True,
+            },
             {"device": new[1].pk, "default_gateway": "192.0.2.2"},
             {"device": new[2].pk, "location": "C"},
         ]
@@ -73,11 +92,13 @@ class SNMPCommunityAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         cfg = SNMPConfig.objects.create(device=create_test_device("snmp-com"))
-        SNMPCommunity.objects.bulk_create([
-            SNMPCommunity(snmp_config=cfg, name="c1", access="ro"),
-            SNMPCommunity(snmp_config=cfg, name="c2", access="rw"),
-            SNMPCommunity(snmp_config=cfg, name="c3", access="ro"),
-        ])
+        SNMPCommunity.objects.bulk_create(
+            [
+                SNMPCommunity(snmp_config=cfg, name="c1", access="ro"),
+                SNMPCommunity(snmp_config=cfg, name="c2", access="rw"),
+                SNMPCommunity(snmp_config=cfg, name="c3", access="ro"),
+            ]
+        )
         cls.create_data = [
             {"snmp_config": cfg.pk, "name": "k1", "access": "ro"},
             {"snmp_config": cfg.pk, "name": "k2", "access": "rw", "restricted": True},
@@ -93,11 +114,13 @@ class SNMPTrapTargetAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         cfg = SNMPConfig.objects.create(device=create_test_device("snmp-trap"))
-        SNMPTrapTarget.objects.bulk_create([
-            SNMPTrapTarget(snmp_config=cfg, target="192.0.2.10", community_ref="t1"),
-            SNMPTrapTarget(snmp_config=cfg, target="192.0.2.11", port=1162, version="v1"),
-            SNMPTrapTarget(snmp_config=cfg, target="192.0.2.12"),
-        ])
+        SNMPTrapTarget.objects.bulk_create(
+            [
+                SNMPTrapTarget(snmp_config=cfg, target="192.0.2.10", community_ref="t1"),
+                SNMPTrapTarget(snmp_config=cfg, target="192.0.2.11", port=1162, version="v1"),
+                SNMPTrapTarget(snmp_config=cfg, target="192.0.2.12"),
+            ]
+        )
         cls.create_data = [
             {"snmp_config": cfg.pk, "target": "192.0.2.20", "port": 162, "version": "v2c", "community_ref": "k"},
             {"snmp_config": cfg.pk, "target": "192.0.2.21", "version": "v1"},
@@ -130,11 +153,13 @@ class SyslogServerAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         cfg = SyslogConfig.objects.create(device=create_test_device("slog-srv"))
-        SyslogServer.objects.bulk_create([
-            SyslogServer(syslog_config=cfg, host="192.0.2.30"),
-            SyslogServer(syslog_config=cfg, host="192.0.2.31", port=6514, transport="tls"),
-            SyslogServer(syslog_config=cfg, host="2001:db8::2", transport="tcp"),
-        ])
+        SyslogServer.objects.bulk_create(
+            [
+                SyslogServer(syslog_config=cfg, host="192.0.2.30"),
+                SyslogServer(syslog_config=cfg, host="192.0.2.31", port=6514, transport="tls"),
+                SyslogServer(syslog_config=cfg, host="2001:db8::2", transport="tcp"),
+            ]
+        )
         cls.create_data = [
             {"syslog_config": cfg.pk, "host": "192.0.2.40", "port": 514, "transport": "udp"},
             {"syslog_config": cfg.pk, "host": "192.0.2.41", "transport": "tcp"},
@@ -167,11 +192,13 @@ class NTPServerAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         cfg = NTPConfig.objects.create(device=create_test_device("ntp-srv"), enabled=True)
-        NTPServer.objects.bulk_create([
-            NTPServer(ntp_config=cfg, host="0.pool.ntp.org"),
-            NTPServer(ntp_config=cfg, host="1.pool.ntp.org"),
-            NTPServer(ntp_config=cfg, host="192.0.2.123"),
-        ])
+        NTPServer.objects.bulk_create(
+            [
+                NTPServer(ntp_config=cfg, host="0.pool.ntp.org"),
+                NTPServer(ntp_config=cfg, host="1.pool.ntp.org"),
+                NTPServer(ntp_config=cfg, host="192.0.2.123"),
+            ]
+        )
         cls.create_data = [
             {"ntp_config": cfg.pk, "host": "2.pool.ntp.org", "prefer": False},
             {"ntp_config": cfg.pk, "host": "time.example", "prefer": True},
@@ -187,14 +214,17 @@ class DNSResolverConfigAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         existing = [create_test_device(f"dns-{i}") for i in range(3)]
-        DNSResolverConfig.objects.bulk_create([
-            DNSResolverConfig(device=d, nameservers=["192.0.2.1"], search_domains=["x.example"])
-            for d in existing
-        ])
+        DNSResolverConfig.objects.bulk_create(
+            [DNSResolverConfig(device=d, nameservers=["192.0.2.1"], search_domains=["x.example"]) for d in existing]
+        )
         new = [create_test_device(f"dns-new-{i}") for i in range(3)]
         cls.create_data = [
-            {"device": new[0].pk, "mode": "static",
-             "nameservers": ["192.0.2.1", "192.0.2.2"], "search_domains": ["corp.example", "lab.example"]},
+            {
+                "device": new[0].pk,
+                "mode": "static",
+                "nameservers": ["192.0.2.1", "192.0.2.2"],
+                "search_domains": ["corp.example", "lab.example"],
+            },
             {"device": new[1].pk, "mode": "dhcp", "nameservers": [], "search_domains": []},
             {"device": new[2].pk, "mode": "static", "nameservers": ["2001:db8::1"], "search_domains": ["v6.example"]},
         ]
@@ -208,14 +238,22 @@ class DnsForwardZoneAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         dev = create_test_device("fwd")
-        DnsForwardZone.objects.bulk_create([
-            DnsForwardZone(device=dev, domain="a.example", server="192.0.2.1"),
-            DnsForwardZone(device=dev, domain="b.example", server="192.0.2.2", backend="dnsmasq"),
-            DnsForwardZone(device=dev, domain="c.example", server="2001:db8::1", port=5353, tcp_upstream=True),
-        ])
+        DnsForwardZone.objects.bulk_create(
+            [
+                DnsForwardZone(device=dev, domain="a.example", server="192.0.2.1"),
+                DnsForwardZone(device=dev, domain="b.example", server="192.0.2.2", backend="dnsmasq"),
+                DnsForwardZone(device=dev, domain="c.example", server="2001:db8::1", port=5353, tcp_upstream=True),
+            ]
+        )
         cls.create_data = [
             {"device": dev.pk, "domain": "k1.example", "server": "192.0.2.10", "port": 53, "backend": "unbound"},
-            {"device": dev.pk, "domain": "k2.example", "server": "192.0.2.11", "backend": "dnsmasq", "tcp_upstream": True},
+            {
+                "device": dev.pk,
+                "domain": "k2.example",
+                "server": "192.0.2.11",
+                "backend": "dnsmasq",
+                "tcp_upstream": True,
+            },
             {"device": dev.pk, "domain": "k3.example", "server": "2001:db8::9", "port": 5353},
         ]
 
@@ -228,11 +266,13 @@ class SystemTunableAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         dev = create_test_device("tunable")
-        SystemTunable.objects.bulk_create([
-            SystemTunable(device=dev, name="net.inet.ip.forwarding", value="1"),
-            SystemTunable(device=dev, name="net.inet6.ip6.forwarding", value="1"),
-            SystemTunable(device=dev, name="kern.maxfiles", value="65536"),
-        ])
+        SystemTunable.objects.bulk_create(
+            [
+                SystemTunable(device=dev, name="net.inet.ip.forwarding", value="1"),
+                SystemTunable(device=dev, name="net.inet6.ip6.forwarding", value="1"),
+                SystemTunable(device=dev, name="kern.maxfiles", value="65536"),
+            ]
+        )
         cls.create_data = [
             {"device": dev.pk, "name": "net.inet.tcp.blackhole", "value": "2"},
             {"device": dev.pk, "name": "net.inet.udp.blackhole", "value": "1", "description": "drop"},
@@ -248,18 +288,18 @@ class DynamicDNSRecordAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         dev = create_test_device("ddns")
-        DynamicDNSRecord.objects.bulk_create([
-            DynamicDNSRecord(device=dev, fqdn="a.example", credential_ref="ddns/a"),
-            DynamicDNSRecord(device=dev, fqdn="b.example", service="route53", enabled=False),
-            DynamicDNSRecord(device=dev, fqdn="c.example", zone="example", check_ip_method="cmd"),
-        ])
+        DynamicDNSRecord.objects.bulk_create(
+            [
+                DynamicDNSRecord(device=dev, fqdn="a.example", credential_ref="ddns/a"),
+                DynamicDNSRecord(device=dev, fqdn="b.example", service="route53", enabled=False),
+                DynamicDNSRecord(device=dev, fqdn="c.example", zone="example", check_ip_method="cmd"),
+            ]
+        )
         cls.create_data = [
             {"device": dev.pk, "fqdn": "k1.example", "service": "cloudflare", "credential_ref": "ddns/k1"},
             {"device": dev.pk, "fqdn": "k2.example", "service": "route53", "zone": "example", "enabled": False},
             {"device": dev.pk, "fqdn": "k3.example", "check_ip_method": "web"},
         ]
-
-
 
 
 class HostMemoryConfigAPITest(_PluginAPI, *_CRUD):
@@ -270,13 +310,19 @@ class HostMemoryConfigAPITest(_PluginAPI, *_CRUD):
     @classmethod
     def setUpTestData(cls):
         existing = [create_test_device(f"hmem-{i}") for i in range(3)]
-        HostMemoryConfig.objects.bulk_create([
-            HostMemoryConfig(device=d, swappiness=i * 10) for i, d in enumerate(existing)
-        ])
+        HostMemoryConfig.objects.bulk_create(
+            [HostMemoryConfig(device=d, swappiness=i * 10) for i, d in enumerate(existing)]
+        )
         new = [create_test_device(f"hmem-new-{i}") for i in range(3)]
         cls.create_data = [
-            {"device": new[0].pk, "swappiness": 10, "swap_file_size_mb": 2048,
-             "zram_percent": 50, "zram_algorithm": "zstd", "zram_priority": 100},
+            {
+                "device": new[0].pk,
+                "swappiness": 10,
+                "swap_file_size_mb": 2048,
+                "zram_percent": 50,
+                "zram_algorithm": "zstd",
+                "zram_priority": 100,
+            },
             {"device": new[1].pk, "swap_file_size_mb": 0},
             {"device": new[2].pk, "zram_size_mb": 4096, "zram_algorithm": "lz4"},
         ]
