@@ -1,11 +1,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Model tests against a real DB (no mocks): creation, str, constraints, FK/OneToOne behaviour."""
 
+from typing import Any
+
 from dcim.models import Interface
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
 from django.test import TestCase
+from netbox_services.orm import manager
 from utilities.testing import create_test_device
 from netbox_system_services.choices import (
     DNSForwardBackendChoices,
@@ -18,7 +21,10 @@ from netbox_system_services.choices import (
     ZramAlgorithmChoices,
 )
 from netbox_system_services.models import (
+    DeviceCLILine,
     DnsForwardZone,
+    DnsHostAlias,
+    DnsmasqHost,
     DNSResolverConfig,
     DynamicDNSRecord,
     HostMemoryConfig,
@@ -364,3 +370,48 @@ class WakeOnLanModelTest(TestCase):
         WakeOnLanTarget.objects.create(config=self.cfg, target_device=target)
         with self.assertRaises(IntegrityError), transaction.atomic():
             WakeOnLanTarget.objects.create(config=self.cfg, target_device=target)
+
+
+class DnsHostAliasModelTest(TestCase):
+    device: Any
+
+    @classmethod
+    def setUpTestData(cls) -> None:
+        cls.device = create_test_device("dns-alias-dev")
+
+    def test_create_str_url_and_unique(self) -> None:
+        alias = manager(DnsHostAlias).create(device=self.device, hostname="app.example.com", target="192.0.2.10")
+        alias.full_clean()
+        self.assertEqual(str(alias), f"{self.device}: app.example.com -> 192.0.2.10")
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            manager(DnsHostAlias).create(device=self.device, hostname="app.example.com", target="192.0.2.11")
+
+
+class DnsmasqHostModelTest(TestCase):
+    device: Any
+
+    @classmethod
+    def setUpTestData(cls) -> None:
+        cls.device = create_test_device("dnsmasq-dev")
+
+    def test_create_str_url_and_unique(self) -> None:
+        host = manager(DnsmasqHost).create(device=self.device, hostname="printer.example.com", ip_address="192.0.2.20")
+        host.full_clean()
+        self.assertEqual(str(host), f"{self.device}: printer.example.com -> 192.0.2.20")
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            manager(DnsmasqHost).create(device=self.device, hostname="printer.example.com", ip_address="192.0.2.21")
+
+
+class DeviceCLILineModelTest(TestCase):
+    device: Any
+
+    @classmethod
+    def setUpTestData(cls) -> None:
+        cls.device = create_test_device("cli-dev")
+
+    def test_create_str_url_and_ordering(self) -> None:
+        second = manager(DeviceCLILine).create(device=self.device, line="set system host-name router", weight=200)
+        first = manager(DeviceCLILine).create(device=self.device, line="set system domain-name example.com", weight=50)
+        first.full_clean()
+        self.assertEqual(str(first), f"{self.device}: set system domain-name example.com")
+        self.assertEqual(list(manager(DeviceCLILine).filter(device=self.device)), [first, second])
