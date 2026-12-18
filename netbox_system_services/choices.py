@@ -10,7 +10,7 @@ class SNMPAccessChoices(ChoiceSet):
 
     RO = "ro"
     RW = "rw"
-    CHOICES = [(RO, "Read-only", "green"), (RW, "Read-write", "orange")]
+    CHOICES = ((RO, "Read-only", "green"), (RW, "Read-write", "orange"))
 
 
 class SNMPVersionChoices(ChoiceSet):
@@ -18,7 +18,7 @@ class SNMPVersionChoices(ChoiceSet):
 
     V1 = "v1"
     V2C = "v2c"
-    CHOICES = [(V1, "v1"), (V2C, "v2c")]
+    CHOICES = ((V1, "v1"), (V2C, "v2c"))
 
 
 class SyslogSeverityChoices(ChoiceSet):
@@ -28,12 +28,12 @@ class SyslogSeverityChoices(ChoiceSet):
     INFO = "info"
     WARNING = "warning"
     ERROR = "error"
-    CHOICES = [
+    CHOICES = (
         (DEBUG, "Debug", "gray"),
         (INFO, "Info", "blue"),
         (WARNING, "Warning", "orange"),
         (ERROR, "Error", "red"),
-    ]
+    )
 
 
 class SyslogFacilityChoices(ChoiceSet):
@@ -48,7 +48,7 @@ class SyslogFacilityChoices(ChoiceSet):
     LOCAL5 = "local5"
     LOCAL6 = "local6"
     LOCAL7 = "local7"
-    CHOICES = [
+    CHOICES = (
         (USER, "user"),
         (LOCAL0, "local0"),
         (LOCAL1, "local1"),
@@ -58,7 +58,7 @@ class SyslogFacilityChoices(ChoiceSet):
         (LOCAL5, "local5"),
         (LOCAL6, "local6"),
         (LOCAL7, "local7"),
-    ]
+    )
 
 
 class SyslogTransportChoices(ChoiceSet):
@@ -67,7 +67,7 @@ class SyslogTransportChoices(ChoiceSet):
     UDP = "udp"
     TCP = "tcp"
     TLS = "tls"
-    CHOICES = [(UDP, "UDP"), (TCP, "TCP"), (TLS, "TLS")]
+    CHOICES = ((UDP, "UDP"), (TCP, "TCP"), (TLS, "TLS"))
 
 
 class DNSResolverModeChoices(ChoiceSet):
@@ -75,7 +75,7 @@ class DNSResolverModeChoices(ChoiceSet):
 
     STATIC = "static"
     DHCP = "dhcp"
-    CHOICES = [(STATIC, "Static", "blue"), (DHCP, "DHCP", "green")]
+    CHOICES = ((STATIC, "Static", "blue"), (DHCP, "DHCP", "green"))
 
 
 class DNSForwardBackendChoices(ChoiceSet):
@@ -83,7 +83,7 @@ class DNSForwardBackendChoices(ChoiceSet):
 
     UNBOUND = "unbound"
     DNSMASQ = "dnsmasq"
-    CHOICES = [(UNBOUND, "Unbound", "blue"), (DNSMASQ, "Dnsmasq", "green")]
+    CHOICES = ((UNBOUND, "Unbound", "blue"), (DNSMASQ, "Dnsmasq", "green"))
 
 
 class WakeOnLanModeChoices(ChoiceSet):
@@ -96,7 +96,7 @@ class WakeOnLanModeChoices(ChoiceSet):
     BROADCAST = "b"
     PHY = "p"
     DISABLE = "d"
-    CHOICES = [
+    CHOICES = (
         (MAGIC, "Magic packet (g)"),
         (ARP, "ARP (a)"),
         (UNICAST, "Unicast (u)"),
@@ -104,7 +104,7 @@ class WakeOnLanModeChoices(ChoiceSet):
         (BROADCAST, "Broadcast (b)"),
         (PHY, "PHY activity (p)"),
         (DISABLE, "Disabled (d)"),
-    ]
+    )
 
 
 class ZramAlgorithmChoices(ChoiceSet):
@@ -116,11 +116,11 @@ class ZramAlgorithmChoices(ChoiceSet):
     LZO_RLE = "lzo-rle"
     LZ4HC = "lz4hc"
     DEFLATE_842 = "842"
-    CHOICES = [
+    CHOICES = (
         (ZSTD, "Zstd"),
         (LZ4, "LZ4"),
         (LZO, "LZO"),
         (LZO_RLE, "LZO-RLE"),
         (LZ4HC, "LZ4HC"),
         (DEFLATE_842, "842"),
-    ]
+    )

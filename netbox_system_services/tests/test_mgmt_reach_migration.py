@@ -16,6 +16,7 @@ from importlib import import_module
 from django.apps import apps as global_apps
 from django.test import TestCase
 from utilities.testing import create_test_device
+
 from netbox_system_services.models import SystemConfig
 
 _mig = import_module("netbox_system_services.migrations.0010_device_custom_fields_to_systemconfig")

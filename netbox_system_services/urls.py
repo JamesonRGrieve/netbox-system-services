@@ -3,6 +3,7 @@ from django.db.models import Model
 from django.urls import URLPattern, path
 from django.views import View
 from netbox.views.generic import ObjectChangeLogView, ObjectJournalView
+
 from . import models, views
 
 

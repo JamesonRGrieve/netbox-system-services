@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from netbox.api.viewsets import NetBoxModelViewSet
+
 from .. import filtersets
 from ..models import (
+    DeviceAccessGroup,
     DeviceCLILine,
+    DeviceLocalAccount,
     DnsForwardZone,
     DnsHostAlias,
     DnsmasqHost,
@@ -11,6 +14,10 @@ from ..models import (
     HostMemoryConfig,
     NTPConfig,
     NTPServer,
+    ResolverBlocklist,
+    ResolverDnsbl,
+    ResolverZone,
+    SiteDefaults,
     SNMPCommunity,
     SNMPConfig,
     SNMPTrapTarget,
@@ -20,15 +27,11 @@ from ..models import (
     SystemTunable,
     WakeOnLanConfig,
     WakeOnLanTarget,
-    DeviceAccessGroup,
-    DeviceLocalAccount,
-    ResolverBlocklist,
-    ResolverDnsbl,
-    SiteDefaults,
-    ResolverZone,
 )
 from .serializers import (
+    DeviceAccessGroupSerializer,
     DeviceCLILineSerializer,
+    DeviceLocalAccountSerializer,
     DnsForwardZoneSerializer,
     DnsHostAliasSerializer,
     DnsmasqHostSerializer,
@@ -37,6 +40,10 @@ from .serializers import (
     HostMemoryConfigSerializer,
     NTPConfigSerializer,
     NTPServerSerializer,
+    ResolverBlocklistSerializer,
+    ResolverDnsblSerializer,
+    ResolverZoneSerializer,
+    SiteDefaultsSerializer,
     SNMPCommunitySerializer,
     SNMPConfigSerializer,
     SNMPTrapTargetSerializer,
@@ -46,12 +53,6 @@ from .serializers import (
     SystemTunableSerializer,
     WakeOnLanConfigSerializer,
     WakeOnLanTargetSerializer,
-    DeviceAccessGroupSerializer,
-    DeviceLocalAccountSerializer,
-    ResolverBlocklistSerializer,
-    ResolverDnsblSerializer,
-    SiteDefaultsSerializer,
-    ResolverZoneSerializer,
 )
 
 

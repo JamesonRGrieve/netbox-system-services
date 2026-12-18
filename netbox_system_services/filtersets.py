@@ -4,6 +4,7 @@ from dcim.models import Device, Site
 from django.db.models import Q, QuerySet
 from netbox.filtersets import NetBoxModelFilterSet
 from netbox_dns.models import Zone
+
 from .choices import (
     DNSForwardBackendChoices,
     DNSResolverModeChoices,
@@ -16,7 +17,9 @@ from .choices import (
     ZramAlgorithmChoices,
 )
 from .models import (
+    DeviceAccessGroup,
     DeviceCLILine,
+    DeviceLocalAccount,
     DnsForwardZone,
     DnsHostAlias,
     DnsmasqHost,
@@ -25,6 +28,10 @@ from .models import (
     HostMemoryConfig,
     NTPConfig,
     NTPServer,
+    ResolverBlocklist,
+    ResolverDnsbl,
+    ResolverZone,
+    SiteDefaults,
     SNMPCommunity,
     SNMPConfig,
     SNMPTrapTarget,
@@ -34,12 +41,6 @@ from .models import (
     SystemTunable,
     WakeOnLanConfig,
     WakeOnLanTarget,
-    DeviceAccessGroup,
-    DeviceLocalAccount,
-    ResolverBlocklist,
-    ResolverDnsbl,
-    SiteDefaults,
-    ResolverZone,
 )
 
 # Explicit FK filters: django-filter does NOT derive `<fk>_id` from a bare FK in Meta.fields,
@@ -65,14 +66,14 @@ class _DeviceFilterMixin(NetBoxModelFilterSet):
 class SystemConfigFilterSet(_DeviceFilterMixin):
     class Meta:
         model = SystemConfig
-        fields = [
+        fields = (
             "id",
             "default_gateway",
             "location",
             "contact",
             "config_history_count",
             "allow_unsupported_transceiver",
-        ]
+        )
 
     def search(self, queryset: QuerySet[SystemConfig], name: str, value: str) -> QuerySet[SystemConfig]:
         return queryset.filter(
@@ -83,7 +84,7 @@ class SystemConfigFilterSet(_DeviceFilterMixin):
 class SNMPConfigFilterSet(_DeviceFilterMixin):
     class Meta:
         model = SNMPConfig
-        fields = ["id", "enabled", "listen_interface"]
+        fields = ("id", "enabled", "listen_interface")
 
     def search(self, queryset: QuerySet[SNMPConfig], name: str, value: str) -> QuerySet[SNMPConfig]:
         return queryset.filter(Q(device__name__icontains=value) | Q(listen_interface__icontains=value))
@@ -97,7 +98,7 @@ class SNMPCommunityFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = SNMPCommunity
-        fields = ["id", "name", "restricted"]
+        fields = ("id", "name", "restricted")
 
     def search(self, queryset: QuerySet[SNMPCommunity], name: str, value: str) -> QuerySet[SNMPCommunity]:
         return queryset.filter(Q(name__icontains=value))
@@ -111,7 +112,7 @@ class SNMPTrapTargetFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = SNMPTrapTarget
-        fields = ["id", "target", "port", "community_ref"]
+        fields = ("id", "target", "port", "community_ref")
 
     def search(self, queryset: QuerySet[SNMPTrapTarget], name: str, value: str) -> QuerySet[SNMPTrapTarget]:
         return queryset.filter(Q(target__icontains=value) | Q(community_ref__icontains=value))
@@ -123,7 +124,7 @@ class SyslogConfigFilterSet(_DeviceFilterMixin):
 
     class Meta:
         model = SyslogConfig
-        fields = ["id", "retention_days"]
+        fields = ("id", "retention_days")
 
     def search(self, queryset: QuerySet[SyslogConfig], name: str, value: str) -> QuerySet[SyslogConfig]:
         return queryset.filter(Q(device__name__icontains=value))
@@ -137,7 +138,7 @@ class SyslogServerFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = SyslogServer
-        fields = ["id", "host", "port"]
+        fields = ("id", "host", "port")
 
     def search(self, queryset: QuerySet[SyslogServer], name: str, value: str) -> QuerySet[SyslogServer]:
         return queryset.filter(Q(host__icontains=value))
@@ -146,7 +147,7 @@ class SyslogServerFilterSet(NetBoxModelFilterSet):
 class NTPConfigFilterSet(_DeviceFilterMixin):
     class Meta:
         model = NTPConfig
-        fields = ["id", "enabled", "broadcast", "serve_lan"]
+        fields = ("id", "enabled", "broadcast", "serve_lan")
 
     def search(self, queryset: QuerySet[NTPConfig], name: str, value: str) -> QuerySet[NTPConfig]:
         return queryset.filter(Q(device__name__icontains=value))
@@ -159,7 +160,7 @@ class NTPServerFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = NTPServer
-        fields = ["id", "host", "prefer"]
+        fields = ("id", "host", "prefer")
 
     def search(self, queryset: QuerySet[NTPServer], name: str, value: str) -> QuerySet[NTPServer]:
         return queryset.filter(Q(host__icontains=value))
@@ -170,7 +171,7 @@ class DNSResolverConfigFilterSet(_DeviceFilterMixin):
 
     class Meta:
         model = DNSResolverConfig
-        fields = ["id"]
+        fields = ("id",)
 
     def search(self, queryset: QuerySet[DNSResolverConfig], name: str, value: str) -> QuerySet[DNSResolverConfig]:
         return queryset.filter(Q(device__name__icontains=value))
@@ -181,7 +182,7 @@ class DnsForwardZoneFilterSet(_DeviceFilterMixin):
 
     class Meta:
         model = DnsForwardZone
-        fields = ["id", "domain", "server", "port", "tcp_upstream", "description"]
+        fields = ("id", "domain", "server", "port", "tcp_upstream", "description")
 
     def search(self, queryset: QuerySet[DnsForwardZone], name: str, value: str) -> QuerySet[DnsForwardZone]:
         return queryset.filter(
@@ -192,7 +193,7 @@ class DnsForwardZoneFilterSet(_DeviceFilterMixin):
 class SystemTunableFilterSet(_DeviceFilterMixin):
     class Meta:
         model = SystemTunable
-        fields = ["id", "name", "value", "description"]
+        fields = ("id", "name", "value", "description")
 
     def search(self, queryset: QuerySet[SystemTunable], name: str, value: str) -> QuerySet[SystemTunable]:
         return queryset.filter(Q(device__name__icontains=value) | Q(name__icontains=value) | Q(value__icontains=value))
@@ -201,7 +202,7 @@ class SystemTunableFilterSet(_DeviceFilterMixin):
 class DynamicDNSRecordFilterSet(_DeviceFilterMixin):
     class Meta:
         model = DynamicDNSRecord
-        fields = ["id", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled"]
+        fields = ("id", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled")
 
     def search(self, queryset: QuerySet[DynamicDNSRecord], name: str, value: str) -> QuerySet[DynamicDNSRecord]:
         return queryset.filter(Q(device__name__icontains=value) | Q(fqdn__icontains=value) | Q(zone__icontains=value))
@@ -212,7 +213,7 @@ class HostMemoryConfigFilterSet(_DeviceFilterMixin):
 
     class Meta:
         model = HostMemoryConfig
-        fields = ["id", "swappiness", "swap_file_size_mb", "zram_percent", "zram_size_mb", "zram_priority"]
+        fields = ("id", "swappiness", "swap_file_size_mb", "zram_percent", "zram_size_mb", "zram_priority")
 
     def search(self, queryset: QuerySet[HostMemoryConfig], name: str, value: str) -> QuerySet[HostMemoryConfig]:
         return queryset.filter(Q(device__name__icontains=value))
@@ -223,7 +224,7 @@ class WakeOnLanConfigFilterSet(_DeviceFilterMixin):
 
     class Meta:
         model = WakeOnLanConfig
-        fields = ["id", "enabled", "is_waker"]
+        fields = ("id", "enabled", "is_waker")
 
     def search(self, queryset: QuerySet[WakeOnLanConfig], name: str, value: str) -> QuerySet[WakeOnLanConfig]:
         return queryset.filter(Q(device__name__icontains=value))
@@ -239,7 +240,7 @@ class WakeOnLanTargetFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = WakeOnLanTarget
-        fields = ["id"]
+        fields = ("id",)
 
     def search(self, queryset: QuerySet[WakeOnLanTarget], name: str, value: str) -> QuerySet[WakeOnLanTarget]:
         return queryset.filter(Q(config__device__name__icontains=value) | Q(target_device__name__icontains=value))
@@ -252,7 +253,7 @@ class DnsHostAliasFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DnsHostAlias
-        fields = ["id"]
+        fields = ("id",)
 
     def search(self, queryset: QuerySet[DnsHostAlias], name: str, value: str) -> QuerySet[DnsHostAlias]:
         return queryset.filter(Q(hostname__icontains=value) | Q(device__name__icontains=value))
@@ -265,7 +266,7 @@ class DnsmasqHostFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DnsmasqHost
-        fields = ["id"]
+        fields = ("id",)
 
     def search(self, queryset: QuerySet[DnsmasqHost], name: str, value: str) -> QuerySet[DnsmasqHost]:
         return queryset.filter(Q(hostname__icontains=value) | Q(device__name__icontains=value))
@@ -278,7 +279,7 @@ class DeviceCLILineFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DeviceCLILine
-        fields = ["id"]
+        fields = ("id",)
 
     def search(self, queryset: QuerySet[DeviceCLILine], name: str, value: str) -> QuerySet[DeviceCLILine]:
         return queryset.filter(Q(line__icontains=value) | Q(device__name__icontains=value))
@@ -287,7 +288,7 @@ class DeviceCLILineFilterSet(NetBoxModelFilterSet):
 class DeviceAccessGroupFilterSet(_DeviceFilterMixin):
     class Meta:
         model = DeviceAccessGroup
-        fields = ["id", "name", "description"]
+        fields = ("id", "name", "description")
 
     def search(self, queryset: QuerySet[DeviceAccessGroup], name: str, value: str) -> QuerySet[DeviceAccessGroup]:
         return queryset.filter(Q(device__name__icontains=value) | Q(name__icontains=value))
@@ -300,7 +301,7 @@ class DeviceLocalAccountFilterSet(_DeviceFilterMixin):
 
     class Meta:
         model = DeviceLocalAccount
-        fields = ["id", "name", "enabled", "api_key", "secret_ref", "description"]
+        fields = ("id", "name", "enabled", "api_key", "secret_ref", "description")
 
     def search(self, queryset: QuerySet[DeviceLocalAccount], name: str, value: str) -> QuerySet[DeviceLocalAccount]:
         return queryset.filter(
@@ -318,7 +319,7 @@ class ResolverZoneFilterSet(_DeviceFilterMixin):
 
     class Meta:
         model = ResolverZone
-        fields = ["id", "description"]
+        fields = ("id", "description")
 
     def search(self, queryset: QuerySet[ResolverZone], name: str, value: str) -> QuerySet[ResolverZone]:
         return queryset.filter(Q(device__name__icontains=value) | Q(zone__name__icontains=value))
@@ -327,7 +328,7 @@ class ResolverZoneFilterSet(_DeviceFilterMixin):
 class ResolverBlocklistFilterSet(_DeviceFilterMixin):
     class Meta:
         model = ResolverBlocklist
-        fields = ["id", "name", "wildcard", "source", "description"]
+        fields = ("id", "name", "wildcard", "source", "description")
 
     def search(self, queryset: QuerySet[ResolverBlocklist], name: str, value: str) -> QuerySet[ResolverBlocklist]:
         return queryset.filter(
@@ -338,7 +339,7 @@ class ResolverBlocklistFilterSet(_DeviceFilterMixin):
 class ResolverDnsblFilterSet(_DeviceFilterMixin):
     class Meta:
         model = ResolverDnsbl
-        fields = ["id", "enabled", "nxdomain"]
+        fields = ("id", "enabled", "nxdomain")
 
     def search(self, queryset: QuerySet[ResolverDnsbl], name: str, value: str) -> QuerySet[ResolverDnsbl]:
         return queryset.filter(Q(device__name__icontains=value))

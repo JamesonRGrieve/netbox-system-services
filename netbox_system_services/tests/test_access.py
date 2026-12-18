@@ -2,6 +2,8 @@
 """Device access groups and local accounts, against a real DB (no mocks): constraints, the
 group-on-the-same-device rule, and the secret_ref rules (a path to a tier leaf, never a key)."""
 
+from typing import Any, ClassVar
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models.deletion import RestrictedError
@@ -9,6 +11,7 @@ from django.db.utils import IntegrityError
 from django.test import TestCase
 from netbox_services.orm import manager
 from utilities.testing import APIViewTestCases, create_test_device
+
 from netbox_system_services.models import DeviceAccessGroup, DeviceLocalAccount
 
 REF = "prod/boden/infra/hq/hq-opnsense/readonly"
@@ -132,8 +135,8 @@ class _PluginAPI:
 
 class DeviceAccessGroupAPITest(_PluginAPI, *_CRUD):
     model = DeviceAccessGroup
-    brief_fields = ["device", "display", "id", "name", "url"]
-    bulk_update_data = {"description": "bulk"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"description": "bulk"}
 
     @classmethod
     def setUpTestData(cls):
@@ -148,8 +151,8 @@ class DeviceAccessGroupAPITest(_PluginAPI, *_CRUD):
 
 class DeviceLocalAccountAPITest(_PluginAPI, *_CRUD):
     model = DeviceLocalAccount
-    brief_fields = ["device", "display", "id", "name", "url"]
-    bulk_update_data = {"description": "bulk"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"description": "bulk"}
 
     @classmethod
     def setUpTestData(cls):

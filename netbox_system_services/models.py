@@ -19,6 +19,7 @@ from django.urls import reverse
 from extras.managers import NetBoxTaggableManager
 from netbox.models import NetBoxModel
 from taggit.managers import TaggableManager
+
 from .choices import (
     DNSForwardBackendChoices,
     DNSResolverModeChoices,
@@ -155,7 +156,7 @@ class SystemConfig(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["device"]
+        ordering = ("device",)
         verbose_name = "System Config"
 
     def __str__(self) -> str:
@@ -176,7 +177,7 @@ class SNMPConfig(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["device"]
+        ordering = ("device",)
         verbose_name = "SNMP Config"
 
     def __str__(self) -> str:
@@ -196,15 +197,15 @@ class SNMPCommunity(NetBoxModel):
     restricted = models.BooleanField(default=False, help_text="Access restricted to a source ACL / host list.")
 
     class Meta:
-        ordering = ["snmp_config", "name"]
+        ordering = ("snmp_config", "name")
         verbose_name = "SNMP Community"
         verbose_name_plural = "SNMP Communities"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["snmp_config", "name"],
                 name="netbox_system_services_snmpcommunity_unique_config_name",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.snmp_config.device}: {self.name} ({self.access})"
@@ -229,7 +230,7 @@ class SNMPTrapTarget(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["snmp_config", "target", "port"]
+        ordering = ("snmp_config", "target", "port")
         verbose_name = "SNMP Trap Target"
 
     def __str__(self) -> str:
@@ -251,7 +252,7 @@ class SyslogConfig(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["device"]
+        ordering = ("device",)
         verbose_name = "Syslog Config"
 
     def __str__(self) -> str:
@@ -273,7 +274,7 @@ class SyslogServer(NetBoxModel):
     transport = models.CharField(max_length=4, choices=SyslogTransportChoices, default=SyslogTransportChoices.UDP)
 
     class Meta:
-        ordering = ["syslog_config", "host", "port"]
+        ordering = ("syslog_config", "host", "port")
         verbose_name = "Syslog Server"
 
     def __str__(self) -> str:
@@ -293,7 +294,7 @@ class NTPConfig(NetBoxModel):
     serve_lan = models.BooleanField(default=False, help_text="Also act as an NTP server for the LAN.")
 
     class Meta:
-        ordering = ["device"]
+        ordering = ("device",)
         verbose_name = "NTP Config"
 
     def __str__(self) -> str:
@@ -312,7 +313,7 @@ class NTPServer(NetBoxModel):
     prefer = models.BooleanField(default=False, help_text="Mark this peer as preferred.")
 
     class Meta:
-        ordering = ["ntp_config", "host"]
+        ordering = ("ntp_config", "host")
         verbose_name = "NTP Server"
 
     def __str__(self) -> str:
@@ -343,7 +344,7 @@ class DNSResolverConfig(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["device"]
+        ordering = ("device",)
         verbose_name = "DNS Resolver Config"
 
     def __str__(self) -> str:
@@ -373,14 +374,14 @@ class DnsForwardZone(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["device", "domain", "server"]
+        ordering = ("device", "domain", "server")
         verbose_name = "DNS Forward Zone"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["device", "domain", "server"],
                 name="netbox_system_services_dnsforwardzone_unique_device_domain_server",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.device}: {self.domain} → {self.server}:{self.port}"
@@ -402,14 +403,14 @@ class SystemTunable(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["device", "name"]
+        ordering = ("device", "name")
         verbose_name = "System Tunable"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["device", "name"],
                 name="netbox_system_services_systemtunable_unique_device_name",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.device}: {self.name}={self.value}"
@@ -434,14 +435,14 @@ class DynamicDNSRecord(NetBoxModel):
     enabled = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ["device", "fqdn"]
+        ordering = ("device", "fqdn")
         verbose_name = "Dynamic DNS Record"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["device", "fqdn"],
                 name="netbox_system_services_dynamicdnsrecord_unique_device_fqdn",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.device}: {self.fqdn} ({self.service})"
@@ -486,7 +487,7 @@ class HostMemoryConfig(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["device"]
+        ordering = ("device",)
         verbose_name = "Host Memory Config"
 
     def __str__(self) -> str:
@@ -527,7 +528,7 @@ class WakeOnLanConfig(NetBoxModel):
     is_waker = models.BooleanField(default=False, help_text="This host sends magic packets to wake others.")
 
     class Meta:
-        ordering = ["device"]
+        ordering = ("device",)
         verbose_name = "Wake-on-LAN Config"
 
     def __str__(self) -> str:
@@ -551,14 +552,14 @@ class WakeOnLanTarget(NetBoxModel):
     target_device = models.ForeignKey("dcim.Device", on_delete=models.CASCADE, related_name="+")
 
     class Meta:
-        ordering = ["config", "target_device"]
+        ordering = ("config", "target_device")
         verbose_name = "Wake-on-LAN Target"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["config", "target_device"],
                 name="netbox_system_services_wakeonlantarget_unique_config_target",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.config.device} -> {self.target_device}"
@@ -576,15 +577,15 @@ class DnsHostAlias(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["device", "hostname"]
+        ordering = ("device", "hostname")
         verbose_name = "DNS Host Alias"
         verbose_name_plural = "DNS Host Aliases"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["device", "hostname"],
                 name="netbox_system_services_dnshostalias_unique_device_hostname",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.device}: {self.hostname} -> {self.target}"
@@ -602,14 +603,14 @@ class DnsmasqHost(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["device", "hostname"]
+        ordering = ("device", "hostname")
         verbose_name = "Dnsmasq Host"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["device", "hostname"],
                 name="netbox_system_services_dnsmasqhost_unique_device_hostname",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.device}: {self.hostname} -> {self.ip_address}"
@@ -627,7 +628,7 @@ class DeviceCLILine(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["device", "weight"]
+        ordering = ("device", "weight")
         verbose_name = "Device CLI Line"
 
     def __str__(self) -> str:
@@ -661,14 +662,14 @@ class DeviceAccessGroup(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["device", "name"]
+        ordering = ("device", "name")
         verbose_name = "Device Access Group"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["device", "name"],
                 name="netbox_system_services_deviceaccessgroup_unique_device_name",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.device}: {self.name}"
@@ -702,14 +703,14 @@ class DeviceLocalAccount(NetBoxModel):
     description = models.CharField(max_length=200, blank=True)
 
     class Meta:
-        ordering = ["device", "name"]
+        ordering = ("device", "name")
         verbose_name = "Device Local Account"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["device", "name"],
                 name="netbox_system_services_devicelocalaccount_unique_device_name",
             ),
-        ]
+        )
 
     def __str__(self) -> str:
         return f"{self.device}: {self.name}"

@@ -9,6 +9,7 @@ from utilities.forms.fields import (
     TagFilterField,
 )
 from utilities.forms.rendering import FieldSet
+
 from .choices import (
     DNSForwardBackendChoices,
     DNSResolverModeChoices,
@@ -21,12 +22,18 @@ from .choices import (
     ZramAlgorithmChoices,
 )
 from .models import (
+    DeviceAccessGroup,
+    DeviceLocalAccount,
     DnsForwardZone,
     DNSResolverConfig,
     DynamicDNSRecord,
     HostMemoryConfig,
     NTPConfig,
     NTPServer,
+    ResolverBlocklist,
+    ResolverDnsbl,
+    ResolverZone,
+    SiteDefaults,
     SNMPCommunity,
     SNMPConfig,
     SNMPTrapTarget,
@@ -36,12 +43,6 @@ from .models import (
     SystemTunable,
     WakeOnLanConfig,
     WakeOnLanTarget,
-    DeviceAccessGroup,
-    DeviceLocalAccount,
-    ResolverBlocklist,
-    ResolverDnsbl,
-    SiteDefaults,
-    ResolverZone,
 )
 
 
@@ -81,7 +82,7 @@ class SystemConfigForm(NetBoxModelForm):
 
     class Meta:
         model = SystemConfig
-        fields = [
+        fields = (
             "device",
             "fqdn",
             "default_gateway",
@@ -111,7 +112,7 @@ class SystemConfigForm(NetBoxModelForm):
             "haproxy_setpath_separate_type",
             "config_history_count",
             "allow_unsupported_transceiver",
-        ]
+        )
 
 
 class SNMPConfigForm(NetBoxModelForm):
@@ -121,7 +122,7 @@ class SNMPConfigForm(NetBoxModelForm):
 
     class Meta:
         model = SNMPConfig
-        fields = ["device", "enabled", "listen_interface", "tags"]
+        fields = ("device", "enabled", "listen_interface", "tags")
 
 
 class SNMPCommunityForm(NetBoxModelForm):
@@ -131,7 +132,7 @@ class SNMPCommunityForm(NetBoxModelForm):
 
     class Meta:
         model = SNMPCommunity
-        fields = ["snmp_config", "name", "access", "restricted", "tags"]
+        fields = ("snmp_config", "name", "access", "restricted", "tags")
 
 
 class SNMPTrapTargetForm(NetBoxModelForm):
@@ -141,7 +142,7 @@ class SNMPTrapTargetForm(NetBoxModelForm):
 
     class Meta:
         model = SNMPTrapTarget
-        fields = ["snmp_config", "target", "port", "version", "community_ref", "tags"]
+        fields = ("snmp_config", "target", "port", "version", "community_ref", "tags")
 
 
 class SyslogConfigForm(NetBoxModelForm):
@@ -154,7 +155,7 @@ class SyslogConfigForm(NetBoxModelForm):
 
     class Meta:
         model = SyslogConfig
-        fields = ["device", "severity", "facility", "retention_days", "filter_string", "tags"]
+        fields = ("device", "severity", "facility", "retention_days", "filter_string", "tags")
 
 
 class SyslogServerForm(NetBoxModelForm):
@@ -164,7 +165,7 @@ class SyslogServerForm(NetBoxModelForm):
 
     class Meta:
         model = SyslogServer
-        fields = ["syslog_config", "host", "port", "transport", "tags"]
+        fields = ("syslog_config", "host", "port", "transport", "tags")
 
 
 class NTPConfigForm(NetBoxModelForm):
@@ -174,7 +175,7 @@ class NTPConfigForm(NetBoxModelForm):
 
     class Meta:
         model = NTPConfig
-        fields = ["device", "enabled", "broadcast", "serve_lan", "tags"]
+        fields = ("device", "enabled", "broadcast", "serve_lan", "tags")
 
 
 class NTPServerForm(NetBoxModelForm):
@@ -184,7 +185,7 @@ class NTPServerForm(NetBoxModelForm):
 
     class Meta:
         model = NTPServer
-        fields = ["ntp_config", "host", "prefer", "tags"]
+        fields = ("ntp_config", "host", "prefer", "tags")
 
 
 class DNSResolverConfigForm(NetBoxModelForm):
@@ -194,7 +195,7 @@ class DNSResolverConfigForm(NetBoxModelForm):
 
     class Meta:
         model = DNSResolverConfig
-        fields = ["device", "mode", "nameservers", "search_domains", "tags"]
+        fields = ("device", "mode", "nameservers", "search_domains", "tags")
 
 
 class DnsForwardZoneForm(NetBoxModelForm):
@@ -206,7 +207,7 @@ class DnsForwardZoneForm(NetBoxModelForm):
 
     class Meta:
         model = DnsForwardZone
-        fields = ["device", "domain", "server", "port", "backend", "tcp_upstream", "description", "tags"]
+        fields = ("device", "domain", "server", "port", "backend", "tcp_upstream", "description", "tags")
 
 
 class SystemTunableForm(NetBoxModelForm):
@@ -216,7 +217,7 @@ class SystemTunableForm(NetBoxModelForm):
 
     class Meta:
         model = SystemTunable
-        fields = ["device", "name", "value", "description", "tags"]
+        fields = ("device", "name", "value", "description", "tags")
 
 
 class DynamicDNSRecordForm(NetBoxModelForm):
@@ -230,7 +231,7 @@ class DynamicDNSRecordForm(NetBoxModelForm):
 
     class Meta:
         model = DynamicDNSRecord
-        fields = ["device", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled", "tags"]
+        fields = ("device", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled", "tags")
 
 
 class HostMemoryConfigForm(NetBoxModelForm):
@@ -243,7 +244,7 @@ class HostMemoryConfigForm(NetBoxModelForm):
 
     class Meta:
         model = HostMemoryConfig
-        fields = [
+        fields = (
             "device",
             "swappiness",
             "swap_file_size_mb",
@@ -252,7 +253,7 @@ class HostMemoryConfigForm(NetBoxModelForm):
             "zram_algorithm",
             "zram_priority",
             "tags",
-        ]
+        )
 
 
 class WakeOnLanConfigForm(NetBoxModelForm):
@@ -267,7 +268,7 @@ class WakeOnLanConfigForm(NetBoxModelForm):
 
     class Meta:
         model = WakeOnLanConfig
-        fields = ["device", "enabled", "interface", "mode", "is_waker", "tags"]
+        fields = ("device", "enabled", "interface", "mode", "is_waker", "tags")
 
 
 class WakeOnLanTargetForm(NetBoxModelForm):
@@ -278,7 +279,7 @@ class WakeOnLanTargetForm(NetBoxModelForm):
 
     class Meta:
         model = WakeOnLanTarget
-        fields = ["config", "target_device", "tags"]
+        fields = ("config", "target_device", "tags")
 
 
 class SystemConfigFilterForm(NetBoxModelFilterSetForm):
@@ -410,7 +411,7 @@ class DeviceAccessGroupForm(NetBoxModelForm):
 
     class Meta:
         model = DeviceAccessGroup
-        fields = ["device", "name", "privileges", "description", "tags"]
+        fields = ("device", "name", "privileges", "description", "tags")
 
 
 class DeviceLocalAccountForm(NetBoxModelForm):
@@ -425,7 +426,7 @@ class DeviceLocalAccountForm(NetBoxModelForm):
 
     class Meta:
         model = DeviceLocalAccount
-        fields = ["device", "name", "group", "enabled", "api_key", "secret_ref", "description", "tags"]
+        fields = ("device", "name", "group", "enabled", "api_key", "secret_ref", "description", "tags")
 
 
 class DeviceAccessGroupFilterForm(NetBoxModelFilterSetForm):
@@ -451,7 +452,7 @@ class ResolverZoneForm(NetBoxModelForm):
 
     class Meta:
         model = ResolverZone
-        fields = ["device", "zone", "description", "tags"]
+        fields = ("device", "zone", "description", "tags")
 
 
 class ResolverBlocklistForm(NetBoxModelForm):
@@ -461,7 +462,7 @@ class ResolverBlocklistForm(NetBoxModelForm):
 
     class Meta:
         model = ResolverBlocklist
-        fields = ["device", "name", "domains", "wildcard", "source", "description", "tags"]
+        fields = ("device", "name", "domains", "wildcard", "source", "description", "tags")
 
 
 class ResolverDnsblForm(NetBoxModelForm):
@@ -471,7 +472,7 @@ class ResolverDnsblForm(NetBoxModelForm):
 
     class Meta:
         model = ResolverDnsbl
-        fields = ["device", "enabled", "feeds", "lists", "whitelist", "nxdomain", "tags"]
+        fields = ("device", "enabled", "feeds", "lists", "whitelist", "nxdomain", "tags")
 
 
 class ResolverZoneFilterForm(NetBoxModelFilterSetForm):

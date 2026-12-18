@@ -2,6 +2,8 @@
 """Resolver zones, blocklists and DNSBL (N5, moved from netbox-pf): models, REST API and filtersets against a
 real test database (no mocks)."""
 
+from typing import Any, ClassVar
+
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.test import TestCase
@@ -92,8 +94,8 @@ class ResolverModelTest(TestCase):
 
 class ResolverZoneAPITest(_PluginAPI, *_CRUD):
     model = ResolverZone
-    brief_fields = ["device", "display", "id", "url", "zone"]
-    bulk_update_data = {"description": "bulk-updated"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "url", "zone"]
+    bulk_update_data: ClassVar[Any] = {"description": "bulk-updated"}
 
     @classmethod
     def setUpTestData(cls):
@@ -124,8 +126,8 @@ class ResolverZoneAPITest(_PluginAPI, *_CRUD):
 
 class ResolverBlocklistAPITest(_PluginAPI, *_CRUD):
     model = ResolverBlocklist
-    brief_fields = ["device", "display", "id", "name", "url"]
-    bulk_update_data = {"description": "bulk-updated"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"description": "bulk-updated"}
 
     @classmethod
     def setUpTestData(cls):
@@ -177,8 +179,8 @@ class ResolverBlocklistAPITest(_PluginAPI, *_CRUD):
 
 class ResolverDnsblAPITest(_PluginAPI, *_CRUD):
     model = ResolverDnsbl
-    brief_fields = ["device", "display", "enabled", "id", "url"]
-    bulk_update_data = {"nxdomain": True}
+    brief_fields: ClassVar[Any] = ["device", "display", "enabled", "id", "url"]
+    bulk_update_data: ClassVar[Any] = {"nxdomain": True}
 
     # The generic CRUD tests compare the response with what they sent, so their rows are already normalized
     # (feeds sorted); test_create_normalizes_feeds_and_whitelist covers unsorted input.

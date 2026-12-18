@@ -6,7 +6,10 @@ plugin ships no GraphQL type yet. The per-device singleton configs (OneToOneFiel
 need a distinct device per created object, so each create_data row targets a fresh device.
 """
 
+from typing import Any, ClassVar
+
 from utilities.testing import APIViewTestCases, create_test_device
+
 from netbox_system_services.models import (
     DnsForwardZone,
     DNSResolverConfig,
@@ -24,7 +27,6 @@ from netbox_system_services.models import (
     WakeOnLanConfig,
     WakeOnLanTarget,
 )
-
 
 # A tuple of bases, not a TestCase subclass: a shared TestCase base is itself collected and run
 # with model=None. Each test class lists the namespace mixin first, then these.
@@ -45,8 +47,8 @@ class _PluginAPI:
 
 class SystemConfigAPITest(_PluginAPI, *_CRUD):
     model = SystemConfig
-    brief_fields = ["device", "display", "id", "url"]
-    bulk_update_data = {"location": "bulk-room"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "url"]
+    bulk_update_data: ClassVar[Any] = {"location": "bulk-room"}
 
     @classmethod
     def setUpTestData(cls):
@@ -69,8 +71,8 @@ class SystemConfigAPITest(_PluginAPI, *_CRUD):
 
 class SNMPConfigAPITest(_PluginAPI, *_CRUD):
     model = SNMPConfig
-    brief_fields = ["device", "display", "enabled", "id", "url"]
-    bulk_update_data = {"listen_interface": "mgmt"}
+    brief_fields: ClassVar[Any] = ["device", "display", "enabled", "id", "url"]
+    bulk_update_data: ClassVar[Any] = {"listen_interface": "mgmt"}
 
     @classmethod
     def setUpTestData(cls):
@@ -86,8 +88,8 @@ class SNMPConfigAPITest(_PluginAPI, *_CRUD):
 
 class SNMPCommunityAPITest(_PluginAPI, *_CRUD):
     model = SNMPCommunity
-    brief_fields = ["access", "display", "id", "name", "url"]
-    bulk_update_data = {"restricted": True}
+    brief_fields: ClassVar[Any] = ["access", "display", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"restricted": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -108,8 +110,8 @@ class SNMPCommunityAPITest(_PluginAPI, *_CRUD):
 
 class SNMPTrapTargetAPITest(_PluginAPI, *_CRUD):
     model = SNMPTrapTarget
-    brief_fields = ["display", "id", "port", "target", "url"]
-    bulk_update_data = {"port": 2162}
+    brief_fields: ClassVar[Any] = ["display", "id", "port", "target", "url"]
+    bulk_update_data: ClassVar[Any] = {"port": 2162}
 
     @classmethod
     def setUpTestData(cls):
@@ -130,8 +132,8 @@ class SNMPTrapTargetAPITest(_PluginAPI, *_CRUD):
 
 class SyslogConfigAPITest(_PluginAPI, *_CRUD):
     model = SyslogConfig
-    brief_fields = ["device", "display", "id", "severity", "url"]
-    bulk_update_data = {"retention_days": 30}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "severity", "url"]
+    bulk_update_data: ClassVar[Any] = {"retention_days": 30}
 
     @classmethod
     def setUpTestData(cls):
@@ -147,8 +149,8 @@ class SyslogConfigAPITest(_PluginAPI, *_CRUD):
 
 class SyslogServerAPITest(_PluginAPI, *_CRUD):
     model = SyslogServer
-    brief_fields = ["display", "host", "id", "port", "url"]
-    bulk_update_data = {"port": 1514}
+    brief_fields: ClassVar[Any] = ["display", "host", "id", "port", "url"]
+    bulk_update_data: ClassVar[Any] = {"port": 1514}
 
     @classmethod
     def setUpTestData(cls):
@@ -169,8 +171,8 @@ class SyslogServerAPITest(_PluginAPI, *_CRUD):
 
 class NTPConfigAPITest(_PluginAPI, *_CRUD):
     model = NTPConfig
-    brief_fields = ["device", "display", "enabled", "id", "url"]
-    bulk_update_data = {"serve_lan": True}
+    brief_fields: ClassVar[Any] = ["device", "display", "enabled", "id", "url"]
+    bulk_update_data: ClassVar[Any] = {"serve_lan": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -186,8 +188,8 @@ class NTPConfigAPITest(_PluginAPI, *_CRUD):
 
 class NTPServerAPITest(_PluginAPI, *_CRUD):
     model = NTPServer
-    brief_fields = ["display", "host", "id", "prefer", "url"]
-    bulk_update_data = {"prefer": True}
+    brief_fields: ClassVar[Any] = ["display", "host", "id", "prefer", "url"]
+    bulk_update_data: ClassVar[Any] = {"prefer": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -208,8 +210,8 @@ class NTPServerAPITest(_PluginAPI, *_CRUD):
 
 class DNSResolverConfigAPITest(_PluginAPI, *_CRUD):
     model = DNSResolverConfig
-    brief_fields = ["device", "display", "id", "mode", "url"]
-    bulk_update_data = {"mode": "dhcp"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "mode", "url"]
+    bulk_update_data: ClassVar[Any] = {"mode": "dhcp"}
 
     @classmethod
     def setUpTestData(cls):
@@ -232,8 +234,8 @@ class DNSResolverConfigAPITest(_PluginAPI, *_CRUD):
 
 class DnsForwardZoneAPITest(_PluginAPI, *_CRUD):
     model = DnsForwardZone
-    brief_fields = ["device", "display", "domain", "id", "server", "url"]
-    bulk_update_data = {"port": 5300}
+    brief_fields: ClassVar[Any] = ["device", "display", "domain", "id", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"port": 5300}
 
     @classmethod
     def setUpTestData(cls):
@@ -260,8 +262,8 @@ class DnsForwardZoneAPITest(_PluginAPI, *_CRUD):
 
 class SystemTunableAPITest(_PluginAPI, *_CRUD):
     model = SystemTunable
-    brief_fields = ["device", "display", "id", "name", "url", "value"]
-    bulk_update_data = {"description": "bulk-note"}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "value"]
+    bulk_update_data: ClassVar[Any] = {"description": "bulk-note"}
 
     @classmethod
     def setUpTestData(cls):
@@ -282,8 +284,8 @@ class SystemTunableAPITest(_PluginAPI, *_CRUD):
 
 class DynamicDNSRecordAPITest(_PluginAPI, *_CRUD):
     model = DynamicDNSRecord
-    brief_fields = ["device", "display", "fqdn", "id", "service", "url"]
-    bulk_update_data = {"zone": "bulk.example"}
+    brief_fields: ClassVar[Any] = ["device", "display", "fqdn", "id", "service", "url"]
+    bulk_update_data: ClassVar[Any] = {"zone": "bulk.example"}
 
     @classmethod
     def setUpTestData(cls):
@@ -304,8 +306,8 @@ class DynamicDNSRecordAPITest(_PluginAPI, *_CRUD):
 
 class HostMemoryConfigAPITest(_PluginAPI, *_CRUD):
     model = HostMemoryConfig
-    brief_fields = ["device", "display", "id", "url"]
-    bulk_update_data = {"swappiness": 15}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "url"]
+    bulk_update_data: ClassVar[Any] = {"swappiness": 15}
 
     @classmethod
     def setUpTestData(cls):
@@ -330,8 +332,8 @@ class HostMemoryConfigAPITest(_PluginAPI, *_CRUD):
 
 class WakeOnLanConfigAPITest(_PluginAPI, *_CRUD):
     model = WakeOnLanConfig
-    brief_fields = ["device", "display", "id", "is_waker", "url"]
-    bulk_update_data = {"is_waker": True}
+    brief_fields: ClassVar[Any] = ["device", "display", "id", "is_waker", "url"]
+    bulk_update_data: ClassVar[Any] = {"is_waker": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -347,7 +349,7 @@ class WakeOnLanConfigAPITest(_PluginAPI, *_CRUD):
 
 class WakeOnLanTargetAPITest(_PluginAPI, *_CRUD):
     model = WakeOnLanTarget
-    brief_fields = ["config", "display", "id", "target_device", "url"]
+    brief_fields: ClassVar[Any] = ["config", "display", "id", "target_device", "url"]
 
     @classmethod
     def setUpTestData(cls):

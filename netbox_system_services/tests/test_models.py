@@ -10,6 +10,7 @@ from django.db.utils import IntegrityError
 from django.test import TestCase
 from netbox_services.orm import manager
 from utilities.testing import create_test_device
+
 from netbox_system_services.choices import (
     DNSForwardBackendChoices,
     DNSResolverModeChoices,

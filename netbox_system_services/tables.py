@@ -1,13 +1,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
+
 from .models import (
+    DeviceAccessGroup,
+    DeviceLocalAccount,
     DnsForwardZone,
     DNSResolverConfig,
     DynamicDNSRecord,
     HostMemoryConfig,
     NTPConfig,
     NTPServer,
+    ResolverBlocklist,
+    ResolverDnsbl,
+    ResolverZone,
+    SiteDefaults,
     SNMPCommunity,
     SNMPConfig,
     SNMPTrapTarget,
@@ -17,12 +24,6 @@ from .models import (
     SystemTunable,
     WakeOnLanConfig,
     WakeOnLanTarget,
-    DeviceAccessGroup,
-    DeviceLocalAccount,
-    ResolverBlocklist,
-    ResolverDnsbl,
-    SiteDefaults,
-    ResolverZone,
 )
 
 
