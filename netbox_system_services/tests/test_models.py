@@ -380,10 +380,11 @@ class DnsHostAliasModelTest(TestCase):
         cls.device = create_test_device("dns-alias-dev")
 
     def test_create_str_url_and_unique(self) -> None:
+        tx: Any = transaction
         alias = manager(DnsHostAlias).create(device=self.device, hostname="app.example.com", target="192.0.2.10")
         alias.full_clean()
         self.assertEqual(str(alias), f"{self.device}: app.example.com -> 192.0.2.10")
-        with self.assertRaises(IntegrityError), transaction.atomic():
+        with self.assertRaises(IntegrityError), tx.atomic():
             manager(DnsHostAlias).create(device=self.device, hostname="app.example.com", target="192.0.2.11")
 
 
@@ -395,10 +396,11 @@ class DnsmasqHostModelTest(TestCase):
         cls.device = create_test_device("dnsmasq-dev")
 
     def test_create_str_url_and_unique(self) -> None:
+        tx: Any = transaction
         host = manager(DnsmasqHost).create(device=self.device, hostname="printer.example.com", ip_address="192.0.2.20")
         host.full_clean()
         self.assertEqual(str(host), f"{self.device}: printer.example.com -> 192.0.2.20")
-        with self.assertRaises(IntegrityError), transaction.atomic():
+        with self.assertRaises(IntegrityError), tx.atomic():
             manager(DnsmasqHost).create(device=self.device, hostname="printer.example.com", ip_address="192.0.2.21")
 
 
