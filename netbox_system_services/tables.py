@@ -26,6 +26,9 @@ from .models import (
     WakeOnLanTarget,
 )
 
+# An empty list shows the table's dash, like a missing value.
+NO_ITEMS = (None, "", list[str]())
+
 
 class SystemConfigTable(NetBoxTable):
     device = tables.Column(linkify=True)
@@ -167,8 +170,8 @@ class DNSResolverConfigTable(NetBoxTable):
     device = tables.Column(linkify=True)
     mode = columns.ChoiceFieldColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_system_services:dnsresolverconfig_list")
-    nameservers = columns.ArrayColumn()
-    search_domains = columns.ArrayColumn()
+    nameservers = columns.ArrayColumn(empty_values=NO_ITEMS)
+    search_domains = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = DNSResolverConfig
@@ -290,7 +293,7 @@ class WakeOnLanTargetTable(NetBoxTable):
 class DeviceAccessGroupTable(NetBoxTable):
     device = tables.Column(linkify=True)
     name = tables.Column(linkify=True)
-    privileges = columns.ArrayColumn()
+    privileges = columns.ArrayColumn(empty_values=NO_ITEMS)
     tags = columns.TagColumn(url_name="plugins:netbox_system_services:deviceaccessgroup_list")
 
     class Meta(NetBoxTable.Meta):
@@ -342,7 +345,7 @@ class ResolverBlocklistTable(NetBoxTable):
     name = tables.Column(linkify=True)
     wildcard = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverblocklist_list")
-    domains = columns.ArrayColumn()
+    domains = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = ResolverBlocklist
@@ -367,9 +370,9 @@ class ResolverDnsblTable(NetBoxTable):
     enabled = columns.BooleanColumn()
     nxdomain = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverdnsbl_list")
-    feeds = columns.ArrayColumn()
-    lists = columns.ArrayColumn()
-    whitelist = columns.ArrayColumn()
+    feeds = columns.ArrayColumn(empty_values=NO_ITEMS)
+    lists = columns.ArrayColumn(empty_values=NO_ITEMS)
+    whitelist = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = ResolverDnsbl
@@ -392,8 +395,8 @@ class ResolverDnsblTable(NetBoxTable):
 class SiteDefaultsTable(NetBoxTable):
     site = tables.Column(linkify=True)
     tags = columns.TagColumn(url_name="plugins:netbox_system_services:sitedefaults_list")
-    dns_upstream = columns.ArrayColumn()
-    ntp_servers = columns.ArrayColumn()
+    dns_upstream = columns.ArrayColumn(empty_values=NO_ITEMS)
+    ntp_servers = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = SiteDefaults
