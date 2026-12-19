@@ -167,6 +167,8 @@ class DNSResolverConfigTable(NetBoxTable):
     device = tables.Column(linkify=True)
     mode = columns.ChoiceFieldColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_system_services:dnsresolverconfig_list")
+    nameservers = columns.ArrayColumn()
+    search_domains = columns.ArrayColumn()
 
     class Meta(NetBoxTable.Meta):
         model = DNSResolverConfig
@@ -340,6 +342,7 @@ class ResolverBlocklistTable(NetBoxTable):
     name = tables.Column(linkify=True)
     wildcard = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverblocklist_list")
+    domains = columns.ArrayColumn()
 
     class Meta(NetBoxTable.Meta):
         model = ResolverBlocklist
@@ -364,6 +367,9 @@ class ResolverDnsblTable(NetBoxTable):
     enabled = columns.BooleanColumn()
     nxdomain = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverdnsbl_list")
+    feeds = columns.ArrayColumn()
+    lists = columns.ArrayColumn()
+    whitelist = columns.ArrayColumn()
 
     class Meta(NetBoxTable.Meta):
         model = ResolverDnsbl
@@ -386,6 +392,8 @@ class ResolverDnsblTable(NetBoxTable):
 class SiteDefaultsTable(NetBoxTable):
     site = tables.Column(linkify=True)
     tags = columns.TagColumn(url_name="plugins:netbox_system_services:sitedefaults_list")
+    dns_upstream = columns.ArrayColumn()
+    ntp_servers = columns.ArrayColumn()
 
     class Meta(NetBoxTable.Meta):
         model = SiteDefaults
