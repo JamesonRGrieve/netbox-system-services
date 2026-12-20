@@ -1,4 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
+from typing import Any
+
 from dcim.api.serializers import DeviceSerializer, InterfaceSerializer, SiteSerializer
 from netbox.api.serializers import NetBoxModelSerializer
 from netbox_dns.api.serializers import ZoneSerializer
@@ -29,10 +33,10 @@ from ..models import (
     SystemTunable,
     WakeOnLanConfig,
     WakeOnLanTarget,
-    _normalize_domain,
-    _normalize_domains,
-    _normalize_feeds,
-    _normalize_servers,
+    normalize_domain,
+    normalize_domains,
+    normalize_feeds,
+    normalize_servers,
 )
 
 
@@ -579,10 +583,10 @@ class ResolverBlocklistSerializer(NetBoxModelSerializer):
         )
         brief_fields = ("id", "url", "display", "device", "name")
 
-    def to_internal_value(self, data):
+    def to_internal_value(self, data: Any) -> Any:
         # Normalize before the field validators run, so the API stores what the model's clean_fields would.
         if isinstance(data.get("domains"), list):
-            data = {**data, "domains": _normalize_domains(data["domains"])}
+            data = {**data, "domains": normalize_domains(data["domains"])}
         return super().to_internal_value(data)
 
 
@@ -609,12 +613,12 @@ class ResolverDnsblSerializer(NetBoxModelSerializer):
         )
         brief_fields = ("id", "url", "display", "device", "enabled")
 
-    def to_internal_value(self, data):
+    def to_internal_value(self, data: Any) -> Any:
         # Normalize before the field validators run (see ResolverBlocklistSerializer).
         if isinstance(data.get("feeds"), list):
-            data = {**data, "feeds": _normalize_feeds(data["feeds"])}
+            data = {**data, "feeds": normalize_feeds(data["feeds"])}
         if isinstance(data.get("whitelist"), list):
-            data = {**data, "whitelist": _normalize_domains(data["whitelist"])}
+            data = {**data, "whitelist": normalize_domains(data["whitelist"])}
         return super().to_internal_value(data)
 
 
@@ -648,10 +652,10 @@ class SiteDefaultsSerializer(NetBoxModelSerializer):
         )
         brief_fields = ("id", "url", "display", "site")
 
-    def to_internal_value(self, data):
+    def to_internal_value(self, data: Any) -> Any:
         # Normalize before the field validators run (design rule 11), as SiteDefaults.clean_fields does.
         if isinstance(data.get("dns_search_domain"), str):
-            data = {**data, "dns_search_domain": _normalize_domain(data["dns_search_domain"])}
+            data = {**data, "dns_search_domain": normalize_domain(data["dns_search_domain"])}
         if isinstance(data.get("ntp_servers"), list):
-            data = {**data, "ntp_servers": _normalize_servers(data["ntp_servers"])}
+            data = {**data, "ntp_servers": normalize_servers(data["ntp_servers"])}
         return super().to_internal_value(data)

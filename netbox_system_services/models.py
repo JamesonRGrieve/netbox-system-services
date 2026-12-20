@@ -742,20 +742,20 @@ validate_resolver_domain = RegexValidator(
 )
 
 
-def _normalize_domains(domains: Iterable[str] | None) -> list[str]:
+def normalize_domains(domains: Iterable[str] | None) -> list[str]:
     return sorted({d.strip().lower().rstrip(".") for d in domains or () if d.strip()})
 
 
-def _normalize_feeds(feeds: Iterable[str] | None) -> list[str]:
+def normalize_feeds(feeds: Iterable[str] | None) -> list[str]:
     return sorted({f.strip().lower() for f in feeds or () if f.strip()})
 
 
-def _normalize_servers(servers: Iterable[str] | None) -> list[str]:
+def normalize_servers(servers: Iterable[str] | None) -> list[str]:
     """Strip, lower-case and dedupe server names, keeping their order (the first one listed is preferred)."""
     return list(dict.fromkeys(s.strip().lower() for s in servers or () if s.strip()))
 
 
-def _normalize_domain(domain: str) -> str:
+def normalize_domain(domain: str) -> str:
     return domain.strip().rstrip(".").lower()
 
 
@@ -817,7 +817,7 @@ class ResolverBlocklist(NetBoxModel):
 
     def clean_fields(self, exclude: set[str] | None = None) -> None:
         # Normalize before the field validators run, so "B.example.org." is stored as "b.example.org", not rejected.
-        self.domains = _normalize_domains(self.domains)
+        self.domains = normalize_domains(self.domains)
         super().clean_fields(exclude)
 
     def clean(self) -> None:
@@ -857,8 +857,8 @@ class ResolverDnsbl(NetBoxModel):
 
     def clean_fields(self, exclude: set[str] | None = None) -> None:
         # Normalize before the field validators run (see ResolverBlocklist.clean_fields).
-        self.feeds = _normalize_feeds(self.feeds)
-        self.whitelist = _normalize_domains(self.whitelist)
+        self.feeds = normalize_feeds(self.feeds)
+        self.whitelist = normalize_domains(self.whitelist)
         super().clean_fields(exclude)
 
 
@@ -921,8 +921,8 @@ class SiteDefaults(NetBoxModel):
 
     def clean_fields(self, exclude: set[str] | None = None) -> None:
         # Normalize before the field validators run (design rule 11).
-        self.dns_search_domain = _normalize_domain(self.dns_search_domain)
-        self.ntp_servers = _normalize_servers(self.ntp_servers)
+        self.dns_search_domain = normalize_domain(self.dns_search_domain)
+        self.ntp_servers = normalize_servers(self.ntp_servers)
         super().clean_fields(exclude)
 
     def clean(self) -> None:
