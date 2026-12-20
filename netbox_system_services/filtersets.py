@@ -51,10 +51,10 @@ from .models import (
 
 
 class _DeviceFilterMixin(NetBoxModelFilterSet):
-    device_id = django_filters.ModelMultipleChoiceFilter(
+    device_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="device", queryset=Device.objects.all(), label="Device (ID)"
     )
-    device = django_filters.ModelMultipleChoiceFilter(
+    device: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="device__name",
         to_field_name="name",
         queryset=Device.objects.all(),

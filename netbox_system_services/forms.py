@@ -51,7 +51,7 @@ from .models import (
 class SystemConfigForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("device", "fqdn", "default_gateway", name="System"),
         FieldSet(
             "ssh_port", "ssh_password_auth", "ssh_allow_users", "ssh_host", "ssh_user", "ssh_identity", name="SSH"
@@ -120,7 +120,7 @@ class SystemConfigForm(NetBoxModelForm):
 class SNMPConfigForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (FieldSet("device", "enabled", "listen_interface", name="SNMP agent"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("device", "enabled", "listen_interface", name="SNMP agent"),)
 
     class Meta:
         model = SNMPConfig
@@ -130,7 +130,7 @@ class SNMPConfigForm(NetBoxModelForm):
 class SNMPCommunityForm(NetBoxModelForm):
     snmp_config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=SNMPConfig.objects.all())
 
-    fieldsets = (FieldSet("snmp_config", "name", "access", "restricted", name="Community"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("snmp_config", "name", "access", "restricted", name="Community"),)
 
     class Meta:
         model = SNMPCommunity
@@ -140,7 +140,9 @@ class SNMPCommunityForm(NetBoxModelForm):
 class SNMPTrapTargetForm(NetBoxModelForm):
     snmp_config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=SNMPConfig.objects.all())
 
-    fieldsets = (FieldSet("snmp_config", "target", "port", "version", "community_ref", name="Trap target"),)
+    fieldsets: tuple[FieldSet, ...] = (
+        FieldSet("snmp_config", "target", "port", "version", "community_ref", name="Trap target"),
+    )
 
     class Meta:
         model = SNMPTrapTarget
@@ -150,7 +152,7 @@ class SNMPTrapTargetForm(NetBoxModelForm):
 class SyslogConfigForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("device", "severity", "facility", "retention_days", name="Syslog policy"),
         FieldSet("filter_string", name="Filter"),
     )
@@ -170,7 +172,7 @@ class SyslogConfigForm(NetBoxModelForm):
 class SyslogServerForm(NetBoxModelForm):
     syslog_config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=SyslogConfig.objects.all())
 
-    fieldsets = (FieldSet("syslog_config", "host", "port", "transport", name="Server"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("syslog_config", "host", "port", "transport", name="Server"),)
 
     class Meta:
         model = SyslogServer
@@ -180,7 +182,7 @@ class SyslogServerForm(NetBoxModelForm):
 class NTPConfigForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (FieldSet("device", "enabled", "broadcast", "serve_lan", name="NTP roles"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("device", "enabled", "broadcast", "serve_lan", name="NTP roles"),)
 
     class Meta:
         model = NTPConfig
@@ -190,7 +192,7 @@ class NTPConfigForm(NetBoxModelForm):
 class NTPServerForm(NetBoxModelForm):
     ntp_config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=NTPConfig.objects.all())
 
-    fieldsets = (FieldSet("ntp_config", "host", "prefer", name="Server"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("ntp_config", "host", "prefer", name="Server"),)
 
     class Meta:
         model = NTPServer
@@ -200,7 +202,7 @@ class NTPServerForm(NetBoxModelForm):
 class DNSResolverConfigForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (FieldSet("device", "mode", "nameservers", "search_domains", name="Resolver"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("device", "mode", "nameservers", "search_domains", name="Resolver"),)
 
     class Meta:
         model = DNSResolverConfig
@@ -210,7 +212,7 @@ class DNSResolverConfigForm(NetBoxModelForm):
 class DnsForwardZoneForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("device", "domain", "server", "port", "backend", "tcp_upstream", "description", name="Forward zone"),
     )
 
@@ -231,7 +233,7 @@ class DnsForwardZoneForm(NetBoxModelForm):
 class SystemTunableForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (FieldSet("device", "name", "value", "description", name="Tunable"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("device", "name", "value", "description", name="Tunable"),)
 
     class Meta:
         model = SystemTunable
@@ -241,7 +243,7 @@ class SystemTunableForm(NetBoxModelForm):
 class DynamicDNSRecordForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet(
             "device", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled", name="Dynamic DNS"
         ),
@@ -264,7 +266,7 @@ class DynamicDNSRecordForm(NetBoxModelForm):
 class HostMemoryConfigForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("device", "swappiness", "swap_file_size_mb", name="Memory"),
         FieldSet("zram_percent", "zram_size_mb", "zram_algorithm", "zram_priority", name="zram"),
     )
@@ -291,7 +293,9 @@ class WakeOnLanConfigForm(NetBoxModelForm):
         query_params={"device_id": "$device"},
     )
 
-    fieldsets = (FieldSet("device", "enabled", "interface", "mode", "is_waker", name="Wake-on-LAN"),)
+    fieldsets: tuple[FieldSet, ...] = (
+        FieldSet("device", "enabled", "interface", "mode", "is_waker", name="Wake-on-LAN"),
+    )
 
     class Meta:
         model = WakeOnLanConfig
@@ -302,7 +306,7 @@ class WakeOnLanTargetForm(NetBoxModelForm):
     config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=WakeOnLanConfig.objects.all())
     target_device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (FieldSet("config", "target_device", name="Wake-on-LAN Target"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("config", "target_device", name="Wake-on-LAN Target"),)
 
     class Meta:
         model = WakeOnLanTarget
@@ -454,7 +458,7 @@ class WakeOnLanTargetFilterForm(NetBoxModelFilterSetForm):
 class DeviceAccessGroupForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (FieldSet("device", "name", "privileges", "description", name="Access Group"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("device", "name", "privileges", "description", name="Access Group"),)
 
     class Meta:
         model = DeviceAccessGroup
@@ -467,7 +471,7 @@ class DeviceLocalAccountForm(NetBoxModelForm):
         queryset=DeviceAccessGroup.objects.all(), query_params={"device_id": "$device"}
     )
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("device", "name", "group", "enabled", name="Account"),
         FieldSet("api_key", "secret_ref", name="API key"),
         FieldSet("description", name="Notes"),
@@ -512,7 +516,7 @@ class ResolverZoneForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
     zone: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Zone.objects.all())
 
-    fieldsets = (FieldSet("device", "zone", "description", name="Resolver zone"),)
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("device", "zone", "description", name="Resolver zone"),)
 
     class Meta:
         model: type[ResolverZone] = ResolverZone
@@ -522,7 +526,9 @@ class ResolverZoneForm(NetBoxModelForm):
 class ResolverBlocklistForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (FieldSet("device", "name", "domains", "wildcard", "source", "description", name="Resolver blocklist"),)
+    fieldsets: tuple[FieldSet, ...] = (
+        FieldSet("device", "name", "domains", "wildcard", "source", "description", name="Resolver blocklist"),
+    )
 
     class Meta:
         model = ResolverBlocklist
@@ -532,7 +538,9 @@ class ResolverBlocklistForm(NetBoxModelForm):
 class ResolverDnsblForm(NetBoxModelForm):
     device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
-    fieldsets = (FieldSet("device", "enabled", "feeds", "lists", "whitelist", "nxdomain", name="Resolver DNSBL"),)
+    fieldsets: tuple[FieldSet, ...] = (
+        FieldSet("device", "enabled", "feeds", "lists", "whitelist", "nxdomain", name="Resolver DNSBL"),
+    )
 
     class Meta:
         model = ResolverDnsbl
@@ -572,7 +580,7 @@ class ResolverDnsblFilterForm(NetBoxModelFilterSetForm):
 class SiteDefaultsForm(NetBoxModelForm):
     site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Site.objects.all())
 
-    fieldsets = (
+    fieldsets: tuple[FieldSet, ...] = (
         FieldSet("site", name="Site"),
         FieldSet("dns_upstream", "dns_search_domain", "ntp_servers", name="DNS and NTP"),
         FieldSet("syslog_host", "syslog_port", "syslog_transport", name="Syslog"),

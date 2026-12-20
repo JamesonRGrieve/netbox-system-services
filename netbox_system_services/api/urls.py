@@ -5,7 +5,7 @@ from . import views
 
 app_name = "netbox_system_services"
 
-router = NetBoxRouter()
+router: NetBoxRouter = NetBoxRouter()
 router.register("system-config", views.SystemConfigViewSet)
 router.register("snmp-config", views.SNMPConfigViewSet)
 router.register("snmp-communities", views.SNMPCommunityViewSet)
