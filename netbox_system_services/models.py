@@ -9,7 +9,7 @@ community/trap models keep only a *logical name/ref* that keys the actual secret
 """
 
 import re
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from typing import ClassVar
 
 from django.contrib.postgres.fields import ArrayField
@@ -511,6 +511,7 @@ class WakeOnLanConfig(NetBoxModel):
     off it as :class:`WakeOnLanTarget` child rows."""
 
     device = models.OneToOneField("dcim.Device", on_delete=models.CASCADE, related_name="wake_on_lan_config")
+    device_id: int
     enabled = models.BooleanField(default=False, help_text="WoL armed on this host's NIC (be-woken).")
     interface = models.ForeignKey(
         "dcim.Interface",
@@ -653,6 +654,7 @@ class DeviceAccessGroup(NetBoxModel):
     ``user-config-readonly``."""
 
     device = models.ForeignKey("dcim.Device", on_delete=models.CASCADE, related_name="access_groups")
+    device_id: int
     name = models.CharField(max_length=32, validators=[_ACCOUNT_NAME])
     privileges = ArrayField(
         models.CharField(max_length=128),
@@ -687,10 +689,12 @@ class DeviceLocalAccount(NetBoxModel):
     ``write``). The key itself is NEVER stored here, nor in pipeline state."""
 
     device = models.ForeignKey("dcim.Device", on_delete=models.CASCADE, related_name="local_accounts")
+    device_id: int
     name = models.CharField(max_length=32, validators=[_ACCOUNT_NAME])
     # RESTRICT, not PROTECT: a group with members can't be deleted on its own, but a
     # device delete cascades to both its accounts and its groups in one go.
     group = models.ForeignKey(DeviceAccessGroup, on_delete=models.RESTRICT, related_name="members")
+    group_id: int
     enabled = models.BooleanField(default=True)
     api_key = models.BooleanField(
         default=False, help_text="The pipeline mints this account one API key, filed at secret_ref."
@@ -815,7 +819,7 @@ class ResolverBlocklist(NetBoxModel):
     def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:resolverblocklist", args=[self.pk])
 
-    def clean_fields(self, exclude: set[str] | None = None) -> None:
+    def clean_fields(self, exclude: Collection[str] | None = None) -> None:
         # Normalize before the field validators run, so "B.example.org." is stored as "b.example.org", not rejected.
         self.domains = normalize_domains(self.domains)
         super().clean_fields(exclude)
@@ -855,7 +859,7 @@ class ResolverDnsbl(NetBoxModel):
     def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:resolverdnsbl", args=[self.pk])
 
-    def clean_fields(self, exclude: set[str] | None = None) -> None:
+    def clean_fields(self, exclude: Collection[str] | None = None) -> None:
         # Normalize before the field validators run (see ResolverBlocklist.clean_fields).
         self.feeds = normalize_feeds(self.feeds)
         self.whitelist = normalize_domains(self.whitelist)
@@ -919,7 +923,7 @@ class SiteDefaults(NetBoxModel):
     def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_system_services:sitedefaults", args=[self.pk])
 
-    def clean_fields(self, exclude: set[str] | None = None) -> None:
+    def clean_fields(self, exclude: Collection[str] | None = None) -> None:
         # Normalize before the field validators run (design rule 11).
         self.dns_search_domain = normalize_domain(self.dns_search_domain)
         self.ntp_servers = normalize_servers(self.ntp_servers)
