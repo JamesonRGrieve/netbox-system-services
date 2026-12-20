@@ -48,7 +48,7 @@ class SystemConfigAPITest(
     bulk_update_data: ClassVar[Any] = {"location": "bulk-room"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         existing = [create_test_device(f"sys-{i}") for i in range(3)]
         SystemConfig.objects.bulk_create([SystemConfig(device=d, location=f"r{i}") for i, d in enumerate(existing)])
         new = [create_test_device(f"sys-new-{i}") for i in range(3)]
@@ -79,7 +79,7 @@ class SNMPConfigAPITest(
     bulk_update_data: ClassVar[Any] = {"listen_interface": "mgmt"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         existing = [create_test_device(f"snmp-{i}") for i in range(3)]
         SNMPConfig.objects.bulk_create([SNMPConfig(device=d) for d in existing])
         new = [create_test_device(f"snmp-new-{i}") for i in range(3)]
@@ -103,7 +103,7 @@ class SNMPCommunityAPITest(
     bulk_update_data: ClassVar[Any] = {"restricted": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cfg = SNMPConfig.objects.create(device=create_test_device("snmp-com"))
         SNMPCommunity.objects.bulk_create(
             [
@@ -132,7 +132,7 @@ class SNMPTrapTargetAPITest(
     bulk_update_data: ClassVar[Any] = {"port": 2162}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cfg = SNMPConfig.objects.create(device=create_test_device("snmp-trap"))
         SNMPTrapTarget.objects.bulk_create(
             [
@@ -161,7 +161,7 @@ class SyslogConfigAPITest(
     bulk_update_data: ClassVar[Any] = {"retention_days": 30}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         existing = [create_test_device(f"slog-{i}") for i in range(3)]
         SyslogConfig.objects.bulk_create([SyslogConfig(device=d) for d in existing])
         new = [create_test_device(f"slog-new-{i}") for i in range(3)]
@@ -185,7 +185,7 @@ class SyslogServerAPITest(
     bulk_update_data: ClassVar[Any] = {"port": 1514}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cfg = SyslogConfig.objects.create(device=create_test_device("slog-srv"))
         SyslogServer.objects.bulk_create(
             [
@@ -214,7 +214,7 @@ class NTPConfigAPITest(
     bulk_update_data: ClassVar[Any] = {"serve_lan": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         existing = [create_test_device(f"ntp-{i}") for i in range(3)]
         NTPConfig.objects.bulk_create([NTPConfig(device=d) for d in existing])
         new = [create_test_device(f"ntp-new-{i}") for i in range(3)]
@@ -238,7 +238,7 @@ class NTPServerAPITest(
     bulk_update_data: ClassVar[Any] = {"prefer": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cfg = NTPConfig.objects.create(device=create_test_device("ntp-srv"), enabled=True)
         NTPServer.objects.bulk_create(
             [
@@ -267,7 +267,7 @@ class DNSResolverConfigAPITest(
     bulk_update_data: ClassVar[Any] = {"mode": "dhcp"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         existing = [create_test_device(f"dns-{i}") for i in range(3)]
         DNSResolverConfig.objects.bulk_create(
             [DNSResolverConfig(device=d, nameservers=["192.0.2.1"], search_domains=["x.example"]) for d in existing]
@@ -298,7 +298,7 @@ class DnsForwardZoneAPITest(
     bulk_update_data: ClassVar[Any] = {"port": 5300}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         dev = create_test_device("fwd")
         DnsForwardZone.objects.bulk_create(
             [
@@ -333,7 +333,7 @@ class SystemTunableAPITest(
     bulk_update_data: ClassVar[Any] = {"description": "bulk-note"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         dev = create_test_device("tunable")
         SystemTunable.objects.bulk_create(
             [
@@ -362,7 +362,7 @@ class DynamicDNSRecordAPITest(
     bulk_update_data: ClassVar[Any] = {"zone": "bulk.example"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         dev = create_test_device("ddns")
         DynamicDNSRecord.objects.bulk_create(
             [
@@ -391,7 +391,7 @@ class HostMemoryConfigAPITest(
     bulk_update_data: ClassVar[Any] = {"swappiness": 15}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         existing = [create_test_device(f"hmem-{i}") for i in range(3)]
         HostMemoryConfig.objects.bulk_create(
             [HostMemoryConfig(device=d, swappiness=i * 10) for i, d in enumerate(existing)]
@@ -424,7 +424,7 @@ class WakeOnLanConfigAPITest(
     bulk_update_data: ClassVar[Any] = {"is_waker": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         existing = [create_test_device(f"wol-{i}") for i in range(3)]
         WakeOnLanConfig.objects.bulk_create([WakeOnLanConfig(device=d) for d in existing])
         new = [create_test_device(f"wol-new-{i}") for i in range(3)]
@@ -447,7 +447,7 @@ class WakeOnLanTargetAPITest(
     brief_fields: ClassVar[Any] = ["config", "display", "id", "target_device", "url"]
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cfg = WakeOnLanConfig.objects.create(device=create_test_device("wol-waker"), is_waker=True)
         seed = [create_test_device(f"wol-seed-{i}") for i in range(3)]
         WakeOnLanTarget.objects.bulk_create([WakeOnLanTarget(config=cfg, target_device=d) for d in seed])

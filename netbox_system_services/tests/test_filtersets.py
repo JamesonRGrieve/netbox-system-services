@@ -54,7 +54,7 @@ class SystemConfigFilterSetTest(TestCase):
     queryset = SystemConfig.objects.all()
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         SystemConfig.objects.create(
@@ -62,27 +62,27 @@ class SystemConfigFilterSetTest(TestCase):
         )
         SystemConfig.objects.create(device=cls.d2, location="DC-B", contact="b@x")
 
-    def test_device_id_scopes(self):
+    def test_device_id_scopes(self) -> None:
         self.assertEqual(SystemConfigFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 1)
 
-    def test_device_name(self):
+    def test_device_name(self) -> None:
         self.assertEqual(SystemConfigFilterSet({"device": [self.d2.name]}, self.queryset).qs.count(), 1)
 
-    def test_search(self):
+    def test_search(self) -> None:
         self.assertEqual(SystemConfigFilterSet({"q": "DC-A"}, self.queryset).qs.count(), 1)
 
-    def test_allow_unsupported_transceiver(self):
+    def test_allow_unsupported_transceiver(self) -> None:
         qs = SystemConfigFilterSet({"allow_unsupported_transceiver": True}, self.queryset).qs
         self.assertEqual(list(qs.values_list("device", flat=True)), [self.d1.pk])
 
-    def test_config_history_count(self):
+    def test_config_history_count(self) -> None:
         qs = SystemConfigFilterSet({"config_history_count": [500]}, self.queryset).qs
         self.assertEqual(list(qs.values_list("device", flat=True)), [self.d1.pk])
 
 
 class SNMPFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         cls.c1 = SNMPConfig.objects.create(device=cls.d1, listen_interface="lan")
@@ -101,21 +101,21 @@ class SNMPFilterSetTest(TestCase):
             ]
         )
 
-    def test_config_enabled(self):
+    def test_config_enabled(self) -> None:
         self.assertEqual(SNMPConfigFilterSet({"enabled": True}, SNMPConfig.objects.all()).qs.count(), 1)
 
-    def test_config_device_id(self):
+    def test_config_device_id(self) -> None:
         self.assertEqual(SNMPConfigFilterSet({"device_id": [self.d1.pk]}, SNMPConfig.objects.all()).qs.count(), 1)
 
-    def test_community_config_scope_and_access(self):
+    def test_community_config_scope_and_access(self) -> None:
         qs = SNMPCommunity.objects.all()
         self.assertEqual(SNMPCommunityFilterSet({"snmp_config_id": [self.c1.pk]}, qs).qs.count(), 2)
         self.assertEqual(SNMPCommunityFilterSet({"access": [SNMPAccessChoices.RO]}, qs).qs.count(), 2)
 
-    def test_community_search(self):
+    def test_community_search(self) -> None:
         self.assertEqual(SNMPCommunityFilterSet({"q": "rw1"}, SNMPCommunity.objects.all()).qs.count(), 1)
 
-    def test_trap_version(self):
+    def test_trap_version(self) -> None:
         qs = SNMPTrapTarget.objects.all()
         self.assertEqual(SNMPTrapTargetFilterSet({"version": [SNMPVersionChoices.V1]}, qs).qs.count(), 1)
         self.assertEqual(SNMPTrapTargetFilterSet({"snmp_config_id": [self.c1.pk]}, qs).qs.count(), 2)
@@ -123,7 +123,7 @@ class SNMPFilterSetTest(TestCase):
 
 class SyslogFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         cls.c1 = SyslogConfig.objects.create(device=cls.d1, severity=SyslogSeverityChoices.WARNING)
@@ -136,24 +136,24 @@ class SyslogFilterSetTest(TestCase):
             ]
         )
 
-    def test_config_severity(self):
+    def test_config_severity(self) -> None:
         self.assertEqual(
             SyslogConfigFilterSet({"severity": [SyslogSeverityChoices.WARNING]}, SyslogConfig.objects.all()).qs.count(),
             1,
         )
 
-    def test_server_config_scope_and_transport(self):
+    def test_server_config_scope_and_transport(self) -> None:
         qs = SyslogServer.objects.all()
         self.assertEqual(SyslogServerFilterSet({"syslog_config_id": [self.c1.pk]}, qs).qs.count(), 2)
         self.assertEqual(SyslogServerFilterSet({"transport": [SyslogTransportChoices.TLS]}, qs).qs.count(), 1)
 
-    def test_server_search(self):
+    def test_server_search(self) -> None:
         self.assertEqual(SyslogServerFilterSet({"q": "192.0.2.32"}, SyslogServer.objects.all()).qs.count(), 1)
 
 
 class NTPFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         cls.c1 = NTPConfig.objects.create(device=cls.d1, enabled=True, serve_lan=True)
@@ -166,15 +166,15 @@ class NTPFilterSetTest(TestCase):
             ]
         )
 
-    def test_config_serve_lan(self):
+    def test_config_serve_lan(self) -> None:
         self.assertEqual(NTPConfigFilterSet({"serve_lan": True}, NTPConfig.objects.all()).qs.count(), 1)
 
-    def test_server_config_scope_and_prefer(self):
+    def test_server_config_scope_and_prefer(self) -> None:
         qs = NTPServer.objects.all()
         self.assertEqual(NTPServerFilterSet({"ntp_config_id": [self.c1.pk]}, qs).qs.count(), 2)
         self.assertEqual(NTPServerFilterSet({"prefer": True}, qs).qs.count(), 1)
 
-    def test_server_search(self):
+    def test_server_search(self) -> None:
         self.assertEqual(NTPServerFilterSet({"q": "time.example"}, NTPServer.objects.all()).qs.count(), 1)
 
 
@@ -182,18 +182,18 @@ class DNSResolverConfigFilterSetTest(TestCase):
     queryset = DNSResolverConfig.objects.all()
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         DNSResolverConfig.objects.create(device=cls.d1, mode=DNSResolverModeChoices.STATIC, nameservers=["192.0.2.1"])
         DNSResolverConfig.objects.create(device=cls.d2, mode=DNSResolverModeChoices.DHCP)
 
-    def test_mode(self):
+    def test_mode(self) -> None:
         self.assertEqual(
             DNSResolverConfigFilterSet({"mode": [DNSResolverModeChoices.STATIC]}, self.queryset).qs.count(), 1
         )
 
-    def test_device_id(self):
+    def test_device_id(self) -> None:
         self.assertEqual(DNSResolverConfigFilterSet({"device_id": [self.d2.pk]}, self.queryset).qs.count(), 1)
 
 
@@ -201,7 +201,7 @@ class DnsForwardZoneFilterSetTest(TestCase):
     queryset = DnsForwardZone.objects.all()
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         DnsForwardZone.objects.bulk_create(
@@ -218,15 +218,15 @@ class DnsForwardZoneFilterSetTest(TestCase):
             ]
         )
 
-    def test_device_id_scopes(self):
+    def test_device_id_scopes(self) -> None:
         self.assertEqual(DnsForwardZoneFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2)
 
-    def test_backend(self):
+    def test_backend(self) -> None:
         self.assertEqual(
             DnsForwardZoneFilterSet({"backend": [DNSForwardBackendChoices.DNSMASQ]}, self.queryset).qs.count(), 1
         )
 
-    def test_search(self):
+    def test_search(self) -> None:
         self.assertEqual(DnsForwardZoneFilterSet({"q": "corp.example"}, self.queryset).qs.count(), 1)
 
 
@@ -234,7 +234,7 @@ class SystemTunableFilterSetTest(TestCase):
     queryset = SystemTunable.objects.all()
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         SystemTunable.objects.bulk_create(
@@ -245,10 +245,10 @@ class SystemTunableFilterSetTest(TestCase):
             ]
         )
 
-    def test_device_id_scopes(self):
+    def test_device_id_scopes(self) -> None:
         self.assertEqual(SystemTunableFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2)
 
-    def test_search(self):
+    def test_search(self) -> None:
         self.assertEqual(SystemTunableFilterSet({"q": "kern.maxfiles"}, self.queryset).qs.count(), 1)
 
 
@@ -256,7 +256,7 @@ class DynamicDNSRecordFilterSetTest(TestCase):
     queryset = DynamicDNSRecord.objects.all()
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         DynamicDNSRecord.objects.bulk_create(
@@ -267,13 +267,13 @@ class DynamicDNSRecordFilterSetTest(TestCase):
             ]
         )
 
-    def test_device_id_scopes(self):
+    def test_device_id_scopes(self) -> None:
         self.assertEqual(DynamicDNSRecordFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 2)
 
-    def test_enabled(self):
+    def test_enabled(self) -> None:
         self.assertEqual(DynamicDNSRecordFilterSet({"enabled": True}, self.queryset).qs.count(), 2)
 
-    def test_search(self):
+    def test_search(self) -> None:
         self.assertEqual(DynamicDNSRecordFilterSet({"q": "vpn.example"}, self.queryset).qs.count(), 1)
 
 
@@ -281,30 +281,30 @@ class HostMemoryConfigFilterSetTest(TestCase):
     queryset = HostMemoryConfig.objects.all()
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         HostMemoryConfig.objects.create(device=cls.d1, swappiness=10, zram_algorithm=ZramAlgorithmChoices.ZSTD)
         HostMemoryConfig.objects.create(device=cls.d2, swappiness=60, zram_algorithm=ZramAlgorithmChoices.LZ4)
 
-    def test_device_id_scopes(self):
+    def test_device_id_scopes(self) -> None:
         self.assertEqual(HostMemoryConfigFilterSet({"device_id": [self.d1.pk]}, self.queryset).qs.count(), 1)
 
-    def test_zram_algorithm(self):
+    def test_zram_algorithm(self) -> None:
         self.assertEqual(
             HostMemoryConfigFilterSet({"zram_algorithm": [ZramAlgorithmChoices.ZSTD]}, self.queryset).qs.count(), 1
         )
 
-    def test_swappiness_exact(self):
+    def test_swappiness_exact(self) -> None:
         self.assertEqual(HostMemoryConfigFilterSet({"swappiness": [10]}, self.queryset).qs.count(), 1)
 
-    def test_search(self):
+    def test_search(self) -> None:
         self.assertEqual(HostMemoryConfigFilterSet({"q": self.d1.name}, self.queryset).qs.count(), 1)
 
 
 class WakeOnLanFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
         cls.d2 = create_test_device("dev2")
         cls.c1 = WakeOnLanConfig.objects.create(
@@ -321,28 +321,28 @@ class WakeOnLanFilterSetTest(TestCase):
             ]
         )
 
-    def test_config_device_id(self):
+    def test_config_device_id(self) -> None:
         self.assertEqual(
             WakeOnLanConfigFilterSet({"device_id": [self.d1.pk]}, WakeOnLanConfig.objects.all()).qs.count(), 1
         )
 
-    def test_config_is_waker_and_mode(self):
+    def test_config_is_waker_and_mode(self) -> None:
         qs = WakeOnLanConfig.objects.all()
         self.assertEqual(WakeOnLanConfigFilterSet({"is_waker": True}, qs).qs.count(), 1)
         self.assertEqual(WakeOnLanConfigFilterSet({"mode": [WakeOnLanModeChoices.BROADCAST]}, qs).qs.count(), 1)
 
-    def test_config_search(self):
+    def test_config_search(self) -> None:
         self.assertEqual(WakeOnLanConfigFilterSet({"q": self.d1.name}, WakeOnLanConfig.objects.all()).qs.count(), 1)
 
-    def test_target_config_scope(self):
+    def test_target_config_scope(self) -> None:
         self.assertEqual(
             WakeOnLanTargetFilterSet({"config_id": [self.c1.pk]}, WakeOnLanTarget.objects.all()).qs.count(), 2
         )
 
-    def test_target_device_scope(self):
+    def test_target_device_scope(self) -> None:
         self.assertEqual(
             WakeOnLanTargetFilterSet({"target_device_id": [self.t1.pk]}, WakeOnLanTarget.objects.all()).qs.count(), 2
         )
 
-    def test_target_search(self):
+    def test_target_search(self) -> None:
         self.assertEqual(WakeOnLanTargetFilterSet({"q": self.t2.name}, WakeOnLanTarget.objects.all()).qs.count(), 1)
