@@ -45,6 +45,10 @@ class ResolverModelTest(TestCase):
     def test_zone_str(self):
         self.assertEqual(str(ResolverZone(device=self.device, zone=self.zone)), "rm-fw: rm.example.com")
 
+    def test_zone_detail_url(self) -> None:
+        row = ResolverZone.objects.create(device=self.device, zone=self.zone)
+        self.assertIn("/plugins/system-services/resolver-zones/", row.get_absolute_url())
+
     def test_blocklist_clean_dedupes_sorts_and_lowercases(self):
         bl = ResolverBlocklist(
             device=self.device, name="L", domains=["B.example.org.", "a.example.org", " b.example.org"]
