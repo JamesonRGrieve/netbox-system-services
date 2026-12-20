@@ -2,6 +2,10 @@
 """N9 (card 593): SiteDefaults, the typed home of the site-level DNS, NTP, syslog, SNMP and banner custom
 fields. Schema only: the values are copied by an API script, then the custom fields are retired."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.contrib.postgres.fields
 import django.core.validators
 import django.db.models.deletion
@@ -9,6 +13,9 @@ import netbox.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 DOMAIN = django.core.validators.RegexValidator(
     "^(?=.{1,253}$)[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?(\\.[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?)*$",
@@ -18,13 +25,13 @@ PORT = [django.core.validators.MinValueValidator(1), django.core.validators.MaxV
 
 
 class Migration(migrations.Migration):
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("dcim", "0234_cablepath_nodes_index"),
         ("extras", "0138_customfieldchoiceset_choice_colors"),
         ("netbox_system_services", "0016_resolverzone_tags_related_name"),
     ]
 
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="SiteDefaults",
             fields=[

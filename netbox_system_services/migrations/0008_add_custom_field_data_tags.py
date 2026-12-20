@@ -1,17 +1,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.core.serializers.json
 from django.db import migrations, models
 import taggit.managers
 
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
+
 
 class Migration(migrations.Migration):
 
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("extras", "0001_initial"),
         ("netbox_system_services", "0007_systemconfig_fqdn"),
     ]
 
-    operations = [
+    operations: list[Operation] = [
         migrations.AddField(
             model_name="devicecliline",
             name="custom_field_data",

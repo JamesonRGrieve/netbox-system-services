@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """N5 (card 593): the device resolver's zones, blocklists and DNSBL move here from netbox-pf. Schema only:
 existing pf ResolverZone rows are copied by an API script, so this migration doesn't depend on netbox_pf."""
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.contrib.postgres.fields
 import django.core.validators
 import django.db.models.deletion
@@ -8,6 +12,9 @@ import netbox.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 DOMAIN = django.core.validators.RegexValidator(
     "^(?=.{1,253}$)[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?(\\.[a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9_])?)*$",
@@ -26,14 +33,14 @@ def _base():
 
 class Migration(migrations.Migration):
 
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("dcim", "0234_cablepath_nodes_index"),
         ("extras", "0138_customfieldchoiceset_choice_colors"),
         ("netbox_dns", "0031_record_netbox_dns_record_name_and_more"),
         ("netbox_system_services", "0014_systemconfig_allow_unsupported_transceiver"),
     ]
 
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="ResolverZone",
             fields=_base() + [

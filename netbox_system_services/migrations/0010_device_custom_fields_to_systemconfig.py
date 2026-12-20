@@ -7,7 +7,16 @@
 # the SystemConfig row is left alone, so re-running after a partial apply cannot overwrite an edit.
 # REVERSIBLE: the backward pass writes the values back into `custom_field_data`. The custom fields
 # themselves are NOT dropped here — that waits until every consumer reads the model.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django.db import migrations
+
+if TYPE_CHECKING:
+    from django.db.backends.base.schema import BaseDatabaseSchemaEditor
+    from django.db.migrations.operations.base import Operation
+    from django.db.migrations.state import StateApps
 
 # custom field name -> (SystemConfig field, kind). "str" values are stripped; "bool" coerced.
 FIELDS = {
@@ -44,7 +53,7 @@ def _present(value):
     return value is not None and value != "" and value != [] and value != {}
 
 
-def forward(apps, schema_editor):
+def forward(apps: StateApps, schema_editor: BaseDatabaseSchemaEditor) -> None:
     Device = apps.get_model("dcim", "Device")
     SystemConfig = apps.get_model("netbox_system_services", "SystemConfig")
 
@@ -74,7 +83,7 @@ def forward(apps, schema_editor):
             cfg.save(update_fields=changed)
 
 
-def backward(apps, schema_editor):
+def backward(apps: StateApps, schema_editor: BaseDatabaseSchemaEditor) -> None:
     Device = apps.get_model("dcim", "Device")
     SystemConfig = apps.get_model("netbox_system_services", "SystemConfig")
 
@@ -93,8 +102,8 @@ def backward(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("netbox_system_services", "0009_systemconfig_mgmt_reach_and_toggles"),
         ("dcim", "__first__"),
     ]
-    operations = [migrations.RunPython(forward, backward)]
+    operations: list[Operation] = [migrations.RunPython(forward, backward)]

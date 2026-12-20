@@ -9,7 +9,14 @@
 # Defaults mirror what each consumer's lookup() default was, so a device with no value behaves
 # exactly as it does today. manage_interface_baseline defaults FALSE on purpose: enabling it on an
 # already-deployed multi-VLAN box re-runs a 3-NIC bringup over live interface assignments.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 
 def _char(**kw):
@@ -17,9 +24,9 @@ def _char(**kw):
 
 
 class Migration(migrations.Migration):
-    dependencies = [("netbox_system_services", "0008_add_custom_field_data_tags")]
+    dependencies: list[tuple[str, str]] = [("netbox_system_services", "0008_add_custom_field_data_tags")]
 
-    operations = [
+    operations: list[Operation] = [
         migrations.AddField("systemconfig", "ssh_host", _char(max_length=255)),
         migrations.AddField("systemconfig", "ssh_user", _char(max_length=128)),
         migrations.AddField("systemconfig", "ssh_identity", _char(max_length=255)),
