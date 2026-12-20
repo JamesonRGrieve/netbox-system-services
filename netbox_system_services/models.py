@@ -689,12 +689,12 @@ class DeviceLocalAccount(NetBoxModel):
     ``write``). The key itself is NEVER stored here, nor in pipeline state."""
 
     device = models.ForeignKey("dcim.Device", on_delete=models.CASCADE, related_name="local_accounts")
-    device_id: int
+    device_id: int | None
     name = models.CharField(max_length=32, validators=[_ACCOUNT_NAME])
     # RESTRICT, not PROTECT: a group with members can't be deleted on its own, but a
     # device delete cascades to both its accounts and its groups in one go.
     group = models.ForeignKey(DeviceAccessGroup, on_delete=models.RESTRICT, related_name="members")
-    group_id: int
+    group_id: int | None
     enabled = models.BooleanField(default=True)
     api_key = models.BooleanField(
         default=False, help_text="The pipeline mints this account one API key, filed at secret_ref."
