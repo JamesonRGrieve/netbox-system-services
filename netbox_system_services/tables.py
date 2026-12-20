@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from collections.abc import Sequence
+
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 
@@ -36,7 +38,7 @@ class SystemConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SystemConfig
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -56,7 +58,14 @@ class SystemConfigTable(NetBoxTable):
             "config_history_count",
             "allow_unsupported_transceiver",
         )
-        default_columns = ("device", "fqdn", "default_gateway", "ssh_port", "location", "contact")
+        default_columns: Sequence[str] = (
+            "device",
+            "fqdn",
+            "default_gateway",
+            "ssh_port",
+            "location",
+            "contact",
+        )
 
 
 class SNMPConfigTable(NetBoxTable):
@@ -66,8 +75,17 @@ class SNMPConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SNMPConfig
-        fields = ("pk", "id", "device", "enabled", "listen_interface", "tags", "created", "last_updated")
-        default_columns = ("device", "enabled", "listen_interface")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "enabled",
+            "listen_interface",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "enabled", "listen_interface")
 
 
 class SNMPCommunityTable(NetBoxTable):
@@ -79,8 +97,18 @@ class SNMPCommunityTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SNMPCommunity
-        fields = ("pk", "id", "snmp_config", "name", "access", "restricted", "tags", "created", "last_updated")
-        default_columns = ("snmp_config", "name", "access", "restricted")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "snmp_config",
+            "name",
+            "access",
+            "restricted",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("snmp_config", "name", "access", "restricted")
 
 
 class SNMPTrapTargetTable(NetBoxTable):
@@ -91,7 +119,7 @@ class SNMPTrapTargetTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SNMPTrapTarget
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "snmp_config",
@@ -103,7 +131,7 @@ class SNMPTrapTargetTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("snmp_config", "target", "port", "version", "community_ref")
+        default_columns: Sequence[str] = ("snmp_config", "target", "port", "version", "community_ref")
 
 
 class SyslogConfigTable(NetBoxTable):
@@ -114,7 +142,7 @@ class SyslogConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SyslogConfig
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -126,7 +154,7 @@ class SyslogConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "severity", "facility", "retention_days")
+        default_columns: Sequence[str] = ("device", "severity", "facility", "retention_days")
 
 
 class SyslogServerTable(NetBoxTable):
@@ -137,8 +165,18 @@ class SyslogServerTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SyslogServer
-        fields = ("pk", "id", "syslog_config", "host", "port", "transport", "tags", "created", "last_updated")
-        default_columns = ("syslog_config", "host", "port", "transport")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "syslog_config",
+            "host",
+            "port",
+            "transport",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("syslog_config", "host", "port", "transport")
 
 
 class NTPConfigTable(NetBoxTable):
@@ -150,8 +188,18 @@ class NTPConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = NTPConfig
-        fields = ("pk", "id", "device", "enabled", "broadcast", "serve_lan", "tags", "created", "last_updated")
-        default_columns = ("device", "enabled", "broadcast", "serve_lan")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "enabled",
+            "broadcast",
+            "serve_lan",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "enabled", "broadcast", "serve_lan")
 
 
 class NTPServerTable(NetBoxTable):
@@ -162,8 +210,17 @@ class NTPServerTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = NTPServer
-        fields = ("pk", "id", "ntp_config", "host", "prefer", "tags", "created", "last_updated")
-        default_columns = ("ntp_config", "host", "prefer")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "ntp_config",
+            "host",
+            "prefer",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("ntp_config", "host", "prefer")
 
 
 class DNSResolverConfigTable(NetBoxTable):
@@ -175,8 +232,18 @@ class DNSResolverConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DNSResolverConfig
-        fields = ("pk", "id", "device", "mode", "nameservers", "search_domains", "tags", "created", "last_updated")
-        default_columns = ("device", "mode", "nameservers", "search_domains")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "mode",
+            "nameservers",
+            "search_domains",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "mode", "nameservers", "search_domains")
 
 
 class DnsForwardZoneTable(NetBoxTable):
@@ -188,7 +255,7 @@ class DnsForwardZoneTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DnsForwardZone
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -202,7 +269,7 @@ class DnsForwardZoneTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "domain", "server", "port", "backend")
+        default_columns: Sequence[str] = ("device", "domain", "server", "port", "backend")
 
 
 class SystemTunableTable(NetBoxTable):
@@ -212,8 +279,18 @@ class SystemTunableTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SystemTunable
-        fields = ("pk", "id", "device", "name", "value", "description", "tags", "created", "last_updated")
-        default_columns = ("device", "name", "value")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "name",
+            "value",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "name", "value")
 
 
 class DynamicDNSRecordTable(NetBoxTable):
@@ -224,7 +301,7 @@ class DynamicDNSRecordTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DynamicDNSRecord
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -238,7 +315,7 @@ class DynamicDNSRecordTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "fqdn", "service", "enabled")
+        default_columns: Sequence[str] = ("device", "fqdn", "service", "enabled")
 
 
 class HostMemoryConfigTable(NetBoxTable):
@@ -248,7 +325,7 @@ class HostMemoryConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = HostMemoryConfig
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -262,7 +339,13 @@ class HostMemoryConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "swappiness", "swap_file_size_mb", "zram_percent", "zram_algorithm")
+        default_columns: Sequence[str] = (
+            "device",
+            "swappiness",
+            "swap_file_size_mb",
+            "zram_percent",
+            "zram_algorithm",
+        )
 
 
 class WakeOnLanConfigTable(NetBoxTable):
@@ -275,8 +358,19 @@ class WakeOnLanConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = WakeOnLanConfig
-        fields = ("pk", "id", "device", "enabled", "interface", "mode", "is_waker", "tags", "created", "last_updated")
-        default_columns = ("device", "enabled", "interface", "mode", "is_waker")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "enabled",
+            "interface",
+            "mode",
+            "is_waker",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "enabled", "interface", "mode", "is_waker")
 
 
 class WakeOnLanTargetTable(NetBoxTable):
@@ -286,8 +380,8 @@ class WakeOnLanTargetTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = WakeOnLanTarget
-        fields = ("pk", "id", "config", "target_device", "tags", "created", "last_updated")
-        default_columns = ("config", "target_device")
+        fields: Sequence[str] = ("pk", "id", "config", "target_device", "tags", "created", "last_updated")
+        default_columns: Sequence[str] = ("config", "target_device")
 
 
 class DeviceAccessGroupTable(NetBoxTable):
@@ -298,8 +392,18 @@ class DeviceAccessGroupTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DeviceAccessGroup
-        fields = ("pk", "id", "device", "name", "privileges", "description", "tags", "created", "last_updated")
-        default_columns = ("device", "name", "privileges")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "name",
+            "privileges",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "name", "privileges")
 
 
 class DeviceLocalAccountTable(NetBoxTable):
@@ -312,7 +416,7 @@ class DeviceLocalAccountTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DeviceLocalAccount
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -326,7 +430,7 @@ class DeviceLocalAccountTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "name", "group", "enabled", "api_key")
+        default_columns: Sequence[str] = ("device", "name", "group", "enabled", "api_key")
 
 
 class ResolverZoneTable(NetBoxTable):
@@ -336,8 +440,17 @@ class ResolverZoneTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = ResolverZone
-        fields = ("pk", "id", "device", "zone", "description", "tags", "created", "last_updated")
-        default_columns = ("device", "zone", "description")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "zone",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "zone", "description")
 
 
 class ResolverBlocklistTable(NetBoxTable):
@@ -349,7 +462,7 @@ class ResolverBlocklistTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = ResolverBlocklist
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -362,7 +475,7 @@ class ResolverBlocklistTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "name", "wildcard", "source")
+        default_columns: Sequence[str] = ("device", "name", "wildcard", "source")
 
 
 class ResolverDnsblTable(NetBoxTable):
@@ -376,7 +489,7 @@ class ResolverDnsblTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = ResolverDnsbl
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "device",
@@ -389,7 +502,7 @@ class ResolverDnsblTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("device", "enabled", "feeds", "nxdomain")
+        default_columns: Sequence[str] = ("device", "enabled", "feeds", "nxdomain")
 
 
 class SiteDefaultsTable(NetBoxTable):
@@ -400,7 +513,7 @@ class SiteDefaultsTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = SiteDefaults
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "site",
@@ -419,4 +532,10 @@ class SiteDefaultsTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("site", "dns_upstream", "ntp_servers", "syslog_host", "snmp_community_name")
+        default_columns: Sequence[str] = (
+            "site",
+            "dns_upstream",
+            "ntp_servers",
+            "syslog_host",
+            "snmp_community_name",
+        )

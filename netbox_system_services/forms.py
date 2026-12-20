@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from typing import ClassVar
+
 from dcim.models import Device, Interface, Site
 from django import forms
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
@@ -82,7 +84,7 @@ class SystemConfigForm(NetBoxModelForm):
 
     class Meta:
         model = SystemConfig
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "device",
             "fqdn",
             "default_gateway",
@@ -122,7 +124,7 @@ class SNMPConfigForm(NetBoxModelForm):
 
     class Meta:
         model = SNMPConfig
-        fields = ("device", "enabled", "listen_interface", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("device", "enabled", "listen_interface", "tags")
 
 
 class SNMPCommunityForm(NetBoxModelForm):
@@ -132,7 +134,7 @@ class SNMPCommunityForm(NetBoxModelForm):
 
     class Meta:
         model = SNMPCommunity
-        fields = ("snmp_config", "name", "access", "restricted", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("snmp_config", "name", "access", "restricted", "tags")
 
 
 class SNMPTrapTargetForm(NetBoxModelForm):
@@ -142,7 +144,7 @@ class SNMPTrapTargetForm(NetBoxModelForm):
 
     class Meta:
         model = SNMPTrapTarget
-        fields = ("snmp_config", "target", "port", "version", "community_ref", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("snmp_config", "target", "port", "version", "community_ref", "tags")
 
 
 class SyslogConfigForm(NetBoxModelForm):
@@ -155,7 +157,14 @@ class SyslogConfigForm(NetBoxModelForm):
 
     class Meta:
         model = SyslogConfig
-        fields = ("device", "severity", "facility", "retention_days", "filter_string", "tags")
+        fields: ClassVar[tuple[str, ...]] = (
+            "device",
+            "severity",
+            "facility",
+            "retention_days",
+            "filter_string",
+            "tags",
+        )
 
 
 class SyslogServerForm(NetBoxModelForm):
@@ -165,7 +174,7 @@ class SyslogServerForm(NetBoxModelForm):
 
     class Meta:
         model = SyslogServer
-        fields = ("syslog_config", "host", "port", "transport", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("syslog_config", "host", "port", "transport", "tags")
 
 
 class NTPConfigForm(NetBoxModelForm):
@@ -175,7 +184,7 @@ class NTPConfigForm(NetBoxModelForm):
 
     class Meta:
         model = NTPConfig
-        fields = ("device", "enabled", "broadcast", "serve_lan", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("device", "enabled", "broadcast", "serve_lan", "tags")
 
 
 class NTPServerForm(NetBoxModelForm):
@@ -185,7 +194,7 @@ class NTPServerForm(NetBoxModelForm):
 
     class Meta:
         model = NTPServer
-        fields = ("ntp_config", "host", "prefer", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("ntp_config", "host", "prefer", "tags")
 
 
 class DNSResolverConfigForm(NetBoxModelForm):
@@ -195,7 +204,7 @@ class DNSResolverConfigForm(NetBoxModelForm):
 
     class Meta:
         model = DNSResolverConfig
-        fields = ("device", "mode", "nameservers", "search_domains", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("device", "mode", "nameservers", "search_domains", "tags")
 
 
 class DnsForwardZoneForm(NetBoxModelForm):
@@ -207,7 +216,16 @@ class DnsForwardZoneForm(NetBoxModelForm):
 
     class Meta:
         model = DnsForwardZone
-        fields = ("device", "domain", "server", "port", "backend", "tcp_upstream", "description", "tags")
+        fields: ClassVar[tuple[str, ...]] = (
+            "device",
+            "domain",
+            "server",
+            "port",
+            "backend",
+            "tcp_upstream",
+            "description",
+            "tags",
+        )
 
 
 class SystemTunableForm(NetBoxModelForm):
@@ -217,7 +235,7 @@ class SystemTunableForm(NetBoxModelForm):
 
     class Meta:
         model = SystemTunable
-        fields = ("device", "name", "value", "description", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("device", "name", "value", "description", "tags")
 
 
 class DynamicDNSRecordForm(NetBoxModelForm):
@@ -231,7 +249,16 @@ class DynamicDNSRecordForm(NetBoxModelForm):
 
     class Meta:
         model = DynamicDNSRecord
-        fields = ("device", "fqdn", "zone", "service", "credential_ref", "check_ip_method", "enabled", "tags")
+        fields: ClassVar[tuple[str, ...]] = (
+            "device",
+            "fqdn",
+            "zone",
+            "service",
+            "credential_ref",
+            "check_ip_method",
+            "enabled",
+            "tags",
+        )
 
 
 class HostMemoryConfigForm(NetBoxModelForm):
@@ -244,7 +271,7 @@ class HostMemoryConfigForm(NetBoxModelForm):
 
     class Meta:
         model = HostMemoryConfig
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "device",
             "swappiness",
             "swap_file_size_mb",
@@ -268,7 +295,7 @@ class WakeOnLanConfigForm(NetBoxModelForm):
 
     class Meta:
         model = WakeOnLanConfig
-        fields = ("device", "enabled", "interface", "mode", "is_waker", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("device", "enabled", "interface", "mode", "is_waker", "tags")
 
 
 class WakeOnLanTargetForm(NetBoxModelForm):
@@ -279,7 +306,7 @@ class WakeOnLanTargetForm(NetBoxModelForm):
 
     class Meta:
         model = WakeOnLanTarget
-        fields = ("config", "target_device", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("config", "target_device", "tags")
 
 
 class SystemConfigFilterForm(NetBoxModelFilterSetForm):
@@ -431,7 +458,7 @@ class DeviceAccessGroupForm(NetBoxModelForm):
 
     class Meta:
         model = DeviceAccessGroup
-        fields = ("device", "name", "privileges", "description", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("device", "name", "privileges", "description", "tags")
 
 
 class DeviceLocalAccountForm(NetBoxModelForm):
@@ -448,7 +475,16 @@ class DeviceLocalAccountForm(NetBoxModelForm):
 
     class Meta:
         model = DeviceLocalAccount
-        fields = ("device", "name", "group", "enabled", "api_key", "secret_ref", "description", "tags")
+        fields: ClassVar[tuple[str, ...]] = (
+            "device",
+            "name",
+            "group",
+            "enabled",
+            "api_key",
+            "secret_ref",
+            "description",
+            "tags",
+        )
 
 
 class DeviceAccessGroupFilterForm(NetBoxModelFilterSetForm):
@@ -479,8 +515,8 @@ class ResolverZoneForm(NetBoxModelForm):
     fieldsets = (FieldSet("device", "zone", "description", name="Resolver zone"),)
 
     class Meta:
-        model = ResolverZone
-        fields = ("device", "zone", "description", "tags")
+        model: type[ResolverZone] = ResolverZone
+        fields: ClassVar[tuple[str, ...]] = ("device", "zone", "description", "tags")
 
 
 class ResolverBlocklistForm(NetBoxModelForm):
@@ -490,7 +526,7 @@ class ResolverBlocklistForm(NetBoxModelForm):
 
     class Meta:
         model = ResolverBlocklist
-        fields = ("device", "name", "domains", "wildcard", "source", "description", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("device", "name", "domains", "wildcard", "source", "description", "tags")
 
 
 class ResolverDnsblForm(NetBoxModelForm):
@@ -500,7 +536,7 @@ class ResolverDnsblForm(NetBoxModelForm):
 
     class Meta:
         model = ResolverDnsbl
-        fields = ("device", "enabled", "feeds", "lists", "whitelist", "nxdomain", "tags")
+        fields: ClassVar[tuple[str, ...]] = ("device", "enabled", "feeds", "lists", "whitelist", "nxdomain", "tags")
 
 
 class ResolverZoneFilterForm(NetBoxModelFilterSetForm):
@@ -548,7 +584,7 @@ class SiteDefaultsForm(NetBoxModelForm):
 
     class Meta:
         model = SiteDefaults
-        fields = (
+        fields: ClassVar[tuple[str, ...]] = (
             "site",
             "dns_upstream",
             "dns_search_domain",
