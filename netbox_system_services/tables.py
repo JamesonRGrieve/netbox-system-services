@@ -6,8 +6,11 @@ from netbox.tables import NetBoxTable, columns
 
 from .models import (
     DeviceAccessGroup,
+    DeviceCLILine,
     DeviceLocalAccount,
     DnsForwardZone,
+    DnsHostAlias,
+    DnsmasqHost,
     DNSResolverConfig,
     DynamicDNSRecord,
     HostMemoryConfig,
@@ -539,3 +542,66 @@ class SiteDefaultsTable(NetBoxTable):
             "syslog_host",
             "snmp_community_name",
         )
+
+
+class DnsHostAliasTable(NetBoxTable):
+    device: tables.Column = tables.Column(linkify=True)
+    hostname: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:dnshostalias_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = DnsHostAlias
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "hostname",
+            "target",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "hostname", "target", "description")
+
+
+class DnsmasqHostTable(NetBoxTable):
+    device: tables.Column = tables.Column(linkify=True)
+    hostname: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:dnsmasqhost_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = DnsmasqHost
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "hostname",
+            "ip_address",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "hostname", "ip_address", "description")
+
+
+class DeviceCLILineTable(NetBoxTable):
+    device: tables.Column = tables.Column(linkify=True)
+    line: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:devicecliline_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = DeviceCLILine
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "device",
+            "line",
+            "weight",
+            "description",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("device", "line", "weight", "description")

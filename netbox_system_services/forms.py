@@ -25,8 +25,11 @@ from .choices import (
 )
 from .models import (
     DeviceAccessGroup,
+    DeviceCLILine,
     DeviceLocalAccount,
     DnsForwardZone,
+    DnsHostAlias,
+    DnsmasqHost,
     DNSResolverConfig,
     DynamicDNSRecord,
     HostMemoryConfig,
@@ -616,3 +619,59 @@ class SiteDefaultsFilterForm(NetBoxModelFilterSetForm):
         queryset=Site.objects.all(), required=False, label="Site"
     )
     tag: TagFilterField = TagFilterField(SiteDefaults)
+
+
+class DnsHostAliasForm(NetBoxModelForm):
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
+
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("device", "hostname", "target", "description", name="DNS host alias"),)
+
+    class Meta:
+        model = DnsHostAlias
+        fields: ClassVar[tuple[str, ...]] = ("device", "hostname", "target", "description", "tags")
+
+
+class DnsHostAliasFilterForm(NetBoxModelFilterSetForm):
+    model = DnsHostAlias
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    tag: TagFilterField = TagFilterField(DnsHostAlias)
+
+
+class DnsmasqHostForm(NetBoxModelForm):
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
+
+    fieldsets: tuple[FieldSet, ...] = (
+        FieldSet("device", "hostname", "ip_address", "description", name="Dnsmasq host"),
+    )
+
+    class Meta:
+        model = DnsmasqHost
+        fields: ClassVar[tuple[str, ...]] = ("device", "hostname", "ip_address", "description", "tags")
+
+
+class DnsmasqHostFilterForm(NetBoxModelFilterSetForm):
+    model = DnsmasqHost
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    tag: TagFilterField = TagFilterField(DnsmasqHost)
+
+
+class DeviceCLILineForm(NetBoxModelForm):
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
+
+    fieldsets: tuple[FieldSet, ...] = (FieldSet("device", "line", "weight", "description", name="CLI line"),)
+
+    class Meta:
+        model = DeviceCLILine
+        fields: ClassVar[tuple[str, ...]] = ("device", "line", "weight", "description", "tags")
+
+
+class DeviceCLILineFilterForm(NetBoxModelFilterSetForm):
+    model = DeviceCLILine
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    tag: TagFilterField = TagFilterField(DeviceCLILine)

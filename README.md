@@ -35,6 +35,10 @@ Each feature is a **per-device singleton config** (`OneToOneField` to `dcim.Devi
 - **DNSResolverConfig** — `mode` (static/dhcp), `nameservers` (ordered array),
   `search_domains` (ordered array). The device's **own** resolver, **not** authoritative DNS
   zones (those are netbox-dns's job).
+- **DnsHostAlias** — `hostname`, `target`: a host override on the device's resolver.
+- **DnsmasqHost** — `hostname`, `ip_address`: a dnsmasq static host record.
+- **DeviceCLILine** — `line`, `weight`: a raw configuration line for what no typed field covers,
+  applied in weight order.
 - **DeviceAccessGroup** — a local access group on the device: `name`, `privileges` (the
   device's privilege ids). Privileges live on groups, never on accounts.
 - **DeviceLocalAccount** — a local account, member of one group on the same device: `name`,

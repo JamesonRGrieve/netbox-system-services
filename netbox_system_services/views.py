@@ -535,3 +535,78 @@ class SiteDefaultsDeleteView(generic.ObjectDeleteView):
 class SiteDefaultsBulkDeleteView(generic.BulkDeleteView):
     queryset: QuerySet[models.SiteDefaults] = models.SiteDefaults.objects.all()
     table = tables.SiteDefaultsTable
+
+
+class DnsHostAliasView(GenericDetailView):
+    queryset: QuerySet[models.DnsHostAlias] = models.DnsHostAlias.objects.all()
+
+
+class DnsHostAliasListView(generic.ObjectListView):
+    queryset: QuerySet[models.DnsHostAlias] = models.DnsHostAlias.objects.all()
+    table = tables.DnsHostAliasTable
+    filterset = filtersets.DnsHostAliasFilterSet
+    filterset_form = forms.DnsHostAliasFilterForm
+
+
+class DnsHostAliasEditView(generic.ObjectEditView):
+    queryset: QuerySet[models.DnsHostAlias] = models.DnsHostAlias.objects.all()
+    form = forms.DnsHostAliasForm
+
+
+class DnsHostAliasDeleteView(generic.ObjectDeleteView):
+    queryset: QuerySet[models.DnsHostAlias] = models.DnsHostAlias.objects.all()
+
+
+class DnsHostAliasBulkDeleteView(generic.BulkDeleteView):
+    queryset: QuerySet[models.DnsHostAlias] = models.DnsHostAlias.objects.all()
+    table = tables.DnsHostAliasTable
+
+
+class DnsmasqHostView(GenericDetailView):
+    queryset: QuerySet[models.DnsmasqHost] = models.DnsmasqHost.objects.all()
+
+
+class DnsmasqHostListView(generic.ObjectListView):
+    queryset: QuerySet[models.DnsmasqHost] = models.DnsmasqHost.objects.all()
+    table = tables.DnsmasqHostTable
+    filterset = filtersets.DnsmasqHostFilterSet
+    filterset_form = forms.DnsmasqHostFilterForm
+
+
+class DnsmasqHostEditView(generic.ObjectEditView):
+    queryset: QuerySet[models.DnsmasqHost] = models.DnsmasqHost.objects.all()
+    form = forms.DnsmasqHostForm
+
+
+class DnsmasqHostDeleteView(generic.ObjectDeleteView):
+    queryset: QuerySet[models.DnsmasqHost] = models.DnsmasqHost.objects.all()
+
+
+class DnsmasqHostBulkDeleteView(generic.BulkDeleteView):
+    queryset: QuerySet[models.DnsmasqHost] = models.DnsmasqHost.objects.all()
+    table = tables.DnsmasqHostTable
+
+
+class DeviceCLILineView(GenericDetailView):
+    queryset: QuerySet[models.DeviceCLILine] = models.DeviceCLILine.objects.all()
+
+
+class DeviceCLILineListView(generic.ObjectListView):
+    queryset: QuerySet[models.DeviceCLILine] = models.DeviceCLILine.objects.all()
+    table = tables.DeviceCLILineTable
+    filterset = filtersets.DeviceCLILineFilterSet
+    filterset_form = forms.DeviceCLILineFilterForm
+
+
+class DeviceCLILineEditView(generic.ObjectEditView):
+    queryset: QuerySet[models.DeviceCLILine] = models.DeviceCLILine.objects.all()
+    form = forms.DeviceCLILineForm
+
+
+class DeviceCLILineDeleteView(generic.ObjectDeleteView):
+    queryset: QuerySet[models.DeviceCLILine] = models.DeviceCLILine.objects.all()
+
+
+class DeviceCLILineBulkDeleteView(generic.BulkDeleteView):
+    queryset: QuerySet[models.DeviceCLILine] = models.DeviceCLILine.objects.all()
+    table = tables.DeviceCLILineTable

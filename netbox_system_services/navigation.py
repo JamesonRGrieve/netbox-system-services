@@ -20,6 +20,7 @@ menu: PluginMenu = PluginMenu(
             (
                 _item("systemconfig", "System Config"),
                 _item("hostmemoryconfig", "Host Memory Config"),
+                _item("devicecliline", "Device CLI Lines"),
                 _item("wakeonlanconfig", "Wake-on-LAN Config"),
                 _item("wakeonlantarget", "Wake-on-LAN Targets"),
             ),
@@ -46,6 +47,8 @@ menu: PluginMenu = PluginMenu(
                 _item("resolverzone", "Resolver Zones"),
                 _item("resolverblocklist", "Resolver Blocklists"),
                 _item("resolverdnsbl", "Resolver DNSBL"),
+                _item("dnshostalias", "DNS Host Aliases"),
+                _item("dnsmasqhost", "Dnsmasq Hosts"),
             ),
         ),
         ("Site Defaults", (_item("sitedefaults", "Site Defaults"),)),
