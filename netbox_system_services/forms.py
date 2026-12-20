@@ -47,7 +47,7 @@ from .models import (
 
 
 class SystemConfigForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (
         FieldSet("device", "fqdn", "default_gateway", name="System"),
@@ -116,7 +116,7 @@ class SystemConfigForm(NetBoxModelForm):
 
 
 class SNMPConfigForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (FieldSet("device", "enabled", "listen_interface", name="SNMP agent"),)
 
@@ -126,7 +126,7 @@ class SNMPConfigForm(NetBoxModelForm):
 
 
 class SNMPCommunityForm(NetBoxModelForm):
-    snmp_config = DynamicModelChoiceField(queryset=SNMPConfig.objects.all())
+    snmp_config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=SNMPConfig.objects.all())
 
     fieldsets = (FieldSet("snmp_config", "name", "access", "restricted", name="Community"),)
 
@@ -136,7 +136,7 @@ class SNMPCommunityForm(NetBoxModelForm):
 
 
 class SNMPTrapTargetForm(NetBoxModelForm):
-    snmp_config = DynamicModelChoiceField(queryset=SNMPConfig.objects.all())
+    snmp_config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=SNMPConfig.objects.all())
 
     fieldsets = (FieldSet("snmp_config", "target", "port", "version", "community_ref", name="Trap target"),)
 
@@ -146,7 +146,7 @@ class SNMPTrapTargetForm(NetBoxModelForm):
 
 
 class SyslogConfigForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (
         FieldSet("device", "severity", "facility", "retention_days", name="Syslog policy"),
@@ -159,7 +159,7 @@ class SyslogConfigForm(NetBoxModelForm):
 
 
 class SyslogServerForm(NetBoxModelForm):
-    syslog_config = DynamicModelChoiceField(queryset=SyslogConfig.objects.all())
+    syslog_config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=SyslogConfig.objects.all())
 
     fieldsets = (FieldSet("syslog_config", "host", "port", "transport", name="Server"),)
 
@@ -169,7 +169,7 @@ class SyslogServerForm(NetBoxModelForm):
 
 
 class NTPConfigForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (FieldSet("device", "enabled", "broadcast", "serve_lan", name="NTP roles"),)
 
@@ -179,7 +179,7 @@ class NTPConfigForm(NetBoxModelForm):
 
 
 class NTPServerForm(NetBoxModelForm):
-    ntp_config = DynamicModelChoiceField(queryset=NTPConfig.objects.all())
+    ntp_config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=NTPConfig.objects.all())
 
     fieldsets = (FieldSet("ntp_config", "host", "prefer", name="Server"),)
 
@@ -189,7 +189,7 @@ class NTPServerForm(NetBoxModelForm):
 
 
 class DNSResolverConfigForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (FieldSet("device", "mode", "nameservers", "search_domains", name="Resolver"),)
 
@@ -199,7 +199,7 @@ class DNSResolverConfigForm(NetBoxModelForm):
 
 
 class DnsForwardZoneForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (
         FieldSet("device", "domain", "server", "port", "backend", "tcp_upstream", "description", name="Forward zone"),
@@ -211,7 +211,7 @@ class DnsForwardZoneForm(NetBoxModelForm):
 
 
 class SystemTunableForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (FieldSet("device", "name", "value", "description", name="Tunable"),)
 
@@ -221,7 +221,7 @@ class SystemTunableForm(NetBoxModelForm):
 
 
 class DynamicDNSRecordForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (
         FieldSet(
@@ -235,7 +235,7 @@ class DynamicDNSRecordForm(NetBoxModelForm):
 
 
 class HostMemoryConfigForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (
         FieldSet("device", "swappiness", "swap_file_size_mb", name="Memory"),
@@ -257,8 +257,8 @@ class HostMemoryConfigForm(NetBoxModelForm):
 
 
 class WakeOnLanConfigForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
-    interface = DynamicModelChoiceField(
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
+    interface: DynamicModelChoiceField = DynamicModelChoiceField(
         queryset=Interface.objects.all(),
         required=False,
         query_params={"device_id": "$device"},
@@ -272,8 +272,8 @@ class WakeOnLanConfigForm(NetBoxModelForm):
 
 
 class WakeOnLanTargetForm(NetBoxModelForm):
-    config = DynamicModelChoiceField(queryset=WakeOnLanConfig.objects.all())
-    target_device = DynamicModelChoiceField(queryset=Device.objects.all())
+    config: DynamicModelChoiceField = DynamicModelChoiceField(queryset=WakeOnLanConfig.objects.all())
+    target_device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (FieldSet("config", "target_device", name="Wake-on-LAN Target"),)
 
@@ -284,128 +284,148 @@ class WakeOnLanTargetForm(NetBoxModelForm):
 
 class SystemConfigFilterForm(NetBoxModelFilterSetForm):
     model = SystemConfig
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    tag = TagFilterField(SystemConfig)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    tag: TagFilterField = TagFilterField(SystemConfig)
 
 
 class SNMPConfigFilterForm(NetBoxModelFilterSetForm):
     model = SNMPConfig
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    enabled = forms.NullBooleanField(required=False)
-    tag = TagFilterField(SNMPConfig)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(SNMPConfig)
 
 
 class SNMPCommunityFilterForm(NetBoxModelFilterSetForm):
     model = SNMPCommunity
-    snmp_config_id = DynamicModelMultipleChoiceField(
+    snmp_config_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=SNMPConfig.objects.all(), required=False, label="SNMP Config"
     )
-    access = forms.MultipleChoiceField(choices=SNMPAccessChoices, required=False)
-    restricted = forms.NullBooleanField(required=False)
-    tag = TagFilterField(SNMPCommunity)
+    access: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=SNMPAccessChoices, required=False)
+    restricted: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(SNMPCommunity)
 
 
 class SNMPTrapTargetFilterForm(NetBoxModelFilterSetForm):
     model = SNMPTrapTarget
-    snmp_config_id = DynamicModelMultipleChoiceField(
+    snmp_config_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=SNMPConfig.objects.all(), required=False, label="SNMP Config"
     )
-    version = forms.MultipleChoiceField(choices=SNMPVersionChoices, required=False)
-    tag = TagFilterField(SNMPTrapTarget)
+    version: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=SNMPVersionChoices, required=False)
+    tag: TagFilterField = TagFilterField(SNMPTrapTarget)
 
 
 class SyslogConfigFilterForm(NetBoxModelFilterSetForm):
     model = SyslogConfig
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    severity = forms.MultipleChoiceField(choices=SyslogSeverityChoices, required=False)
-    facility = forms.MultipleChoiceField(choices=SyslogFacilityChoices, required=False)
-    tag = TagFilterField(SyslogConfig)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    severity: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=SyslogSeverityChoices, required=False)
+    facility: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=SyslogFacilityChoices, required=False)
+    tag: TagFilterField = TagFilterField(SyslogConfig)
 
 
 class SyslogServerFilterForm(NetBoxModelFilterSetForm):
     model = SyslogServer
-    syslog_config_id = DynamicModelMultipleChoiceField(
+    syslog_config_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=SyslogConfig.objects.all(), required=False, label="Syslog Config"
     )
-    transport = forms.MultipleChoiceField(choices=SyslogTransportChoices, required=False)
-    tag = TagFilterField(SyslogServer)
+    transport: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=SyslogTransportChoices, required=False)
+    tag: TagFilterField = TagFilterField(SyslogServer)
 
 
 class NTPConfigFilterForm(NetBoxModelFilterSetForm):
     model = NTPConfig
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    enabled = forms.NullBooleanField(required=False)
-    broadcast = forms.NullBooleanField(required=False)
-    serve_lan = forms.NullBooleanField(required=False)
-    tag = TagFilterField(NTPConfig)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    broadcast: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    serve_lan: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(NTPConfig)
 
 
 class NTPServerFilterForm(NetBoxModelFilterSetForm):
     model = NTPServer
-    ntp_config_id = DynamicModelMultipleChoiceField(
+    ntp_config_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=NTPConfig.objects.all(), required=False, label="NTP Config"
     )
-    prefer = forms.NullBooleanField(required=False)
-    tag = TagFilterField(NTPServer)
+    prefer: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(NTPServer)
 
 
 class DNSResolverConfigFilterForm(NetBoxModelFilterSetForm):
     model = DNSResolverConfig
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    mode = forms.MultipleChoiceField(choices=DNSResolverModeChoices, required=False)
-    tag = TagFilterField(DNSResolverConfig)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    mode: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=DNSResolverModeChoices, required=False)
+    tag: TagFilterField = TagFilterField(DNSResolverConfig)
 
 
 class DnsForwardZoneFilterForm(NetBoxModelFilterSetForm):
     model = DnsForwardZone
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    backend = forms.MultipleChoiceField(choices=DNSForwardBackendChoices, required=False)
-    tcp_upstream = forms.NullBooleanField(required=False)
-    tag = TagFilterField(DnsForwardZone)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    backend: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=DNSForwardBackendChoices, required=False)
+    tcp_upstream: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(DnsForwardZone)
 
 
 class SystemTunableFilterForm(NetBoxModelFilterSetForm):
     model = SystemTunable
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    tag = TagFilterField(SystemTunable)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    tag: TagFilterField = TagFilterField(SystemTunable)
 
 
 class DynamicDNSRecordFilterForm(NetBoxModelFilterSetForm):
     model = DynamicDNSRecord
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    enabled = forms.NullBooleanField(required=False)
-    tag = TagFilterField(DynamicDNSRecord)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(DynamicDNSRecord)
 
 
 class HostMemoryConfigFilterForm(NetBoxModelFilterSetForm):
     model = HostMemoryConfig
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    zram_algorithm = forms.MultipleChoiceField(choices=ZramAlgorithmChoices, required=False)
-    tag = TagFilterField(HostMemoryConfig)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    zram_algorithm: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=ZramAlgorithmChoices, required=False)
+    tag: TagFilterField = TagFilterField(HostMemoryConfig)
 
 
 class WakeOnLanConfigFilterForm(NetBoxModelFilterSetForm):
     model = WakeOnLanConfig
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    mode = forms.MultipleChoiceField(choices=WakeOnLanModeChoices, required=False)
-    enabled = forms.NullBooleanField(required=False)
-    is_waker = forms.NullBooleanField(required=False)
-    tag = TagFilterField(WakeOnLanConfig)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    mode: forms.MultipleChoiceField = forms.MultipleChoiceField(choices=WakeOnLanModeChoices, required=False)
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    is_waker: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(WakeOnLanConfig)
 
 
 class WakeOnLanTargetFilterForm(NetBoxModelFilterSetForm):
     model = WakeOnLanTarget
-    config_id = DynamicModelMultipleChoiceField(
+    config_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=WakeOnLanConfig.objects.all(), required=False, label="WoL Config"
     )
-    target_device_id = DynamicModelMultipleChoiceField(
+    target_device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
         queryset=Device.objects.all(), required=False, label="Target Device"
     )
-    tag = TagFilterField(WakeOnLanTarget)
+    tag: TagFilterField = TagFilterField(WakeOnLanTarget)
 
 
 class DeviceAccessGroupForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (FieldSet("device", "name", "privileges", "description", name="Access Group"),)
 
@@ -415,8 +435,10 @@ class DeviceAccessGroupForm(NetBoxModelForm):
 
 
 class DeviceLocalAccountForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
-    group = DynamicModelChoiceField(queryset=DeviceAccessGroup.objects.all(), query_params={"device_id": "$device"})
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
+    group: DynamicModelChoiceField = DynamicModelChoiceField(
+        queryset=DeviceAccessGroup.objects.all(), query_params={"device_id": "$device"}
+    )
 
     fieldsets = (
         FieldSet("device", "name", "group", "enabled", name="Account"),
@@ -431,22 +453,28 @@ class DeviceLocalAccountForm(NetBoxModelForm):
 
 class DeviceAccessGroupFilterForm(NetBoxModelFilterSetForm):
     model = DeviceAccessGroup
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    tag = TagFilterField(DeviceAccessGroup)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    tag: TagFilterField = TagFilterField(DeviceAccessGroup)
 
 
 class DeviceLocalAccountFilterForm(NetBoxModelFilterSetForm):
     model = DeviceLocalAccount
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    group_id = DynamicModelMultipleChoiceField(queryset=DeviceAccessGroup.objects.all(), required=False, label="Group")
-    enabled = forms.NullBooleanField(required=False)
-    api_key = forms.NullBooleanField(required=False)
-    tag = TagFilterField(DeviceLocalAccount)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    group_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=DeviceAccessGroup.objects.all(), required=False, label="Group"
+    )
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    api_key: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(DeviceLocalAccount)
 
 
 class ResolverZoneForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
-    zone = DynamicModelChoiceField(queryset=Zone.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
+    zone: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Zone.objects.all())
 
     fieldsets = (FieldSet("device", "zone", "description", name="Resolver zone"),)
 
@@ -456,7 +484,7 @@ class ResolverZoneForm(NetBoxModelForm):
 
 
 class ResolverBlocklistForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (FieldSet("device", "name", "domains", "wildcard", "source", "description", name="Resolver blocklist"),)
 
@@ -466,7 +494,7 @@ class ResolverBlocklistForm(NetBoxModelForm):
 
 
 class ResolverDnsblForm(NetBoxModelForm):
-    device = DynamicModelChoiceField(queryset=Device.objects.all())
+    device: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Device.objects.all())
 
     fieldsets = (FieldSet("device", "enabled", "feeds", "lists", "whitelist", "nxdomain", name="Resolver DNSBL"),)
 
@@ -477,28 +505,36 @@ class ResolverDnsblForm(NetBoxModelForm):
 
 class ResolverZoneFilterForm(NetBoxModelFilterSetForm):
     model = ResolverZone
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    zone_id = DynamicModelMultipleChoiceField(queryset=Zone.objects.all(), required=False, label="Zone")
-    tag = TagFilterField(ResolverZone)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    zone_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Zone.objects.all(), required=False, label="Zone"
+    )
+    tag: TagFilterField = TagFilterField(ResolverZone)
 
 
 class ResolverBlocklistFilterForm(NetBoxModelFilterSetForm):
     model = ResolverBlocklist
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    wildcard = forms.NullBooleanField(required=False)
-    tag = TagFilterField(ResolverBlocklist)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    wildcard: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(ResolverBlocklist)
 
 
 class ResolverDnsblFilterForm(NetBoxModelFilterSetForm):
     model = ResolverDnsbl
-    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
-    enabled = forms.NullBooleanField(required=False)
-    nxdomain = forms.NullBooleanField(required=False)
-    tag = TagFilterField(ResolverDnsbl)
+    device_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Device.objects.all(), required=False, label="Device"
+    )
+    enabled: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    nxdomain: forms.NullBooleanField = forms.NullBooleanField(required=False)
+    tag: TagFilterField = TagFilterField(ResolverDnsbl)
 
 
 class SiteDefaultsForm(NetBoxModelForm):
-    site = DynamicModelChoiceField(queryset=Site.objects.all())
+    site: DynamicModelChoiceField = DynamicModelChoiceField(queryset=Site.objects.all())
 
     fieldsets = (
         FieldSet("site", name="Site"),
@@ -532,5 +568,7 @@ class SiteDefaultsForm(NetBoxModelForm):
 
 class SiteDefaultsFilterForm(NetBoxModelFilterSetForm):
     model = SiteDefaults
-    site_id = DynamicModelMultipleChoiceField(queryset=Site.objects.all(), required=False, label="Site")
-    tag = TagFilterField(SiteDefaults)
+    site_id: DynamicModelMultipleChoiceField = DynamicModelMultipleChoiceField(
+        queryset=Site.objects.all(), required=False, label="Site"
+    )
+    tag: TagFilterField = TagFilterField(SiteDefaults)

@@ -88,10 +88,10 @@ class SNMPConfigFilterSet(_DeviceFilterMixin):
 
 
 class SNMPCommunityFilterSet(NetBoxModelFilterSet):
-    snmp_config_id = django_filters.ModelMultipleChoiceFilter(
+    snmp_config_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="snmp_config", queryset=SNMPConfig.objects.all(), label="SNMP Config (ID)"
     )
-    access = django_filters.MultipleChoiceFilter(choices=SNMPAccessChoices)
+    access: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=SNMPAccessChoices)
 
     class Meta:
         model = SNMPCommunity
@@ -102,10 +102,10 @@ class SNMPCommunityFilterSet(NetBoxModelFilterSet):
 
 
 class SNMPTrapTargetFilterSet(NetBoxModelFilterSet):
-    snmp_config_id = django_filters.ModelMultipleChoiceFilter(
+    snmp_config_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="snmp_config", queryset=SNMPConfig.objects.all(), label="SNMP Config (ID)"
     )
-    version = django_filters.MultipleChoiceFilter(choices=SNMPVersionChoices)
+    version: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=SNMPVersionChoices)
 
     class Meta:
         model = SNMPTrapTarget
@@ -116,8 +116,8 @@ class SNMPTrapTargetFilterSet(NetBoxModelFilterSet):
 
 
 class SyslogConfigFilterSet(_DeviceFilterMixin):
-    severity = django_filters.MultipleChoiceFilter(choices=SyslogSeverityChoices)
-    facility = django_filters.MultipleChoiceFilter(choices=SyslogFacilityChoices)
+    severity: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=SyslogSeverityChoices)
+    facility: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=SyslogFacilityChoices)
 
     class Meta:
         model = SyslogConfig
@@ -128,10 +128,10 @@ class SyslogConfigFilterSet(_DeviceFilterMixin):
 
 
 class SyslogServerFilterSet(NetBoxModelFilterSet):
-    syslog_config_id = django_filters.ModelMultipleChoiceFilter(
+    syslog_config_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="syslog_config", queryset=SyslogConfig.objects.all(), label="Syslog Config (ID)"
     )
-    transport = django_filters.MultipleChoiceFilter(choices=SyslogTransportChoices)
+    transport: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=SyslogTransportChoices)
 
     class Meta:
         model = SyslogServer
@@ -151,7 +151,7 @@ class NTPConfigFilterSet(_DeviceFilterMixin):
 
 
 class NTPServerFilterSet(NetBoxModelFilterSet):
-    ntp_config_id = django_filters.ModelMultipleChoiceFilter(
+    ntp_config_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="ntp_config", queryset=NTPConfig.objects.all(), label="NTP Config (ID)"
     )
 
@@ -164,7 +164,7 @@ class NTPServerFilterSet(NetBoxModelFilterSet):
 
 
 class DNSResolverConfigFilterSet(_DeviceFilterMixin):
-    mode = django_filters.MultipleChoiceFilter(choices=DNSResolverModeChoices)
+    mode: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=DNSResolverModeChoices)
 
     class Meta:
         model = DNSResolverConfig
@@ -175,7 +175,7 @@ class DNSResolverConfigFilterSet(_DeviceFilterMixin):
 
 
 class DnsForwardZoneFilterSet(_DeviceFilterMixin):
-    backend = django_filters.MultipleChoiceFilter(choices=DNSForwardBackendChoices)
+    backend: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=DNSForwardBackendChoices)
 
     class Meta:
         model = DnsForwardZone
@@ -206,7 +206,9 @@ class DynamicDNSRecordFilterSet(_DeviceFilterMixin):
 
 
 class HostMemoryConfigFilterSet(_DeviceFilterMixin):
-    zram_algorithm = django_filters.MultipleChoiceFilter(choices=ZramAlgorithmChoices)
+    zram_algorithm: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=ZramAlgorithmChoices
+    )
 
     class Meta:
         model = HostMemoryConfig
@@ -217,7 +219,7 @@ class HostMemoryConfigFilterSet(_DeviceFilterMixin):
 
 
 class WakeOnLanConfigFilterSet(_DeviceFilterMixin):
-    mode = django_filters.MultipleChoiceFilter(choices=WakeOnLanModeChoices)
+    mode: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=WakeOnLanModeChoices)
 
     class Meta:
         model = WakeOnLanConfig
@@ -228,10 +230,10 @@ class WakeOnLanConfigFilterSet(_DeviceFilterMixin):
 
 
 class WakeOnLanTargetFilterSet(NetBoxModelFilterSet):
-    config_id = django_filters.ModelMultipleChoiceFilter(
+    config_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="config", queryset=WakeOnLanConfig.objects.all(), label="WoL Config (ID)"
     )
-    target_device_id = django_filters.ModelMultipleChoiceFilter(
+    target_device_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="target_device", queryset=Device.objects.all(), label="Target Device (ID)"
     )
 
@@ -244,7 +246,7 @@ class WakeOnLanTargetFilterSet(NetBoxModelFilterSet):
 
 
 class DnsHostAliasFilterSet(NetBoxModelFilterSet):
-    device_id = django_filters.ModelMultipleChoiceFilter(
+    device_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="device", queryset=Device.objects.all(), label="Device (ID)"
     )
 
@@ -257,7 +259,7 @@ class DnsHostAliasFilterSet(NetBoxModelFilterSet):
 
 
 class DnsmasqHostFilterSet(NetBoxModelFilterSet):
-    device_id = django_filters.ModelMultipleChoiceFilter(
+    device_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="device", queryset=Device.objects.all(), label="Device (ID)"
     )
 
@@ -270,7 +272,7 @@ class DnsmasqHostFilterSet(NetBoxModelFilterSet):
 
 
 class DeviceCLILineFilterSet(NetBoxModelFilterSet):
-    device_id = django_filters.ModelMultipleChoiceFilter(
+    device_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="device", queryset=Device.objects.all(), label="Device (ID)"
     )
 
@@ -292,7 +294,7 @@ class DeviceAccessGroupFilterSet(_DeviceFilterMixin):
 
 
 class DeviceLocalAccountFilterSet(_DeviceFilterMixin):
-    group_id = django_filters.ModelMultipleChoiceFilter(
+    group_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="group", queryset=DeviceAccessGroup.objects.all(), label="Group (ID)"
     )
 
@@ -307,10 +309,10 @@ class DeviceLocalAccountFilterSet(_DeviceFilterMixin):
 
 
 class ResolverZoneFilterSet(_DeviceFilterMixin):
-    zone_id = django_filters.ModelMultipleChoiceFilter(
+    zone_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="zone", queryset=Zone.objects.all(), label="Zone (ID)"
     )
-    zone = django_filters.ModelMultipleChoiceFilter(
+    zone: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="zone__name", to_field_name="name", queryset=Zone.objects.all(), label="Zone (name)"
     )
 
@@ -343,10 +345,10 @@ class ResolverDnsblFilterSet(_DeviceFilterMixin):
 
 
 class SiteDefaultsFilterSet(NetBoxModelFilterSet):
-    site_id = django_filters.ModelMultipleChoiceFilter(
+    site_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="site", queryset=Site.objects.all(), label="Site (ID)"
     )
-    site = django_filters.ModelMultipleChoiceFilter(
+    site: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="site__slug", to_field_name="slug", queryset=Site.objects.all(), label="Site (slug)"
     )
 

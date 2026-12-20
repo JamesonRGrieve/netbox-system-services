@@ -41,8 +41,10 @@ from ..models import (
 
 
 class SystemConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:systemconfig-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:systemconfig-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = SystemConfig
@@ -91,8 +93,10 @@ class SystemConfigSerializer(NetBoxModelSerializer):
 
 
 class SNMPConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:snmpconfig-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:snmpconfig-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = SNMPConfig
@@ -112,8 +116,10 @@ class SNMPConfigSerializer(NetBoxModelSerializer):
 
 
 class SNMPCommunitySerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:snmpcommunity-detail")
-    snmp_config = SNMPConfigSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:snmpcommunity-detail"
+    )
+    snmp_config: SNMPConfigSerializer = SNMPConfigSerializer(nested=True)
 
     class Meta:
         model = SNMPCommunity
@@ -134,8 +140,10 @@ class SNMPCommunitySerializer(NetBoxModelSerializer):
 
 
 class SNMPTrapTargetSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:snmptraptarget-detail")
-    snmp_config = SNMPConfigSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:snmptraptarget-detail"
+    )
+    snmp_config: SNMPConfigSerializer = SNMPConfigSerializer(nested=True)
 
     class Meta:
         model = SNMPTrapTarget
@@ -157,8 +165,10 @@ class SNMPTrapTargetSerializer(NetBoxModelSerializer):
 
 
 class SyslogConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:syslogconfig-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:syslogconfig-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = SyslogConfig
@@ -180,8 +190,10 @@ class SyslogConfigSerializer(NetBoxModelSerializer):
 
 
 class SyslogServerSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:syslogserver-detail")
-    syslog_config = SyslogConfigSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:syslogserver-detail"
+    )
+    syslog_config: SyslogConfigSerializer = SyslogConfigSerializer(nested=True)
 
     class Meta:
         model = SyslogServer
@@ -202,8 +214,10 @@ class SyslogServerSerializer(NetBoxModelSerializer):
 
 
 class NTPConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:ntpconfig-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:ntpconfig-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = NTPConfig
@@ -224,8 +238,10 @@ class NTPConfigSerializer(NetBoxModelSerializer):
 
 
 class NTPServerSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:ntpserver-detail")
-    ntp_config = NTPConfigSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:ntpserver-detail"
+    )
+    ntp_config: NTPConfigSerializer = NTPConfigSerializer(nested=True)
 
     class Meta:
         model = NTPServer
@@ -245,10 +261,10 @@ class NTPServerSerializer(NetBoxModelSerializer):
 
 
 class DNSResolverConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_system_services-api:dnsresolverconfig-detail"
     )
-    device = DeviceSerializer(nested=True)
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = DNSResolverConfig
@@ -269,8 +285,10 @@ class DNSResolverConfigSerializer(NetBoxModelSerializer):
 
 
 class DnsForwardZoneSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:dnsforwardzone-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:dnsforwardzone-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = DnsForwardZone
@@ -294,8 +312,10 @@ class DnsForwardZoneSerializer(NetBoxModelSerializer):
 
 
 class SystemTunableSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:systemtunable-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:systemtunable-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = SystemTunable
@@ -316,10 +336,10 @@ class SystemTunableSerializer(NetBoxModelSerializer):
 
 
 class DynamicDNSRecordSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_system_services-api:dynamicdnsrecord-detail"
     )
-    device = DeviceSerializer(nested=True)
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = DynamicDNSRecord
@@ -343,10 +363,10 @@ class DynamicDNSRecordSerializer(NetBoxModelSerializer):
 
 
 class HostMemoryConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_system_services-api:hostmemoryconfig-detail"
     )
-    device = DeviceSerializer(nested=True)
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = HostMemoryConfig
@@ -370,11 +390,11 @@ class HostMemoryConfigSerializer(NetBoxModelSerializer):
 
 
 class WakeOnLanConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_system_services-api:wakeonlanconfig-detail"
     )
-    device = DeviceSerializer(nested=True)
-    interface = InterfaceSerializer(nested=True, required=False, allow_null=True)
+    device: DeviceSerializer = DeviceSerializer(nested=True)
+    interface: InterfaceSerializer = InterfaceSerializer(nested=True, required=False, allow_null=True)
 
     class Meta:
         model = WakeOnLanConfig
@@ -396,11 +416,11 @@ class WakeOnLanConfigSerializer(NetBoxModelSerializer):
 
 
 class WakeOnLanTargetSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_system_services-api:wakeonlantarget-detail"
     )
-    config = WakeOnLanConfigSerializer(nested=True)
-    target_device = DeviceSerializer(nested=True)
+    config: WakeOnLanConfigSerializer = WakeOnLanConfigSerializer(nested=True)
+    target_device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = WakeOnLanTarget
@@ -419,8 +439,10 @@ class WakeOnLanTargetSerializer(NetBoxModelSerializer):
 
 
 class DnsHostAliasSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:dnshostalias-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:dnshostalias-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = DnsHostAlias
@@ -441,8 +463,10 @@ class DnsHostAliasSerializer(NetBoxModelSerializer):
 
 
 class DnsmasqHostSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:dnsmasqhost-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:dnsmasqhost-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = DnsmasqHost
@@ -463,8 +487,10 @@ class DnsmasqHostSerializer(NetBoxModelSerializer):
 
 
 class DeviceCLILineSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:devicecliline-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:devicecliline-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = DeviceCLILine
@@ -485,10 +511,10 @@ class DeviceCLILineSerializer(NetBoxModelSerializer):
 
 
 class DeviceAccessGroupSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_system_services-api:deviceaccessgroup-detail"
     )
-    device = DeviceSerializer(nested=True)
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = DeviceAccessGroup
@@ -509,11 +535,11 @@ class DeviceAccessGroupSerializer(NetBoxModelSerializer):
 
 
 class DeviceLocalAccountSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_system_services-api:devicelocalaccount-detail"
     )
-    device = DeviceSerializer(nested=True)
-    group = DeviceAccessGroupSerializer(nested=True)
+    device: DeviceSerializer = DeviceSerializer(nested=True)
+    group: DeviceAccessGroupSerializer = DeviceAccessGroupSerializer(nested=True)
 
     class Meta:
         model = DeviceLocalAccount
@@ -537,9 +563,11 @@ class DeviceLocalAccountSerializer(NetBoxModelSerializer):
 
 
 class ResolverZoneSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:resolverzone-detail")
-    device = DeviceSerializer(nested=True)
-    zone = ZoneSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:resolverzone-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
+    zone: ZoneSerializer = ZoneSerializer(nested=True)
 
     class Meta:
         model = ResolverZone
@@ -559,10 +587,10 @@ class ResolverZoneSerializer(NetBoxModelSerializer):
 
 
 class ResolverBlocklistSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
         view_name="plugins-api:netbox_system_services-api:resolverblocklist-detail"
     )
-    device = DeviceSerializer(nested=True)
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = ResolverBlocklist
@@ -591,8 +619,10 @@ class ResolverBlocklistSerializer(NetBoxModelSerializer):
 
 
 class ResolverDnsblSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:resolverdnsbl-detail")
-    device = DeviceSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:resolverdnsbl-detail"
+    )
+    device: DeviceSerializer = DeviceSerializer(nested=True)
 
     class Meta:
         model = ResolverDnsbl
@@ -623,8 +653,10 @@ class ResolverDnsblSerializer(NetBoxModelSerializer):
 
 
 class SiteDefaultsSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_system_services-api:sitedefaults-detail")
-    site = SiteSerializer(nested=True)
+    url: serializers.HyperlinkedIdentityField = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_system_services-api:sitedefaults-detail"
+    )
+    site: SiteSerializer = SiteSerializer(nested=True)
 
     class Meta:
         model = SiteDefaults

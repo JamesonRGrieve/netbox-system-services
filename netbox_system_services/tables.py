@@ -31,8 +31,8 @@ NO_ITEMS = (None, "", list[str]())
 
 
 class SystemConfigTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:systemconfig_list")
+    device: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:systemconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model = SystemConfig
@@ -60,9 +60,9 @@ class SystemConfigTable(NetBoxTable):
 
 
 class SNMPConfigTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:snmpconfig_list")
+    device: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:snmpconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model = SNMPConfig
@@ -71,11 +71,11 @@ class SNMPConfigTable(NetBoxTable):
 
 
 class SNMPCommunityTable(NetBoxTable):
-    snmp_config = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    access = columns.ChoiceFieldColumn()
-    restricted = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:snmpcommunity_list")
+    snmp_config: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    access: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    restricted: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:snmpcommunity_list")
 
     class Meta(NetBoxTable.Meta):
         model = SNMPCommunity
@@ -84,10 +84,10 @@ class SNMPCommunityTable(NetBoxTable):
 
 
 class SNMPTrapTargetTable(NetBoxTable):
-    snmp_config = tables.Column(linkify=True)
-    target = tables.Column(linkify=True)
-    version = columns.ChoiceFieldColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:snmptraptarget_list")
+    snmp_config: tables.Column = tables.Column(linkify=True)
+    target: tables.Column = tables.Column(linkify=True)
+    version: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:snmptraptarget_list")
 
     class Meta(NetBoxTable.Meta):
         model = SNMPTrapTarget
@@ -107,10 +107,10 @@ class SNMPTrapTargetTable(NetBoxTable):
 
 
 class SyslogConfigTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    severity = columns.ChoiceFieldColumn()
-    facility = columns.ChoiceFieldColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:syslogconfig_list")
+    device: tables.Column = tables.Column(linkify=True)
+    severity: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    facility: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:syslogconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model = SyslogConfig
@@ -130,10 +130,10 @@ class SyslogConfigTable(NetBoxTable):
 
 
 class SyslogServerTable(NetBoxTable):
-    syslog_config = tables.Column(linkify=True)
-    host = tables.Column(linkify=True)
-    transport = columns.ChoiceFieldColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:syslogserver_list")
+    syslog_config: tables.Column = tables.Column(linkify=True)
+    host: tables.Column = tables.Column(linkify=True)
+    transport: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:syslogserver_list")
 
     class Meta(NetBoxTable.Meta):
         model = SyslogServer
@@ -142,11 +142,11 @@ class SyslogServerTable(NetBoxTable):
 
 
 class NTPConfigTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    broadcast = columns.BooleanColumn()
-    serve_lan = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:ntpconfig_list")
+    device: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    broadcast: columns.BooleanColumn = columns.BooleanColumn()
+    serve_lan: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:ntpconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model = NTPConfig
@@ -155,10 +155,10 @@ class NTPConfigTable(NetBoxTable):
 
 
 class NTPServerTable(NetBoxTable):
-    ntp_config = tables.Column(linkify=True)
-    host = tables.Column(linkify=True)
-    prefer = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:ntpserver_list")
+    ntp_config: tables.Column = tables.Column(linkify=True)
+    host: tables.Column = tables.Column(linkify=True)
+    prefer: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:ntpserver_list")
 
     class Meta(NetBoxTable.Meta):
         model = NTPServer
@@ -167,11 +167,11 @@ class NTPServerTable(NetBoxTable):
 
 
 class DNSResolverConfigTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    mode = columns.ChoiceFieldColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:dnsresolverconfig_list")
-    nameservers = columns.ArrayColumn(empty_values=NO_ITEMS)
-    search_domains = columns.ArrayColumn(empty_values=NO_ITEMS)
+    device: tables.Column = tables.Column(linkify=True)
+    mode: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:dnsresolverconfig_list")
+    nameservers: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
+    search_domains: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = DNSResolverConfig
@@ -180,11 +180,11 @@ class DNSResolverConfigTable(NetBoxTable):
 
 
 class DnsForwardZoneTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    domain = tables.Column(linkify=True)
-    backend = columns.ChoiceFieldColumn()
-    tcp_upstream = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:dnsforwardzone_list")
+    device: tables.Column = tables.Column(linkify=True)
+    domain: tables.Column = tables.Column(linkify=True)
+    backend: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tcp_upstream: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:dnsforwardzone_list")
 
     class Meta(NetBoxTable.Meta):
         model = DnsForwardZone
@@ -206,9 +206,9 @@ class DnsForwardZoneTable(NetBoxTable):
 
 
 class SystemTunableTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:systemtunable_list")
+    device: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:systemtunable_list")
 
     class Meta(NetBoxTable.Meta):
         model = SystemTunable
@@ -217,10 +217,10 @@ class SystemTunableTable(NetBoxTable):
 
 
 class DynamicDNSRecordTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    fqdn = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:dynamicdnsrecord_list")
+    device: tables.Column = tables.Column(linkify=True)
+    fqdn: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:dynamicdnsrecord_list")
 
     class Meta(NetBoxTable.Meta):
         model = DynamicDNSRecord
@@ -242,9 +242,9 @@ class DynamicDNSRecordTable(NetBoxTable):
 
 
 class HostMemoryConfigTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    zram_algorithm = columns.ChoiceFieldColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:hostmemoryconfig_list")
+    device: tables.Column = tables.Column(linkify=True)
+    zram_algorithm: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:hostmemoryconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model = HostMemoryConfig
@@ -266,12 +266,12 @@ class HostMemoryConfigTable(NetBoxTable):
 
 
 class WakeOnLanConfigTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    interface = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    mode = columns.ChoiceFieldColumn()
-    is_waker = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:wakeonlanconfig_list")
+    device: tables.Column = tables.Column(linkify=True)
+    interface: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    mode: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    is_waker: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:wakeonlanconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model = WakeOnLanConfig
@@ -280,9 +280,9 @@ class WakeOnLanConfigTable(NetBoxTable):
 
 
 class WakeOnLanTargetTable(NetBoxTable):
-    config = tables.Column(linkify=True)
-    target_device = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:wakeonlantarget_list")
+    config: tables.Column = tables.Column(linkify=True)
+    target_device: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:wakeonlantarget_list")
 
     class Meta(NetBoxTable.Meta):
         model = WakeOnLanTarget
@@ -291,10 +291,10 @@ class WakeOnLanTargetTable(NetBoxTable):
 
 
 class DeviceAccessGroupTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    privileges = columns.ArrayColumn(empty_values=NO_ITEMS)
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:deviceaccessgroup_list")
+    device: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    privileges: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:deviceaccessgroup_list")
 
     class Meta(NetBoxTable.Meta):
         model = DeviceAccessGroup
@@ -303,12 +303,12 @@ class DeviceAccessGroupTable(NetBoxTable):
 
 
 class DeviceLocalAccountTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    group = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    api_key = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:devicelocalaccount_list")
+    device: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    group: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    api_key: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:devicelocalaccount_list")
 
     class Meta(NetBoxTable.Meta):
         model = DeviceLocalAccount
@@ -330,9 +330,9 @@ class DeviceLocalAccountTable(NetBoxTable):
 
 
 class ResolverZoneTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    zone = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverzone_list")
+    device: tables.Column = tables.Column(linkify=True)
+    zone: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:resolverzone_list")
 
     class Meta(NetBoxTable.Meta):
         model = ResolverZone
@@ -341,11 +341,11 @@ class ResolverZoneTable(NetBoxTable):
 
 
 class ResolverBlocklistTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    wildcard = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverblocklist_list")
-    domains = columns.ArrayColumn(empty_values=NO_ITEMS)
+    device: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    wildcard: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:resolverblocklist_list")
+    domains: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = ResolverBlocklist
@@ -366,13 +366,13 @@ class ResolverBlocklistTable(NetBoxTable):
 
 
 class ResolverDnsblTable(NetBoxTable):
-    device = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    nxdomain = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:resolverdnsbl_list")
-    feeds = columns.ArrayColumn(empty_values=NO_ITEMS)
-    lists = columns.ArrayColumn(empty_values=NO_ITEMS)
-    whitelist = columns.ArrayColumn(empty_values=NO_ITEMS)
+    device: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    nxdomain: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:resolverdnsbl_list")
+    feeds: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
+    lists: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
+    whitelist: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = ResolverDnsbl
@@ -393,10 +393,10 @@ class ResolverDnsblTable(NetBoxTable):
 
 
 class SiteDefaultsTable(NetBoxTable):
-    site = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_system_services:sitedefaults_list")
-    dns_upstream = columns.ArrayColumn(empty_values=NO_ITEMS)
-    ntp_servers = columns.ArrayColumn(empty_values=NO_ITEMS)
+    site: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_system_services:sitedefaults_list")
+    dns_upstream: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
+    ntp_servers: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = SiteDefaults
