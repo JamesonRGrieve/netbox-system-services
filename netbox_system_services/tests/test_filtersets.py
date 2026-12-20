@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """FilterSet tests against a real DB (no mocks)."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
 from django.test import TestCase
 from utilities.testing import create_test_device
 
@@ -49,9 +53,14 @@ from netbox_system_services.models import (
     WakeOnLanTarget,
 )
 
+if TYPE_CHECKING:
+    from utilities.querysets import RestrictedQuerySet
+
 
 class SystemConfigFilterSetTest(TestCase):
-    queryset = SystemConfig.objects.all()
+    d2: Any
+    d1: Any
+    queryset: RestrictedQuerySet[SystemConfig, SystemConfig] = SystemConfig.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -81,6 +90,11 @@ class SystemConfigFilterSetTest(TestCase):
 
 
 class SNMPFilterSetTest(TestCase):
+    c2: SNMPConfig
+    c1: SNMPConfig
+    d2: Any
+    d1: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
@@ -122,6 +136,11 @@ class SNMPFilterSetTest(TestCase):
 
 
 class SyslogFilterSetTest(TestCase):
+    c2: SyslogConfig
+    c1: SyslogConfig
+    d2: Any
+    d1: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
@@ -152,6 +171,11 @@ class SyslogFilterSetTest(TestCase):
 
 
 class NTPFilterSetTest(TestCase):
+    c2: NTPConfig
+    c1: NTPConfig
+    d2: Any
+    d1: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")
@@ -179,7 +203,9 @@ class NTPFilterSetTest(TestCase):
 
 
 class DNSResolverConfigFilterSetTest(TestCase):
-    queryset = DNSResolverConfig.objects.all()
+    d2: Any
+    d1: Any
+    queryset: RestrictedQuerySet[DNSResolverConfig, DNSResolverConfig] = DNSResolverConfig.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -198,7 +224,9 @@ class DNSResolverConfigFilterSetTest(TestCase):
 
 
 class DnsForwardZoneFilterSetTest(TestCase):
-    queryset = DnsForwardZone.objects.all()
+    d2: Any
+    d1: Any
+    queryset: RestrictedQuerySet[DnsForwardZone, DnsForwardZone] = DnsForwardZone.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -231,7 +259,9 @@ class DnsForwardZoneFilterSetTest(TestCase):
 
 
 class SystemTunableFilterSetTest(TestCase):
-    queryset = SystemTunable.objects.all()
+    d2: Any
+    d1: Any
+    queryset: RestrictedQuerySet[SystemTunable, SystemTunable] = SystemTunable.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -253,7 +283,9 @@ class SystemTunableFilterSetTest(TestCase):
 
 
 class DynamicDNSRecordFilterSetTest(TestCase):
-    queryset = DynamicDNSRecord.objects.all()
+    d2: Any
+    d1: Any
+    queryset: RestrictedQuerySet[DynamicDNSRecord, DynamicDNSRecord] = DynamicDNSRecord.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -278,7 +310,9 @@ class DynamicDNSRecordFilterSetTest(TestCase):
 
 
 class HostMemoryConfigFilterSetTest(TestCase):
-    queryset = HostMemoryConfig.objects.all()
+    d2: Any
+    d1: Any
+    queryset: RestrictedQuerySet[HostMemoryConfig, HostMemoryConfig] = HostMemoryConfig.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -303,6 +337,13 @@ class HostMemoryConfigFilterSetTest(TestCase):
 
 
 class WakeOnLanFilterSetTest(TestCase):
+    t2: Any
+    t1: Any
+    c2: WakeOnLanConfig
+    c1: WakeOnLanConfig
+    d2: Any
+    d1: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.d1 = create_test_device("dev1")

@@ -2,10 +2,13 @@
 """Device access groups and local accounts, against a real DB (no mocks): constraints, the
 group-on-the-same-device rule, and the secret_ref rules (a path to a tier leaf, never a key)."""
 
+from __future__ import annotations
+
 from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import Model
 from django.db.models.deletion import RestrictedError
 from django.db.utils import IntegrityError
 from django.test import TestCase
@@ -18,6 +21,8 @@ REF = "prod/boden/infra/hq/hq-opnsense/readonly"
 
 
 class DeviceAccessGroupModelTest(TestCase):
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("fw1")
@@ -51,6 +56,11 @@ class DeviceAccessGroupModelTest(TestCase):
 
 
 class DeviceLocalAccountModelTest(TestCase):
+    foreign_group: Any
+    group: Any
+    other: Any
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("fw1")
@@ -121,7 +131,7 @@ class DeviceLocalAccountModelTest(TestCase):
 
 
 class _PluginAPI:
-    view_namespace = "plugins-api:netbox_system_services"
+    view_namespace: str = "plugins-api:netbox_system_services"
 
 
 class DeviceAccessGroupAPITest(
@@ -132,7 +142,8 @@ class DeviceAccessGroupAPITest(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
-    model = DeviceAccessGroup
+    create_data: ClassVar[Any]
+    model: type[Model] = DeviceAccessGroup
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"description": "bulk"}
 
@@ -155,7 +166,8 @@ class DeviceLocalAccountAPITest(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
-    model = DeviceLocalAccount
+    create_data: ClassVar[Any]
+    model: type[Model] = DeviceLocalAccount
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"description": "bulk"}
 

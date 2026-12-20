@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Model tests against a real DB (no mocks): creation, str, constraints, FK/OneToOne behaviour."""
 
+from __future__ import annotations
+
 from typing import Any
 
 from dcim.models import Interface
@@ -44,6 +46,8 @@ from netbox_system_services.models import (
 
 
 class SystemConfigModelTest(TestCase):
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -85,6 +89,9 @@ class SystemConfigModelTest(TestCase):
 
 
 class SNMPModelTest(TestCase):
+    snmp: SNMPConfig
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -123,6 +130,9 @@ class SNMPModelTest(TestCase):
 
 
 class SyslogModelTest(TestCase):
+    cfg: SyslogConfig
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -143,6 +153,9 @@ class SyslogModelTest(TestCase):
 
 
 class NTPModelTest(TestCase):
+    cfg: NTPConfig
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -162,6 +175,8 @@ class NTPModelTest(TestCase):
 
 
 class DNSResolverConfigModelTest(TestCase):
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -189,6 +204,8 @@ class DNSResolverConfigModelTest(TestCase):
 
 
 class DnsForwardZoneModelTest(TestCase):
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -226,6 +243,8 @@ class DnsForwardZoneModelTest(TestCase):
 
 
 class SystemTunableModelTest(TestCase):
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -244,6 +263,8 @@ class SystemTunableModelTest(TestCase):
 
 
 class DynamicDNSRecordModelTest(TestCase):
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -271,6 +292,8 @@ class DynamicDNSRecordModelTest(TestCase):
 
 
 class HostMemoryConfigModelTest(TestCase):
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")
@@ -323,6 +346,9 @@ class HostMemoryConfigModelTest(TestCase):
 
 
 class WakeOnLanModelTest(TestCase):
+    cfg: WakeOnLanConfig
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("dev1")

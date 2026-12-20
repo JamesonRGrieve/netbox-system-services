@@ -2,10 +2,13 @@
 """Resolver zones, blocklists and DNSBL (N5, moved from netbox-pf): models, REST API and filtersets against a
 real test database (no mocks)."""
 
+from __future__ import annotations
+
 from typing import Any, ClassVar
 
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
+from django.db.models import Model
 from django.test import TestCase
 from netbox_dns.models import NameServer, Zone
 from utilities.testing import APIViewTestCases, create_test_device
@@ -25,13 +28,16 @@ def make_zone(name: str) -> Any:
 
 
 class _PluginAPI:
-    view_namespace = "plugins-api:netbox_system_services"
+    view_namespace: str = "plugins-api:netbox_system_services"
 
 
 # --- models ---
 
 
 class ResolverModelTest(TestCase):
+    zone: Any
+    device: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.device = create_test_device("rm-fw")
@@ -95,7 +101,8 @@ class ResolverZoneAPITest(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
-    model = ResolverZone
+    create_data: ClassVar[Any]
+    model: type[Model] = ResolverZone
     brief_fields: ClassVar[Any] = ["device", "display", "id", "url", "zone"]
     bulk_update_data: ClassVar[Any] = {"description": "bulk-updated"}
 
@@ -135,7 +142,8 @@ class ResolverBlocklistAPITest(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
-    model = ResolverBlocklist
+    create_data: ClassVar[Any]
+    model: type[Model] = ResolverBlocklist
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"description": "bulk-updated"}
 
@@ -199,7 +207,8 @@ class ResolverDnsblAPITest(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
-    model = ResolverDnsbl
+    create_data: ClassVar[Any]
+    model: type[Model] = ResolverDnsbl
     brief_fields: ClassVar[Any] = ["device", "display", "enabled", "id", "url"]
     bulk_update_data: ClassVar[Any] = {"nxdomain": True}
 
@@ -242,6 +251,9 @@ class ResolverDnsblAPITest(
 
 
 class ResolverFilterSetTest(TestCase):
+    b: Any
+    a: Any
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.a, cls.b = create_test_device("flt-a"), create_test_device("flt-b")

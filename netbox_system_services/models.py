@@ -872,7 +872,7 @@ class ResolverZone(NetBoxModel):
     # netbox-pf keeps its own ResolverZone until N5 copies the rows here and pf drops it. Both use
     # Tag.resolverzone_set by default, which NetBox's system check refuses (fields.E304), so this
     # model's tags take a reverse accessor of their own.
-    tags = TaggableManager(
+    tags: Any = TaggableManager(
         through="extras.TaggedItem",
         ordering=("weight", "name"),
         manager=NetBoxTaggableManager,

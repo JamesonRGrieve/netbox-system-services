@@ -3,11 +3,14 @@
 REST API and filterset against a real test database (no mocks). Django has no type stubs here, so rows come through
 netbox_services.orm and are typed Any."""
 
+from __future__ import annotations
+
 from typing import Any, ClassVar
 
 from dcim.models import Site
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
+from django.db.models import Model
 from django.test import TestCase
 from netbox_services.orm import all_of, manager
 from utilities.testing import APIViewTestCases
@@ -81,8 +84,9 @@ class SiteDefaultsAPITest(
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
 ):
+    create_data: ClassVar[Any]
     view_namespace = "plugins-api:netbox_system_services"
-    model = SiteDefaults
+    model: type[Model] = SiteDefaults
     brief_fields: ClassVar[list[str]] = ["display", "id", "site", "url"]
     bulk_update_data: ClassVar[dict[str, object]] = {"snmp_contact": "noc@example.com"}
 

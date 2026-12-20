@@ -12,6 +12,7 @@ a literal ``False`` treated as a value rather than as absent, and a faithful rou
 """
 
 from importlib import import_module
+from typing import Any
 
 from django.apps import apps as global_apps
 from django.test import TestCase
@@ -98,7 +99,8 @@ class MgmtReachMigrationTest(TestCase):
         dev.custom_field_data = dict(original)
         dev.save()
         self._run()
-        dev.custom_field_data = {}
+        cleared: dict[str, Any] = {}
+        dev.custom_field_data = cleared
         dev.save()
 
         backward(global_apps, None)
@@ -112,7 +114,8 @@ class MgmtReachMigrationTest(TestCase):
         dev.custom_field_data = {"ssh_host": "192.0.2.40"}
         dev.save()
         self._run()
-        dev.custom_field_data = {}
+        cleared: dict[str, Any] = {}
+        dev.custom_field_data = cleared
         dev.save()
 
         backward(global_apps, None)
