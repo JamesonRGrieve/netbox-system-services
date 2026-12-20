@@ -58,7 +58,7 @@ class DeviceLocalAccountModelTest(TestCase):
         cls.group = manager(DeviceAccessGroup).create(device=cls.device, name="readonly")
         cls.foreign_group = manager(DeviceAccessGroup).create(device=cls.other, name="readonly")
 
-    def account(self, **kw):
+    def account(self, **kw: Any) -> DeviceLocalAccount:
         return DeviceLocalAccount(**{"device": self.device, "name": "readonly", "group": self.group, **kw})
 
     def test_create_defaults_str_url(self):
@@ -120,20 +120,18 @@ class DeviceLocalAccountModelTest(TestCase):
         self.assertFalse(manager(DeviceAccessGroup).filter(name="readonly", device__name="fw1").exists())
 
 
-_CRUD = (
+class _PluginAPI:
+    view_namespace = "plugins-api:netbox_system_services"
+
+
+class DeviceAccessGroupAPITest(
+    _PluginAPI,
     APIViewTestCases.GetObjectViewTestCase,
     APIViewTestCases.ListObjectsViewTestCase,
     APIViewTestCases.CreateObjectViewTestCase,
     APIViewTestCases.UpdateObjectViewTestCase,
     APIViewTestCases.DeleteObjectViewTestCase,
-)
-
-
-class _PluginAPI:
-    view_namespace = "plugins-api:netbox_system_services"
-
-
-class DeviceAccessGroupAPITest(_PluginAPI, *_CRUD):
+):
     model = DeviceAccessGroup
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"description": "bulk"}
@@ -149,7 +147,14 @@ class DeviceAccessGroupAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class DeviceLocalAccountAPITest(_PluginAPI, *_CRUD):
+class DeviceLocalAccountAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = DeviceLocalAccount
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"description": "bulk"}

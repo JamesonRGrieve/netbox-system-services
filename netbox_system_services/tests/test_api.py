@@ -28,16 +28,6 @@ from netbox_system_services.models import (
     WakeOnLanTarget,
 )
 
-# A tuple of bases, not a TestCase subclass: a shared TestCase base is itself collected and run
-# with model=None. Each test class lists the namespace mixin first, then these.
-_CRUD = (
-    APIViewTestCases.GetObjectViewTestCase,
-    APIViewTestCases.ListObjectsViewTestCase,
-    APIViewTestCases.CreateObjectViewTestCase,
-    APIViewTestCases.UpdateObjectViewTestCase,
-    APIViewTestCases.DeleteObjectViewTestCase,
-)
-
 
 class _PluginAPI:
     # Plugin API routes are registered under "plugins-api:<label>-api"; the NetBox test base
@@ -45,7 +35,14 @@ class _PluginAPI:
     view_namespace = "plugins-api:netbox_system_services"
 
 
-class SystemConfigAPITest(_PluginAPI, *_CRUD):
+class SystemConfigAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = SystemConfig
     brief_fields: ClassVar[Any] = ["device", "display", "id", "url"]
     bulk_update_data: ClassVar[Any] = {"location": "bulk-room"}
@@ -69,7 +66,14 @@ class SystemConfigAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class SNMPConfigAPITest(_PluginAPI, *_CRUD):
+class SNMPConfigAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = SNMPConfig
     brief_fields: ClassVar[Any] = ["device", "display", "enabled", "id", "url"]
     bulk_update_data: ClassVar[Any] = {"listen_interface": "mgmt"}
@@ -86,7 +90,14 @@ class SNMPConfigAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class SNMPCommunityAPITest(_PluginAPI, *_CRUD):
+class SNMPCommunityAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = SNMPCommunity
     brief_fields: ClassVar[Any] = ["access", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"restricted": True}
@@ -108,7 +119,14 @@ class SNMPCommunityAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class SNMPTrapTargetAPITest(_PluginAPI, *_CRUD):
+class SNMPTrapTargetAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = SNMPTrapTarget
     brief_fields: ClassVar[Any] = ["display", "id", "port", "target", "url"]
     bulk_update_data: ClassVar[Any] = {"port": 2162}
@@ -130,7 +148,14 @@ class SNMPTrapTargetAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class SyslogConfigAPITest(_PluginAPI, *_CRUD):
+class SyslogConfigAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = SyslogConfig
     brief_fields: ClassVar[Any] = ["device", "display", "id", "severity", "url"]
     bulk_update_data: ClassVar[Any] = {"retention_days": 30}
@@ -147,7 +172,14 @@ class SyslogConfigAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class SyslogServerAPITest(_PluginAPI, *_CRUD):
+class SyslogServerAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = SyslogServer
     brief_fields: ClassVar[Any] = ["display", "host", "id", "port", "url"]
     bulk_update_data: ClassVar[Any] = {"port": 1514}
@@ -169,7 +201,14 @@ class SyslogServerAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class NTPConfigAPITest(_PluginAPI, *_CRUD):
+class NTPConfigAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = NTPConfig
     brief_fields: ClassVar[Any] = ["device", "display", "enabled", "id", "url"]
     bulk_update_data: ClassVar[Any] = {"serve_lan": True}
@@ -186,7 +225,14 @@ class NTPConfigAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class NTPServerAPITest(_PluginAPI, *_CRUD):
+class NTPServerAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = NTPServer
     brief_fields: ClassVar[Any] = ["display", "host", "id", "prefer", "url"]
     bulk_update_data: ClassVar[Any] = {"prefer": True}
@@ -208,7 +254,14 @@ class NTPServerAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class DNSResolverConfigAPITest(_PluginAPI, *_CRUD):
+class DNSResolverConfigAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = DNSResolverConfig
     brief_fields: ClassVar[Any] = ["device", "display", "id", "mode", "url"]
     bulk_update_data: ClassVar[Any] = {"mode": "dhcp"}
@@ -232,7 +285,14 @@ class DNSResolverConfigAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class DnsForwardZoneAPITest(_PluginAPI, *_CRUD):
+class DnsForwardZoneAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = DnsForwardZone
     brief_fields: ClassVar[Any] = ["device", "display", "domain", "id", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"port": 5300}
@@ -260,7 +320,14 @@ class DnsForwardZoneAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class SystemTunableAPITest(_PluginAPI, *_CRUD):
+class SystemTunableAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = SystemTunable
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url", "value"]
     bulk_update_data: ClassVar[Any] = {"description": "bulk-note"}
@@ -282,7 +349,14 @@ class SystemTunableAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class DynamicDNSRecordAPITest(_PluginAPI, *_CRUD):
+class DynamicDNSRecordAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = DynamicDNSRecord
     brief_fields: ClassVar[Any] = ["device", "display", "fqdn", "id", "service", "url"]
     bulk_update_data: ClassVar[Any] = {"zone": "bulk.example"}
@@ -304,7 +378,14 @@ class DynamicDNSRecordAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class HostMemoryConfigAPITest(_PluginAPI, *_CRUD):
+class HostMemoryConfigAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = HostMemoryConfig
     brief_fields: ClassVar[Any] = ["device", "display", "id", "url"]
     bulk_update_data: ClassVar[Any] = {"swappiness": 15}
@@ -330,7 +411,14 @@ class HostMemoryConfigAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class WakeOnLanConfigAPITest(_PluginAPI, *_CRUD):
+class WakeOnLanConfigAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = WakeOnLanConfig
     brief_fields: ClassVar[Any] = ["device", "display", "id", "is_waker", "url"]
     bulk_update_data: ClassVar[Any] = {"is_waker": True}
@@ -347,7 +435,14 @@ class WakeOnLanConfigAPITest(_PluginAPI, *_CRUD):
         ]
 
 
-class WakeOnLanTargetAPITest(_PluginAPI, *_CRUD):
+class WakeOnLanTargetAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = WakeOnLanTarget
     brief_fields: ClassVar[Any] = ["config", "display", "id", "target_device", "url"]
 

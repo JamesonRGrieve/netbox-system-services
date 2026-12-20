@@ -59,9 +59,6 @@ class _DeviceFilterMixin(NetBoxModelFilterSet):
         label="Device (name)",
     )
 
-    class Meta:
-        abstract = True
-
 
 class SystemConfigFilterSet(_DeviceFilterMixin):
     class Meta:

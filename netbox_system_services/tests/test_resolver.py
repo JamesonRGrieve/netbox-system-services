@@ -18,19 +18,10 @@ from netbox_system_services.filtersets import (
 from netbox_system_services.models import ResolverBlocklist, ResolverDnsbl, ResolverZone
 
 
-def make_zone(name):
+def make_zone(name: str) -> Any:
     """A real netbox_dns Zone: it needs an SOA MNAME nameserver and an SOA RNAME; the rest defaults on save."""
     ns, _ = NameServer.objects.get_or_create(name="ns1.example.net")
     return Zone.objects.create(name=name, soa_mname=ns, soa_rname=f"hostmaster.{name}")
-
-
-_CRUD = (
-    APIViewTestCases.GetObjectViewTestCase,
-    APIViewTestCases.ListObjectsViewTestCase,
-    APIViewTestCases.CreateObjectViewTestCase,
-    APIViewTestCases.UpdateObjectViewTestCase,
-    APIViewTestCases.DeleteObjectViewTestCase,
-)
 
 
 class _PluginAPI:
@@ -92,7 +83,14 @@ class ResolverModelTest(TestCase):
 # --- REST API ---
 
 
-class ResolverZoneAPITest(_PluginAPI, *_CRUD):
+class ResolverZoneAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = ResolverZone
     brief_fields: ClassVar[Any] = ["device", "display", "id", "url", "zone"]
     bulk_update_data: ClassVar[Any] = {"description": "bulk-updated"}
@@ -117,6 +115,7 @@ class ResolverZoneAPITest(_PluginAPI, *_CRUD):
 
     def test_rejects_duplicate_device_zone(self):
         existing = ResolverZone.objects.first()
+        assert existing is not None
         self.add_permissions("netbox_system_services.add_resolverzone")
         response = self.client.post(
             self._get_list_url(), {"device": existing.device_id, "zone": existing.zone_id}, format="json", **self.header
@@ -124,7 +123,14 @@ class ResolverZoneAPITest(_PluginAPI, *_CRUD):
         self.assertHttpStatus(response, 400)
 
 
-class ResolverBlocklistAPITest(_PluginAPI, *_CRUD):
+class ResolverBlocklistAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = ResolverBlocklist
     brief_fields: ClassVar[Any] = ["device", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"description": "bulk-updated"}
@@ -158,7 +164,9 @@ class ResolverBlocklistAPITest(_PluginAPI, *_CRUD):
 
     def test_create_dedupes_and_sorts_domains(self):
         self.add_permissions("netbox_system_services.add_resolverblocklist")
-        device = ResolverBlocklist.objects.first().device
+        first = ResolverBlocklist.objects.first()
+        assert first is not None
+        device = first.device
         data = {"device": device.pk, "name": "DUP", "domains": ["b.example.org", "A.example.org", "b.example.org"]}
         response = self.client.post(self._get_list_url(), data, format="json", **self.header)
         self.assertHttpStatus(response, 201)
@@ -166,7 +174,9 @@ class ResolverBlocklistAPITest(_PluginAPI, *_CRUD):
 
     def test_rejects_invalid_domain(self):
         self.add_permissions("netbox_system_services.add_resolverblocklist")
-        device = ResolverBlocklist.objects.first().device
+        first = ResolverBlocklist.objects.first()
+        assert first is not None
+        device = first.device
         response = self.client.post(
             self._get_list_url(),
             {"device": device.pk, "name": "BAD", "domains": ["Not A Domain"]},
@@ -177,7 +187,14 @@ class ResolverBlocklistAPITest(_PluginAPI, *_CRUD):
         self.assertFalse(ResolverBlocklist.objects.filter(name="BAD").exists())
 
 
-class ResolverDnsblAPITest(_PluginAPI, *_CRUD):
+class ResolverDnsblAPITest(
+    _PluginAPI,
+    APIViewTestCases.GetObjectViewTestCase,
+    APIViewTestCases.ListObjectsViewTestCase,
+    APIViewTestCases.CreateObjectViewTestCase,
+    APIViewTestCases.UpdateObjectViewTestCase,
+    APIViewTestCases.DeleteObjectViewTestCase,
+):
     model = ResolverDnsbl
     brief_fields: ClassVar[Any] = ["device", "display", "enabled", "id", "url"]
     bulk_update_data: ClassVar[Any] = {"nxdomain": True}
@@ -232,7 +249,7 @@ class ResolverFilterSetTest(TestCase):
         ResolverDnsbl.objects.create(device=cls.a, enabled=True)
         ResolverDnsbl.objects.create(device=cls.b, enabled=False, nxdomain=True)
 
-    def _q(self, fs, params, model):
+    def _q(self, fs: Any, params: dict[str, Any], model: Any) -> Any:
         return fs(params, model.objects.all()).qs
 
     def test_zone_by_device_and_zone(self):
