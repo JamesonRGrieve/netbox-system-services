@@ -26,7 +26,7 @@ class NetBoxSystemServicesConfig(PluginConfig):
     author = "Jameson"
     base_url = "system-services"
     min_version = "4.6.0"
-    max_version = "4.6.99"
+    max_version = "4.7.99"
     # Typed ORM access (netbox_services.orm) and the shared bases the plugin map puts in netbox-services (card 593).
     required_plugins: tuple[str, ...] = ("netbox_services", "netbox_dns")
 
