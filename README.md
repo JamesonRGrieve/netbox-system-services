@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # netbox-system-services
 
-A NetBox 4.6 plugin: a **native source of truth for a network device's management-plane
+A NetBox 4.6 and 4.7 plugin: a **native source of truth for a network device's management-plane
 services** — system identity, SNMP, syslog, NTP, and the device's own stub DNS resolver.
 
 This replaces the unstructured `config_context` blob these settings used to live in. Every
