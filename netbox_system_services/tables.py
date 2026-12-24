@@ -62,6 +62,7 @@ class SystemConfigTable(NetBoxTable):
             "allow_unsupported_transceiver",
         )
         default_columns: Sequence[str] = (
+            "id",
             "device",
             "fqdn",
             "default_gateway",
@@ -88,7 +89,7 @@ class SNMPConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("device", "enabled", "listen_interface")
+        default_columns: Sequence[str] = ("id", "device", "enabled", "listen_interface")
 
 
 class SNMPCommunityTable(NetBoxTable):
@@ -157,7 +158,7 @@ class SyslogConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("device", "severity", "facility", "retention_days")
+        default_columns: Sequence[str] = ("id", "device", "severity", "facility", "retention_days")
 
 
 class SyslogServerTable(NetBoxTable):
@@ -202,7 +203,7 @@ class NTPConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("device", "enabled", "broadcast", "serve_lan")
+        default_columns: Sequence[str] = ("id", "device", "enabled", "broadcast", "serve_lan")
 
 
 class NTPServerTable(NetBoxTable):
@@ -246,7 +247,7 @@ class DNSResolverConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("device", "mode", "nameservers", "search_domains")
+        default_columns: Sequence[str] = ("id", "device", "mode", "nameservers", "search_domains")
 
 
 class DnsForwardZoneTable(NetBoxTable):
@@ -343,6 +344,7 @@ class HostMemoryConfigTable(NetBoxTable):
             "last_updated",
         )
         default_columns: Sequence[str] = (
+            "id",
             "device",
             "swappiness",
             "swap_file_size_mb",
@@ -373,7 +375,7 @@ class WakeOnLanConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("device", "enabled", "interface", "mode", "is_waker")
+        default_columns: Sequence[str] = ("id", "device", "enabled", "interface", "mode", "is_waker")
 
 
 class WakeOnLanTargetTable(NetBoxTable):
@@ -384,7 +386,7 @@ class WakeOnLanTargetTable(NetBoxTable):
     class Meta(NetBoxTable.Meta):
         model = WakeOnLanTarget
         fields: Sequence[str] = ("pk", "id", "config", "target_device", "tags", "created", "last_updated")
-        default_columns: Sequence[str] = ("config", "target_device")
+        default_columns: Sequence[str] = ("id", "config", "target_device")
 
 
 class DeviceAccessGroupTable(NetBoxTable):
@@ -453,7 +455,7 @@ class ResolverZoneTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("device", "zone", "description")
+        default_columns: Sequence[str] = ("id", "device", "zone", "description")
 
 
 class ResolverBlocklistTable(NetBoxTable):
@@ -505,7 +507,7 @@ class ResolverDnsblTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("device", "enabled", "feeds", "nxdomain")
+        default_columns: Sequence[str] = ("id", "device", "enabled", "feeds", "nxdomain")
 
 
 class SiteDefaultsTable(NetBoxTable):
@@ -536,6 +538,7 @@ class SiteDefaultsTable(NetBoxTable):
             "last_updated",
         )
         default_columns: Sequence[str] = (
+            "id",
             "site",
             "dns_upstream",
             "ntp_servers",
